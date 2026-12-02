@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/Travel.Web/appsettings.json
+/Travel.Web/appsettings.Development.json
