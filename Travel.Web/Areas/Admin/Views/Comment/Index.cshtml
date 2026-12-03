@@ -1,0 +1,121 @@
+﻿@model List<CommentListItem>
+@{
+    ViewData["Title"] = "Yorumlar";
+    var tr = new CultureInfo("tr-TR");
+    var tourItems = (List<SelectListItem>)ViewBag.TourItems;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    string Stars(int r) => string.Concat(Enumerable.Range(1, 5).Select(i => i <= r ? "★" : "<span class='off'>★</span>"));
+}
+
+<div class="crumb"><a asp-controller="Home" asp-action="Index">Dashboard</a> / <span class="cur">Yorumlar</span></div>
+<div class="page-intro">
+    <div>
+        <h1>Yorumlar</h1>
+        <p>Kullanıcıların turlara bıraktığı yorum ve puanları görüntüleyin, uygunsuz yorumları silin.</p>
+    </div>
+</div>
+
+<partial name="_Alerts" />
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-4"><div class="kpi-mini"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg></div><div><div class="num">@ViewBag.Total</div><div class="lab">Toplam Yorum</div></div></div></div>
+    <div class="col-6 col-lg-4"><div class="kpi-mini"><div class="ic" style="background:rgba(244,169,44,.15);color:#d98f10"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg></div><div><div class="num">@(((double)ViewBag.Average).ToString("0.0", tr))</div><div class="lab">Ortalama Puan</div></div></div></div>
+    <div class="col-12 col-lg-4"><div class="kpi-mini"><div class="ic gray"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="8" y1="12" x2="16" y2="12" /></svg></div><div><div class="num">@ViewBag.Low</div><div class="lab">Düşük Puanlı (1-2)</div></div></div></div>
+</div>
+
+<form method="get" asp-action="Index" class="card-x filter-bar mb-3">
+    <div class="row g-2 align-items-center">
+        <div class="col-lg-4 col-md-6">
+            <div class="f-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="text" name="search" value="@ViewBag.Search" placeholder="Yorum veya kullanıcı ara...">
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <select class="f-select" name="tourId" onchange="this.form.submit()">
+                <option value="">Tüm Turlar</option>
+                @foreach (var o in tourItems)
+                {
+                    <option value="@o.Value" selected="@((string?)ViewBag.TourId == o.Value)">@o.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-lg-2 col-md-6">
+            <select class="f-select" name="rating" onchange="this.form.submit()">
+                <option value="">Tüm Puanlar</option>
+                @for (var i = 5; i >= 1; i--)
+                {
+                    <option value="@i" selected="@((int?)ViewBag.RatingFilter == i)">@i yıldız</option>
+                }
+            </select>
+        </div>
+        <div class="col-lg-2 col-md-6"><a asp-action="Index" class="btn-clear">Temizle</a></div>
+    </div>
+</form>
+
+<div style="font-size:.86rem;color:var(--muted);margin:.2rem 0 1rem"><b style="color:var(--navy)">@Model.Count</b> yorum listeleniyor</div>
+
+<div class="card-x">
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <h3>Yorum bulunamadı</h3>
+            <p>Henüz yorum yok ya da filtre kriterlerine uyan kayıt bulunmuyor.</p>
+        </div>
+    }
+    else
+    {
+        <div class="tbl-wrap">
+            <table class="tx" style="min-width:900px">
+                <thead><tr><th>Kullanıcı</th><th>Tur</th><th>Puan</th><th>Yorum</th><th>Tarih</th><th style="width:70px">İşlem</th></tr></thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td style="min-width:140px"><b style="font-family:'Sora';font-weight:600">@c.UserFullName</b></td>
+                            <td style="min-width:170px">@c.TourTitle</td>
+                            <td style="white-space:nowrap"><span class="stars-sm">@Html.Raw(Stars(c.Rating))</span></td>
+                            <td><div class="cmt-text">@c.Content</div></td>
+                            <td class="muted-cell">@c.CreatedAt.ToLocalTime().ToString("d MMM yyyy", tr)</td>
+                            <td>
+                                <button type="button" class="act-btn danger" title="Sil" data-id="@c.Id" data-user="@c.UserFullName" onclick="askDelete(this)">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="delModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" id="delId" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <div class="modal-body text-center p-4">
+                    <h5 style="font-family:'Sora';font-weight:700;color:var(--navy)">Yorumu Sil</h5>
+                    <p style="color:var(--muted);font-size:.92rem;margin-bottom:.2rem" id="delMsg"></p>
+                    <p style="color:var(--muted);font-size:.82rem">Yorum silinince turun ortalama puanı da güncellenir. Bu işlem geri alınamaz.</p>
+                    <div class="d-flex gap-2 justify-content-center mt-3">
+                        <button type="button" class="btn-ghost" data-bs-dismiss="modal">Vazgeç</button>
+                        <button type="submit" class="btn-teal" style="background:var(--cancel-fg)">Sil</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function askDelete(btn){
+          document.getElementById("delId").value = btn.dataset.id;
+          document.getElementById("delMsg").textContent = btn.dataset.user + " kullanıcısının yorumunu silmek istediğinize emin misiniz?";
+          new bootstrap.Modal(document.getElementById("delModal")).show();
+        }
+    </script>
+}

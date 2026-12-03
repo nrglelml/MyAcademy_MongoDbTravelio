@@ -1933,3 +1933,13 @@ button.sb-link {
     font-size: .95rem;
     flex: none
 }
+.b-admin {
+    background: rgba(14,42,59,.1);
+    color: var(--navy)
+}
+
+.cmt-text {
+    max-width: 460px;
+    line-height: 1.5;
+    white-space: pre-line
+}

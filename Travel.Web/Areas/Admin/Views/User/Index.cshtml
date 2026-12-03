@@ -1,0 +1,96 @@
+﻿@model List<UserListItem>
+@{
+    ViewData["Title"] = "Kullanıcılar";
+    var tr = new CultureInfo("tr-TR");
+    string Initials(string n) => string.Concat(n.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => char.ToUpperInvariant(w[0])));
+}
+
+<div class="crumb"><a asp-controller="Home" asp-action="Index">Dashboard</a> / <span class="cur">Kullanıcılar</span></div>
+<div class="page-intro">
+    <div>
+        <h1>Kullanıcılar</h1>
+        <p>Kayıtlı kullanıcıları görüntüleyin ve rezervasyon geçmişlerine ulaşın.</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-4"><div class="kpi-mini"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /></svg></div><div><div class="num">@ViewBag.Total</div><div class="lab">Toplam Kullanıcı</div></div></div></div>
+    <div class="col-6 col-lg-4"><div class="kpi-mini"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg></div><div><div class="num">@ViewBag.Admins</div><div class="lab">Yönetici</div></div></div></div>
+    <div class="col-12 col-lg-4"><div class="kpi-mini"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg></div><div><div class="num">@ViewBag.NewThisMonth</div><div class="lab">Bu Ay Katılan</div></div></div></div>
+</div>
+
+<form method="get" asp-action="Index" class="card-x filter-bar mb-3">
+    <div class="row g-2 align-items-center">
+        <div class="col-lg-6 col-md-6">
+            <div class="f-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="text" name="search" value="@ViewBag.Search" placeholder="Ad veya e-posta ara...">
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4">
+            <select class="f-select" name="role" onchange="this.form.submit()">
+                <option value="">Tüm Roller</option>
+                <option value="User" selected="@((string?)ViewBag.Role == "User")">Kullanıcı</option>
+                <option value="Admin" selected="@((string?)ViewBag.Role == "Admin")">Yönetici</option>
+            </select>
+        </div>
+        <div class="col-lg-2 col-md-2"><a asp-action="Index" class="btn-clear">Temizle</a></div>
+    </div>
+</form>
+
+<div style="font-size:.86rem;color:var(--muted);margin:.2rem 0 1rem"><b style="color:var(--navy)">@Model.Count</b> kullanıcı listeleniyor</div>
+
+<div class="card-x">
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <h3>Kullanıcı bulunamadı</h3>
+            <p>Arama kriterlerinizi değiştirerek tekrar deneyebilirsiniz.</p>
+        </div>
+    }
+    else
+    {
+        <div class="tbl-wrap">
+            <table class="tx" style="min-width:820px">
+                <thead><tr><th>Kullanıcı</th><th>Telefon</th><th>Rol</th><th>Kayıt Tarihi</th><th>Rezervasyon</th></tr></thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="guest">
+                                    <span class="av">@Initials(u.FullName)</span>
+                                    <div class="cust"><b>@u.FullName</b><span>@u.Email</span></div>
+                                </div>
+                            </td>
+                            <td class="muted-cell">@(string.IsNullOrWhiteSpace(u.Phone) ? "—" : u.Phone)</td>
+                            <td>
+                                @if (u.Role == "Admin")
+                                {
+                                    <span class="badge-x b-admin">Yönetici</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge-x b-ok">Kullanıcı</span>
+                                }
+                            </td>
+                            <td class="muted-cell">@u.CreatedAt.ToLocalTime().ToString("d MMM yyyy", tr)</td>
+                            <td>
+                                @if (u.ReservationCount > 0)
+                                {
+                                    <a asp-area="Admin" asp-controller="Reservation" asp-action="Index" asp-route-UserId="@u.Id" class="btn-soft">@u.ReservationCount rezervasyon →</a>
+                                }
+                                else
+                                {
+
+                                    <span class="muted-cell">—</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
