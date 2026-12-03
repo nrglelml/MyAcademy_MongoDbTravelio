@@ -25,6 +25,8 @@ namespace Travel.Web.Entities
 
         public int AdultCount { get; set; }
         public int ChildCount { get; set; }
+
+        [BsonRepresentation(BsonType.Decimal128)]
         public decimal TotalPrice { get; set; }
 
         public ReservationStatus Status { get; set; } = ReservationStatus.Pending;
@@ -34,5 +36,11 @@ namespace Travel.Web.Entities
         public string CustomerFullName { get; set; }
         public string CustomerEmail { get; set; }
         public string CustomerPhone { get; set; }
+
+
+        public string TourTitle { get; set; } = string.Empty;      // Türkçe tur adı, liste/rapor kolaylığı için kopya
+        public DateTime TourStartDate { get; set; }                 // seçilen tur tarihi, kopya
+
+   
     }
 }

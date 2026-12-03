@@ -8,7 +8,7 @@ using Travel.Web.Settings;
 
 namespace Travel.Web.Services.TourServices
 {
-    public class TourServices : ITourServices
+    public class TourService : ITourService
     {
         private readonly IMongoCollection<Tour> _tours;
         private readonly IMongoCollection<Category> _categories;
@@ -19,7 +19,7 @@ namespace Travel.Web.Services.TourServices
         private readonly IMongoCollection<Favorite> _favorites;
         private readonly IMapper _mapper;
 
-        public TourServices(IMongoDatabase database,IDatabaseSettings databaseSettings,IMapper mapper)
+        public TourService(IMongoDatabase database,IDatabaseSettings databaseSettings,IMapper mapper)
         {
             _tours = database.GetCollection<Tour>(databaseSettings.TourCollectionName);
             _categories = database.GetCollection<Category>(databaseSettings.CategoryCollectionName);

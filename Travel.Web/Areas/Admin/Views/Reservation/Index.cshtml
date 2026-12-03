@@ -1,0 +1,159 @@
+﻿@model List<ResultReservation>
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+    var f = (ReservationFilter)ViewBag.Filter;
+    var tr = new CultureInfo("tr-TR");
+    var tourItems = (List<SelectListItem>)ViewBag.TourItems;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+
+    string No(ResultReservation r) => "TRV-" + r.Id[^6..].ToUpperInvariant();
+    (string cls, string text) St(ReservationStatus s) => s switch
+    {
+        ReservationStatus.Confirmed => ("b-ok", "Onaylandı"),
+        ReservationStatus.Cancelled => ("b-cancel", "İptal Edildi"),
+        _ => ("b-wait", "Bekliyor")
+    };
+}
+
+<div class="crumb"><a asp-controller="Home" asp-action="Index">Dashboard</a> / <span class="cur">Rezervasyonlar</span></div>
+<div class="page-intro">
+    <div>
+        <h1>Rezervasyon Yönetimi</h1>
+        <p>Gelen rezervasyonları filtreleyebilir, onaylayabilir veya iptal edebilirsiniz.</p>
+    </div>
+</div>
+
+<partial name="_Alerts" />
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="kpi-mini"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg></div><div><div class="num">@ViewBag.Total</div><div class="lab">Toplam Rezervasyon</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="kpi-mini"><div class="ic" style="background:rgba(169,116,26,.12);color:#a9741a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div><div><div class="num">@ViewBag.Pending</div><div class="lab">Bekleyen</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="kpi-mini"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg></div><div><div class="num">@ViewBag.Confirmed</div><div class="lab">Onaylanan</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="kpi-mini"><div class="ic gray"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg></div><div><div class="num">@ViewBag.Cancelled</div><div class="lab">İptal Edilen</div></div></div></div>
+</div>
+
+@if (!string.IsNullOrEmpty(f.UserId))
+{
+    <div class="chip">Tek bir kullanıcının rezervasyonları gösteriliyor <a asp-action="Index" title="Filtreyi kaldır">×</a></div>
+}
+
+<!-- FİLTRE -->
+<form method="get" asp-action="Index" class="card-x filter-bar mb-3">
+    <input type="hidden" name="UserId" value="@f.UserId" />
+    <div class="row g-2 align-items-center">
+        <div class="col-lg-3 col-md-6">
+            <div class="f-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="text" name="Search" value="@f.Search" placeholder="Müşteri adı veya e-posta...">
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <select class="f-select" name="TourId" onchange="this.form.submit()">
+                <option value="">Tüm Turlar</option>
+                @foreach (var o in tourItems)
+                {
+                    <option value="@o.Value" selected="@(f.TourId == o.Value)">@o.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-lg-2 col-md-4">
+            <select class="f-select" name="Status" onchange="this.form.submit()">
+                <option value="">Tüm Durumlar</option>
+                <option value="Pending" selected="@(f.Status == ReservationStatus.Pending)">Bekliyor</option>
+                <option value="Confirmed" selected="@(f.Status == ReservationStatus.Confirmed)">Onaylandı</option>
+                <option value="Cancelled" selected="@(f.Status == ReservationStatus.Cancelled)">İptal Edildi</option>
+            </select>
+        </div>
+        <div class="col-lg-2 col-md-4"><input type="date" class="f-select" name="DateFrom" value="@f.DateFrom?.ToString("yyyy-MM-dd")" title="Rezervasyon tarihi (başlangıç)" onchange="this.form.submit()"></div>
+        <div class="col-lg-2 col-md-4"><input type="date" class="f-select" name="DateTo" value="@f.DateTo?.ToString("yyyy-MM-dd")" title="Rezervasyon tarihi (bitiş)" onchange="this.form.submit()"></div>
+    </div>
+    <div class="mt-2 text-end"><a asp-action="Index" class="btn-clear d-inline-block" style="width:auto">Filtreleri Temizle</a></div>
+</form>
+
+<div style="font-size:.86rem;color:var(--muted);margin:.2rem 0 1rem"><b style="color:var(--navy)">@Model.Count</b> rezervasyon listeleniyor</div>
+
+<div class="card-x mb-3">
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <h3>Rezervasyon bulunamadı</h3>
+            <p>Henüz rezervasyon yok ya da filtre kriterlerine uyan kayıt bulunmuyor.</p>
+            <a asp-action="Index" class="btn-teal" style="margin:0 auto">Filtreleri Temizle</a>
+        </div>
+    }
+    else
+    {
+        <div class="tbl-wrap">
+            <table class="tx" style="min-width:1050px">
+                <thead>
+                    <tr><th>No</th><th>Müşteri</th><th>Tur</th><th>Tur Tarihi</th><th>Kişi</th><th>Tutar</th><th>Rezervasyon Tarihi</th><th>Durum</th><th style="width:110px">İşlemler</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        var st = St(r.Status);
+                        <tr>
+                            <td><span class="res-no">@No(r)</span></td>
+                            <td><div class="cust"><b>@r.CustomerFullName</b><span>@r.CustomerEmail</span><span>@r.CustomerPhone</span></div></td>
+                            <td style="min-width:180px">@r.TourTitle</td>
+                            <td class="muted-cell">@r.TourStartDate.ToString("d MMM yyyy", tr)</td>
+                            <td class="muted-cell">@r.TotalPersons <span style="font-size:.76rem">(@r.AdultCount Yetişkin, @r.ChildCount Çocuk)</span></td>
+                            <td><span class="amount">@r.TotalPrice.ToString("N0", tr) TL</span></td>
+                            <td class="muted-cell">@r.ReservationDate.ToLocalTime().ToString("d MMM yyyy HH:mm", tr)</td>
+                            <td><span class="badge-x @st.cls">@st.text</span></td>
+                            <td>
+                                @if (r.Status == ReservationStatus.Pending)
+                                {
+                                    <form asp-action="Confirm" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@r.Id" />
+                                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                        <button type="submit" class="act-btn ok" title="Onayla">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                                        </button>
+                                    </form>
+                                }
+                                @if (r.Status != ReservationStatus.Cancelled)
+                                {
+                                    <button type="button" class="act-btn danger" title="İptal et" data-id="@r.Id" data-no="@No(r)" data-name="@r.CustomerFullName" onclick="askCancel(this)">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- İptal onayı -->
+<div class="modal fade" id="cancelModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-action="Cancel" method="post">
+                <input type="hidden" name="id" id="cancelId" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <div class="modal-body text-center p-4">
+                    <h5 style="font-family:'Sora';font-weight:700;color:var(--navy)">Rezervasyonu İptal Et</h5>
+                    <p style="color:var(--muted);font-size:.92rem;margin-bottom:.2rem" id="cancelMsg"></p>
+                    <p style="color:var(--muted);font-size:.82rem">İptal edilen rezervasyonun kontenjanı ilgili tur tarihine geri verilir. Bu işlem geri alınamaz.</p>
+                    <div class="d-flex gap-2 justify-content-center mt-3">
+                        <button type="button" class="btn-ghost" data-bs-dismiss="modal">Vazgeç</button>
+                        <button type="submit" class="btn-teal" style="background:var(--cancel-fg)">İptal Et</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function askCancel(btn){
+          document.getElementById("cancelId").value = btn.dataset.id;
+          document.getElementById("cancelMsg").textContent = btn.dataset.no + " numaralı, " + btn.dataset.name + " adına yapılan rezervasyonu iptal etmek istediğinize emin misiniz?";
+          new bootstrap.Modal(document.getElementById("cancelModal")).show();
+        }
+    </script>
+}

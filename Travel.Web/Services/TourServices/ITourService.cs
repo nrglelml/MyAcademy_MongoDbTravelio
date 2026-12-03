@@ -2,7 +2,7 @@
 
 namespace Travel.Web.Services.TourServices
 {
-    public interface ITourServices
+    public interface ITourService
     {
     
         Task <List<ResultTour>> GetAllAsync(TourFilterDto? filter = null);

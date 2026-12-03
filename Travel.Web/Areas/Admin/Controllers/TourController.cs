@@ -10,7 +10,7 @@ using Travel.Web.Services.TourServices;
 
 namespace Travel.Web.Areas.Admin.Controllers
 {
-    public class TourController(ITourServices _service, ICategoryService _categories,
+    public class TourController(ITourService _service, ICategoryService _categories,
         IDestinationService _destinations, IMapper _mapper,IImageService _images) : BaseAdminController
     {
         public async Task<IActionResult> Index([FromQuery] TourFilterDto filter)
