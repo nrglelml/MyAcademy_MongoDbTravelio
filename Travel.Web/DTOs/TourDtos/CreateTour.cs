@@ -20,5 +20,7 @@
         public List<DayProgramDto> DayPrograms { get; set; } = new();
 
         public bool IsActive { get; set; } = true;
+        public IFormFile? CoverFile { get; set; }
+        public List<IFormFile> GalleryFiles { get; set; } = new();
     }
 }

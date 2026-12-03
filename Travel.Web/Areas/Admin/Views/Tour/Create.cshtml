@@ -1,0 +1,22 @@
+﻿@model CreateTour
+@{
+    ViewData["Title"] = "Yeni Tur";
+}
+
+<div class="crumb"><a asp-controller="Home" asp-action="Index">Dashboard</a> / <a asp-action="Index">Turlar</a> / <span class="cur">Yeni Tur</span></div>
+<div class="page-intro">
+    <div>
+        <h1>Yeni Tur Ekle</h1>
+        <p>Genel bilgileri, tarihleri ve gün gün programı girerek yeni bir tur oluşturun.</p>
+    </div>
+    <a asp-action="Index" class="btn-ghost">Turlara Dön</a>
+</div>
+
+<form id="tourForm" asp-action="Create" method="post" style="max-width:1000px" enctype="multipart/form-data" novalidate>
+    <div asp-validation-summary="All"><b>Lütfen şu alanları düzeltin:</b></div>
+    <partial name="_TourFields" model="Model" />
+    <div class="action-bar">
+        <a asp-action="Index" class="btn-ghost">İptal</a>
+        <button type="submit" class="btn-teal">Turu Kaydet</button>
+    </div>
+</form>

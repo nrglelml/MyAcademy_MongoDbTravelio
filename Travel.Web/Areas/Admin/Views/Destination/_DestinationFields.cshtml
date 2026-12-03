@@ -1,0 +1,80 @@
+﻿@model Travel.Web.DTOs.DestinationDtos.CreateDestination
+@{
+    var langs = new[] {
+        (Code: "tr", Label: "Türkçe", Req: true),
+        (Code: "en", Label: "English", Req: false),
+        (Code: "de", Label: "Deutsch", Req: false),
+        (Code: "ru", Label: "Русский", Req: false)
+    };
+}
+
+<div class="sec">
+    <div class="sec-head">
+        <h2>
+            <span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg></span>
+            Destinasyon Adı
+        </h2>
+        <p>Kullanıcılar sitede seçtikleri dile göre ilgili adı görür. Boş bırakılan dillerde Türkçe ad gösterilir.</p>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="row g-3">
+        @foreach (var l in langs)
+        {
+            string? current = null;
+            Model.Name?.TryGetValue(l.Code, out current);
+            <div class="col-md-6 field" style="margin-bottom:0">
+                <label>@l.Label (@l.Code.ToUpper()) @if (l.Req) {
+                <span class="req">*</span>
+            }
+</label>
+            <input class="ctrl" name="Name[@l.Code]" value="@current" maxlength="100" />
+        </div>
+                }
+    </div>
+    <span asp-validation-for="Name"></span>
+</div>
+
+<div class="sec">
+    <div class="sec-head">
+        <h2>
+            <span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg></span>
+            Görsel
+        </h2>
+        <p>Ana sayfadaki "Popüler Destinasyonlar" bölümünde bu görsel kullanılır.</p>
+    </div>
+
+    <div class="field" style="margin-bottom:0">
+        <label asp-for="ImageUrl">Görsel Adresi <span class="req">*</span></label>
+        <input asp-for="ImageUrl" class="ctrl" id="imgUrl" placeholder="https://..." />
+        <span asp-validation-for="ImageUrl" class="field-validation-error"></span>
+    </div>
+    <div class="img-preview" id="imgPreview"><img id="imgPreviewImg" alt="Önizleme" /></div>
+</div>
+
+<div class="sec">
+    <div class="switch-row">
+        <div class="sl"><b>Aktif</b><span>Pasif destinasyonlar sitede ve yeni tur eklerken listede görünmez.</span></div>
+        <div class="form-check form-switch m-0">
+            <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+      var input = document.getElementById("imgUrl");
+      var box = document.getElementById("imgPreview");
+      var img = document.getElementById("imgPreviewImg");
+      function show() {
+        var v = input.value.trim();
+        if (!v) { box.style.display = "none"; return; }
+        img.src = v;
+        box.style.display = "block";
+      }
+      img.onerror = function () { box.style.display = "none"; };
+      input.addEventListener("input", show);
+      show();
+    })();
+</script>

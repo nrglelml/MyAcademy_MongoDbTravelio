@@ -1,0 +1,20 @@
+﻿@model CreateDestination
+@{
+    ViewData["Title"] = "Yeni Destinasyon";
+}
+
+<div class="crumb"><a asp-controller="Home" asp-action="Index">Dashboard</a> / <a asp-action="Index">Destinasyonlar</a> / <span class="cur">Yeni Destinasyon</span></div>
+<div class="page-intro">
+    <div>
+        <h1>Yeni Destinasyon Ekle</h1>
+        <p>Destinasyon adını dört dilde girebilirsiniz, Türkçe zorunludur.</p>
+    </div>
+</div>
+
+<form asp-action="Create" method="post" style="max-width:820px">
+    <partial name="_DestinationFields" model="Model" />
+    <div class="action-bar">
+        <a asp-action="Index" class="btn-ghost">İptal</a>
+        <button type="submit" class="btn-teal">Kaydet</button>
+    </div>
+</form>

@@ -1,0 +1,369 @@
+﻿@model CreateTour
+@{
+    var langs = new[] {
+        (Code: "tr", Label: "Türkçe", Req: true),
+        (Code: "en", Label: "English", Req: false),
+        (Code: "de", Label: "Deutsch", Req: false),
+        (Code: "ru", Label: "Русский", Req: false)
+    };
+
+    var inv = CultureInfo.InvariantCulture;
+    var init = new
+    {
+        dates = Model.TourDates.Select(d => new
+        {
+            id = d.Id,
+            start = d.StartDate == default ? "" : d.StartDate.ToString("yyyy-MM-dd", inv),
+            quota = d.Quota > 0 ? (int?)d.Quota : null,
+            remaining = d.RemainingQuota
+        }),
+        days = Model.DayPrograms.Select(d => new { title = d.Title, description = d.Description, city = d.City, transport = d.Transport, meal = d.Meal }),
+        features = Model.Features,
+        gallery = Model.GalleryImages
+    };
+}
+
+<!-- 1. AD & AÇIKLAMA (4 dil) -->
+<div class="sec">
+    <div class="sec-head">
+        <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg></span> Tur Adı & Açıklaması</h2>
+        <p>Kullanıcılar sitede seçtikleri dile göre ilgili metni görür. Boş bırakılan dillerde Türkçe metin gösterilir.</p>
+    </div>
+    <div class="lang-tabs">
+        @foreach (var l in langs)
+        {
+            <button type="button" class="lang-tab @(l.Code == "tr" ? "active" : "")" data-lang="@l.Code">@l.Label</button>
+        }
+    </div>
+    @foreach (var l in langs)
+    {
+        string? title = null, desc = null;
+        Model.Title?.TryGetValue(l.Code, out title);
+        Model.Description?.TryGetValue(l.Code, out desc);
+        <div class="lang-pane @(l.Code == "tr" ? "active" : "")" data-pane="@l.Code">
+            <div class="field">
+                <label>Tur Adı (@l.Code.ToUpper()) @if (l.Req) {
+                <span class="req">*</span>
+            }
+</label>
+            <input class="ctrl" name="Title[@l.Code]" value="@title" maxlength="150" />
+        </div>
+        <div class="field" style="margin-bottom:0">
+            <label>Tur Açıklaması (@l.Code.ToUpper()) @if (l.Req) {
+            <span class="req">*</span>
+                        }
+</label>
+            <textarea class="ctrl" rows="6" name="Description[@l.Code]">@desc</textarea>
+        </div>
+    </div>
+        }
+</div>
+
+<!-- 2. GENEL BİLGİLER -->
+<div class="sec">
+    <div class="sec-head">
+        <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg></span> Genel Bilgiler</h2>
+        <p>Kategori, destinasyon, fiyat ve süre bilgileri.</p>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6 field">
+            <label>Kategori <span class="req">*</span></label>
+            <select asp-for="CategoryId" asp-items="(IEnumerable<SelectListItem>)ViewBag.CategoryItems" class="ctrl">
+                <option value="">Kategori seçiniz</option>
+            </select>
+        </div>
+        <div class="col-md-6 field">
+            <label>Destinasyon <span class="req">*</span></label>
+            <select asp-for="DestinationId" asp-items="(IEnumerable<SelectListItem>)ViewBag.DestinationItems" class="ctrl">
+                <option value="">Destinasyon seçiniz</option>
+            </select>
+        </div>
+        <div class="col-md-4 field">
+            <label>Ülke <span class="req">*</span></label>
+            <input asp-for="Country" class="ctrl" placeholder="İtalya" />
+        </div>
+        <div class="col-md-4 field">
+            <label>Şehir <span class="req">*</span></label>
+            <input asp-for="City" class="ctrl" placeholder="Roma" />
+        </div>
+        <div class="col-6 col-md-2 field">
+            <label>Fiyat (TL) <span class="req">*</span></label>
+            <input name="Price" type="number" min="1" step="1" class="ctrl" value="@(Model.Price > 0 ? ((long)Model.Price).ToString(inv) : "")" placeholder="42500" />
+        </div>
+        <div class="col-6 col-md-2 field">
+            <label>Süre (gün) <span class="req">*</span></label>
+            <input name="DurationDays" type="number" min="1" max="365" class="ctrl" value="@(Model.DurationDays > 0 ? Model.DurationDays.ToString(inv) : "")" placeholder="6" />
+        </div>
+    </div>
+</div>
+
+<!-- 3. TARİHLER -->
+<div class="sec">
+    <div class="sec-head">
+        <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg></span> Tur Tarihleri & Kontenjan <span class="req">*</span></h2>
+        <p>Her tarihin kontenjanı bağımsızdır. Rezervasyonu olan bir tarih silinemez, kontenjanı rezerve edilen kişi sayısının altına düşürülemez.</p>
+    </div>
+    <div id="datesBox"></div>
+    <button type="button" class="btn-add" id="addDateBtn">+ Yeni Tarih Ekle</button>
+</div>
+
+<!-- 4. GÜN GÜN PROGRAM -->
+<div class="sec">
+    <div class="sec-head">
+        <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg></span> Gün Gün Tur Programı</h2>
+        <p>Tur detay sayfasında accordion olarak gösterilir. Gün numaraları sıraya göre otomatik verilir. Ulaşım ve yemek isteğe bağlıdır.</p>
+    </div>
+    <div id="daysBox"></div>
+    <button type="button" class="btn-add" id="addDayBtn">+ Yeni Gün Ekle</button>
+</div>
+
+<!-- 5. ÖZELLİKLER -->
+<div class="sec">
+    <div class="sec-head">
+        <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg></span> Öne Çıkan Özellikler</h2>
+        <p>Tur detay sayfasında liste olarak gösterilir.</p>
+    </div>
+    <div id="featuresBox"></div>
+    <button type="button" class="btn-add" id="addFeatureBtn">+ Özellik Ekle</button>
+</div>
+
+<!-- 6. GÖRSELLER -->
+<div class="sec">
+    <div class="sec-head">
+        <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg></span> Görseller</h2>
+        <p>Kapak görselini ve galeriyi belirleyin. En fazla 8 galeri görseli ekleyebilirsiniz.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <label style="font-size:.8rem;font-weight:600;color:var(--navy);margin-bottom:.5rem;display:block">Ana Kapak Görseli <span class="req">*</span></label>
+            <input asp-for="CoverImageUrl" type="hidden" />
+            <label class="upload" for="coverInput" id="coverDrop">
+                <div class="uic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg></div>
+                <b>Ana tur görselini buraya sürükleyin veya seçin.</b>
+                <span>JPG, PNG, WEBP · En fazla 5 MB · Önerilen 1600×900</span>
+            </label>
+            <input type="file" name="CoverFile" id="coverInput" accept="image/jpeg,image/png,image/webp" hidden />
+            <div class="cover-preview" id="coverPreview">
+                <img id="coverImg" alt="Kapak önizleme" />
+                <button type="button" class="thumb-x" id="coverClear" title="Seçimi kaldır" style="display:none">×</button>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <label style="font-size:.8rem;font-weight:600;color:var(--navy);margin-bottom:.5rem;display:block">Galeri Görselleri</label>
+            <label class="upload" for="galleryInput" id="galleryDrop">
+                <div class="uic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg></div>
+                <b>Galeri görsellerini seçin veya sürükleyin.</b>
+                <span>Tur galerisi için en fazla 8 görsel ekleyebilirsiniz.</span>
+            </label>
+            <input type="file" name="GalleryFiles" id="galleryInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+            <div style="font-size:.78rem;color:var(--muted);margin-top:.6rem" id="galleryHint"></div>
+            <div class="previews" id="galleryPreviews"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 7. DURUM -->
+<div class="sec">
+    <div class="switch-row">
+        <div class="sl"><b>Aktif</b><span>Pasif turlar sitede görünmez ve rezervasyon alamaz.</span></div>
+        <div class="form-check form-switch m-0">
+            <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+      var INIT = @Html.Raw(JsonSerializer.Serialize(init));
+      var form = document.getElementById("tourForm");
+      var TRASH = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+
+      function el(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+
+      // Satırlar silinip eklendikten sonra indeksleri 0,1,2... olacak şekilde yeniden yaz
+      function reindex() {
+        ["TourDates", "DayPrograms"].forEach(function (list) {
+          document.querySelectorAll('[data-row="' + list + '"]').forEach(function (row, i) {
+            row.querySelectorAll("[data-f]").forEach(function (inp) { inp.name = list + "[" + i + "]." + inp.dataset.f; });
+            var dn = row.querySelector('[data-f="DayNumber"]'); if (dn) dn.value = i + 1;
+            var tag = row.querySelector(".day-tag"); if (tag) tag.textContent = (i + 1) + ". Gün";
+          });
+        });
+        ["Features", "GalleryImages"].forEach(function (list) {
+          document.querySelectorAll('[data-row="' + list + '"]').forEach(function (row, i) {
+            row.querySelector("input").name = list + "[" + i + "]";
+          });
+        });
+      }
+
+      var datesBox = document.getElementById("datesBox");
+      var daysBox = document.getElementById("daysBox");
+
+      function addDate(d) {
+        d = d || {};
+        var row = el('<div class="drow" data-row="TourDates">' +
+          '<input type="hidden" data-f="Id">' +
+          '<div class="field"><label>Başlangıç Tarihi <span class="req">*</span></label><input type="date" class="ctrl" data-f="StartDate"></div>' +
+          '<div class="field" style="max-width:150px"><label>Kontenjan <span class="req">*</span></label><input type="number" min="1" class="ctrl" data-f="Quota"></div>' +
+          '<div class="field rem" style="max-width:120px"></div>' +
+          '<button type="button" class="del-mini" title="Tarihi sil">' + TRASH + '</button></div>');
+        row.querySelector('[data-f="Id"]').value = d.id || "";
+        row.querySelector('[data-f="StartDate"]').value = d.start || "";
+        row.querySelector('[data-f="Quota"]').value = d.quota == null ? "" : d.quota;
+        if (d.id) {
+          var rem = row.querySelector(".rem");
+          rem.innerHTML = '<label>Kalan</label><div class="rem-val"></div>';
+          rem.querySelector(".rem-val").textContent = d.remaining + " kişi";
+        }
+        row.querySelector(".del-mini").onclick = function () { row.remove(); reindex(); };
+        datesBox.appendChild(row);
+        reindex();
+      }
+
+      function addDay(d) {
+        d = d || {};
+        var row = el('<div class="day-card" data-row="DayPrograms">' +
+          '<input type="hidden" data-f="DayNumber">' +
+          '<div class="day-card-head"><span class="day-tag"></span><button type="button" class="del-mini" title="Günü sil">' + TRASH + '</button></div>' +
+          '<div class="row g-3">' +
+            '<div class="col-md-8 field"><label>Gün Başlığı <span class="req">*</span></label><input class="ctrl" data-f="Title" maxlength="150" placeholder="Örn. İstanbul → Roma"></div>' +
+            '<div class="col-md-4 field"><label>Şehir <span class="req">*</span></label><input class="ctrl" data-f="City" maxlength="100"></div>' +
+            '<div class="col-12 field"><label>Program Açıklaması <span class="req">*</span></label><textarea class="ctrl" rows="3" data-f="Description"></textarea></div>' +
+            '<div class="col-md-6 field"><label>Ulaşım (isteğe bağlı)</label><input class="ctrl" data-f="Transport" maxlength="100"></div>' +
+            '<div class="col-md-6 field"><label>Yemek (isteğe bağlı)</label><input class="ctrl" data-f="Meal" maxlength="100"></div>' +
+          '</div></div>');
+        row.querySelector('[data-f="Title"]').value = d.title || "";
+        row.querySelector('[data-f="City"]').value = d.city || "";
+        row.querySelector('[data-f="Description"]').value = d.description || "";
+        row.querySelector('[data-f="Transport"]').value = d.transport || "";
+        row.querySelector('[data-f="Meal"]').value = d.meal || "";
+        row.querySelector(".del-mini").onclick = function () { row.remove(); reindex(); };
+        daysBox.appendChild(row);
+        reindex();
+      }
+
+      function addStr(boxId, list, placeholder, value) {
+        var row = el('<div class="litem" data-row="' + list + '"><input class="ctrl" maxlength="500" placeholder="' + placeholder + '"><button type="button" class="del-mini" title="Sil">' + TRASH + '</button></div>');
+        row.querySelector("input").value = value || "";
+        row.querySelector(".del-mini").onclick = function () { row.remove(); reindex(); };
+        document.getElementById(boxId).appendChild(row);
+        reindex();
+      }
+
+      document.getElementById("addDateBtn").onclick = function () { addDate(); };
+      document.getElementById("addDayBtn").onclick = function () { addDay(); };
+      document.getElementById("addFeatureBtn").onclick = function () { addStr("featuresBox", "Features", "Örn. Türkçe rehberlik", ""); };
+     
+      (INIT.dates || []).forEach(addDate);
+      (INIT.days || []).forEach(addDay);
+      (INIT.features || []).forEach(function (v) { addStr("featuresBox", "Features", "Örn. Türkçe rehberlik", v); });
+    
+
+      form.addEventListener("submit", reindex);
+
+      // Dil sekmeleri
+      document.querySelectorAll(".lang-tab").forEach(function (b) {
+        b.onclick = function () {
+          document.querySelectorAll(".lang-tab").forEach(function (x) { x.classList.toggle("active", x === b); });
+          document.querySelectorAll(".lang-pane").forEach(function (p) { p.classList.toggle("active", p.dataset.pane === b.dataset.lang); });
+        };
+      });
+
+        // ---------- Görsel yükleme ----------
+    var MAX = 8;
+    var coverInput = document.getElementById("coverInput");
+    var coverUrl = document.getElementById("CoverImageUrl");
+    var coverBox = document.getElementById("coverPreview");
+    var coverImg = document.getElementById("coverImg");
+    var coverClear = document.getElementById("coverClear");
+    var galleryInput = document.getElementById("galleryInput");
+    var galleryBox = document.getElementById("galleryPreviews");
+    var hint = document.getElementById("galleryHint");
+    var newFiles = [];
+
+    function wireDrop(label, onFiles) {
+      ["dragenter", "dragover"].forEach(function (ev) {
+        label.addEventListener(ev, function (e) { e.preventDefault(); label.classList.add("drag"); });
+      });
+      ["dragleave", "drop"].forEach(function (ev) {
+        label.addEventListener(ev, function (e) { e.preventDefault(); label.classList.remove("drag"); });
+      });
+      label.addEventListener("drop", function (e) {
+        var files = Array.prototype.filter.call(e.dataTransfer.files, function (f) { return f.type.indexOf("image/") === 0; });
+        onFiles(files);
+      });
+    }
+
+    // Kapak
+    function showCover(src, isNew) {
+      if (!src) { coverBox.style.display = "none"; return; }
+      coverImg.src = src;
+      coverBox.style.display = "block";
+      coverClear.style.display = isNew ? "grid" : "none";
+    }
+    coverImg.onerror = function () { coverBox.style.display = "none"; };
+    coverInput.addEventListener("change", function () {
+      if (coverInput.files[0]) showCover(URL.createObjectURL(coverInput.files[0]), true);
+    });
+    coverClear.onclick = function () { coverInput.value = ""; showCover(coverUrl.value, false); };
+    wireDrop(document.getElementById("coverDrop"), function (files) {
+      if (!files.length) return;
+      var dt = new DataTransfer(); dt.items.add(files[0]); coverInput.files = dt.files;
+      showCover(URL.createObjectURL(files[0]), true);
+    });
+    showCover(coverUrl.value, false);
+
+    // Galeri
+    function existingCount() { return document.querySelectorAll('[data-row="GalleryImages"]').length; }
+    function updateHint() { hint.textContent = (existingCount() + newFiles.length) + " / " + MAX + " görsel"; }
+
+    function syncFiles() {
+      var dt = new DataTransfer();
+      newFiles.forEach(function (f) { dt.items.add(f); });
+      galleryInput.files = dt.files;
+    }
+    function renderNew() {
+      galleryBox.querySelectorAll(".thumb-new").forEach(function (n) { n.remove(); });
+      newFiles.forEach(function (f, i) {
+        var w = el('<div class="thumb-wrap thumb-new"><img class="thumb"><button type="button" class="thumb-x" title="Kaldır">×</button></div>');
+        w.querySelector("img").src = URL.createObjectURL(f);
+        w.querySelector("button").onclick = function () { newFiles.splice(i, 1); syncFiles(); renderNew(); };
+        galleryBox.appendChild(w);
+      });
+      updateHint();
+    }
+    function addFiles(list) {
+      Array.prototype.forEach.call(list, function (f) {
+        if (existingCount() + newFiles.length < MAX) newFiles.push(f);
+      });
+      syncFiles();
+      renderNew();
+    }
+    function addExisting(url) {
+      var w = el('<div class="thumb-wrap" data-row="GalleryImages"><img class="thumb"><input type="hidden"><button type="button" class="thumb-x" title="Kaldır">×</button></div>');
+      w.querySelector("img").src = url;
+      w.querySelector("input").value = url;
+      w.querySelector(".thumb-x").onclick = function () { w.remove(); reindex(); updateHint(); };
+      galleryBox.appendChild(w);
+      reindex();
+    }
+    galleryInput.addEventListener("change", function () { addFiles(galleryInput.files); });
+    wireDrop(document.getElementById("galleryDrop"), addFiles);
+    (INIT.gallery || []).forEach(addExisting);
+    updateHint();
+          // Destinasyon seçilince Ülke alanını otomatik doldur (elle değiştirilirse dokunma)
+    var destSel = document.getElementById("DestinationId");
+    var countryInp = document.getElementById("Country");
+    var autoFilled = false;
+    destSel.addEventListener("change", function () {
+      var opt = destSel.options[destSel.selectedIndex];
+      if (!opt || !opt.value) return;
+      if (!countryInp.value.trim() || autoFilled) {
+        countryInp.value = opt.text;
+        autoFilled = true;
+      }
+    });
+    countryInp.addEventListener("input", function () { autoFilled = false; });
+    })();
+</script>

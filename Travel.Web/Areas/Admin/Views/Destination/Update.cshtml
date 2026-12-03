@@ -1,0 +1,21 @@
+﻿@model UpdateDestination
+@{
+    ViewData["Title"] = "Destinasyon Düzenle";
+}
+
+<div class="crumb"><a asp-controller="Home" asp-action="Index">Dashboard</a> / <a asp-action="Index">Destinasyonlar</a> / <span class="cur">Düzenle</span></div>
+<div class="page-intro">
+    <div>
+        <h1>Destinasyonu Düzenle</h1>
+        <p>Değişiklikler kaydedildiği anda sitede yansır.</p>
+    </div>
+</div>
+
+<form asp-action="Update" method="post" style="max-width:820px">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_DestinationFields" model="Model" />
+    <div class="action-bar">
+        <a asp-action="Index" class="btn-ghost">İptal</a>
+        <button type="submit" class="btn-teal">Güncelle</button>
+    </div>
+</form>
