@@ -6,6 +6,9 @@ using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using System.Reflection;
 using Travel.Web.Entities;
+using Travel.Web.Services.CategoryServices;
+using Travel.Web.Services.DestinationServices;
+using Travel.Web.Services.TourServices;
 using Travel.Web.Services.UserServices;
 using Travel.Web.Settings;
 
@@ -37,7 +40,11 @@ builder.Services.AddFluentValidationAutoValidation()
                 .AddFluentValidationClientsideAdapters()
                 .AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
+// --- Services ---
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IDestinationService, DestinationService>();
+builder.Services.AddScoped<ITourServices, TourServices>();
 
 
 

@@ -9,6 +9,7 @@ namespace Travel.Web.Entities
         public Dictionary<string, string> Title { get; set; } = new();
         public Dictionary<string, string> Description { get; set; } = new();
 
+        [BsonRepresentation(BsonType.Decimal128)]
         public decimal Price { get; set; }
         public string Country { get; set; }
         public string City { get; set; }
@@ -31,10 +32,7 @@ namespace Travel.Web.Entities
 
         public bool IsActive { get; set; } = true;
 
-        public int ReservationCount { get; set; } = 0;
-        public double AverageRating { get; set; } = 0;
-        public int RatingCount { get; set; } = 0;
-
+       
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 
@@ -52,5 +50,7 @@ namespace Travel.Web.Entities
         public string Title { get; set; }
         public string Description { get; set; }
         public string City { get; set; }
+        public string? Transport { get; set; }
+        public string? Meal { get; set; }
     }
 }
