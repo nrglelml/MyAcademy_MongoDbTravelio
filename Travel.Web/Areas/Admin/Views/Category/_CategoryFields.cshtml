@@ -1,0 +1,45 @@
+﻿@model CreateCategory
+@{
+    var langs = new[] {
+        (Code: "tr", Label: "Türkçe", Req: true),
+        (Code: "en", Label: "English", Req: false),
+        (Code: "de", Label: "Deutsch", Req: false),
+        (Code: "ru", Label: "Русский", Req: false)
+    };
+}
+
+<div class="sec">
+    <div class="sec-head">
+        <h2>
+            <span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><line x1="7" y1="7" x2="7" y2="7" /></svg></span>
+            Kategori Adı
+        </h2>
+        <p>Kullanıcılar sitede seçtikleri dile göre ilgili adı görür. Boş bırakılan dillerde Türkçe ad gösterilir.</p>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="row g-3">
+        @foreach (var l in langs)
+        {
+            Model.Name.TryGetValue(l.Code, out var current);
+            <div class="col-md-6 field" style="margin-bottom:0">
+                <label>@l.Label (@l.Code.ToUpper()) @if (l.Req) {
+                <span class="req">*</span>
+            }
+</label>
+            <input class="ctrl" name="Name[@l.Code]" value="@current" maxlength="100" />
+        </div>
+                }
+    </div>
+    <span asp-validation-for="Name"></span>
+</div>
+
+<div class="sec">
+    <div class="switch-row">
+        <div class="sl"><b>Aktif</b><span>Pasif kategoriler yeni tur eklerken listede görünmez.</span></div>
+        <div class="form-check form-switch m-0">
+            <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+        </div>
+    </div>
+</div>

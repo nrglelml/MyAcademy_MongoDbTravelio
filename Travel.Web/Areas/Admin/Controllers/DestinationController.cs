@@ -2,7 +2,7 @@
 
 namespace Travel.Web.Areas.Admin.Controllers
 {
-    public class DestinationController : Controller
+    public class DestinationController : BaseAdminController
     {
         public IActionResult Index()
         {
