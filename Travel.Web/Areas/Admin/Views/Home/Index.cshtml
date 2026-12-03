@@ -1,8 +1,265 @@
-﻿
+﻿@using System.Globalization
 @{
-    ViewData["Title"] = "Index";
-    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+    var firstName = (User.Identity?.Name ?? "Admin").Split(' ')[0];
+    var today = DateTime.Now.ToString("d MMMM yyyy", new CultureInfo("tr-TR"));
 }
 
-<h1>Index</h1>
+<div class="page-intro">
+    <div>
+        <div class="eyebrow">Genel Bakış</div>
+        <h1>Hoş Geldiniz, @firstName 👋</h1>
+        <p>Travelio platformundaki son gelişmeleri ve önemli verileri buradan takip edebilirsiniz.</p>
+    </div>
+    <div class="date-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+        @today
+    </div>
+</div>
 
+<!-- KPIs -->
+<div class="row g-3 mb-3">
+    <div class="col-6 col-xl-3">
+        <div class="kpi">
+            <div class="top">
+                <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></div>
+                <span class="trend">+3</span>
+            </div>
+            <div class="num">48</div>
+            <div class="lab">Toplam Tur</div>
+            <div class="sub"><span class="up">42 aktif</span> · 6 pasif tur</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="kpi">
+            <div class="top">
+                <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg></div>
+                <span class="trend">+12%</span>
+            </div>
+            <div class="num">1.284</div>
+            <div class="lab">Toplam Rezervasyon</div>
+            <div class="sub"><span class="up">Bu ay +126</span> · geçen aya göre %12 artış</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="kpi">
+            <div class="top">
+                <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /></svg></div>
+                <span class="trend">+318</span>
+            </div>
+            <div class="num">8.642</div>
+            <div class="lab">Toplam Kullanıcı</div>
+            <div class="sub"><span class="up">Bu ay +318</span></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="kpi">
+            <div class="top">
+                <div class="ic warn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12" y2="17" /></svg></div>
+            </div>
+            <div class="num">17</div>
+            <div class="lab">Bekleyen Sorular</div>
+            <div class="sub warn">Yanıt bekliyor</div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart + Popular -->
+<div class="row g-3 mb-3">
+    <div class="col-lg-8">
+        <div class="card-x h-100">
+            <div class="card-head">
+                <h3>Rezervasyon İstatistikleri</h3>
+                <select class="chart-select" id="rangeSelect">
+                    <option>Son 7 Gün</option>
+                    <option>Son 30 Gün</option>
+                    <option selected>Son 6 Ay</option>
+                </select>
+            </div>
+            <div class="card-body">
+                <div class="chart-wrap"><canvas id="resChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-x h-100">
+            <div class="card-head"><h3>En Popüler Turlar</h3></div>
+            <div class="card-body pt-2" id="popularTours"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent bookings -->
+<div class="card-x mb-3">
+    <div class="card-head">
+        <h3>Son Rezervasyonlar</h3>
+        <button type="button" class="btn-soft">Tümünü Gör</button>
+    </div>
+    <div class="card-body pt-2">
+        <div class="tbl-wrap">
+            <table class="tx">
+                <thead>
+                    <tr><th>Rezervasyon No</th><th>Misafir</th><th>Tur</th><th>Tur Tarihi</th><th>Kişi</th><th>Tutar</th><th>Durum</th></tr>
+                </thead>
+                <tbody id="bookingRows"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom 3 columns -->
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="card-x h-100">
+            <div class="card-head"><h3>Son Yorumlar</h3></div>
+            <div class="card-body pt-2" id="recentReviews"></div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-x h-100">
+            <div class="card-head"><h3>Yanıt Bekleyen Sorular</h3></div>
+            <div class="card-body pt-2" id="pendingQuestions"></div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-x h-100">
+            <div class="card-head"><h3>Hızlı İşlemler</h3></div>
+            <div class="card-body pt-2" id="quickActions"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        /* NOT: Bu veriler şimdilik örnek. Gerçek veriye aggregation'larla bağlanacak. */
+        const IMG = {
+          roma:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=200&q=80",
+          paris:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=200&q=80",
+          barcelona:"https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=200&q=80",
+          prag:"https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=200&q=80",
+          swiss:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=200&q=80"
+        };
+
+        const popular = [
+          {name:"Roma & Toskana Keşfi", res:186, img:IMG.roma},
+          {name:"Paris & Disneyland", res:172, img:IMG.paris},
+          {name:"Barselona Akdeniz Turu", res:148, img:IMG.barcelona},
+          {name:"Prag & Viyana", res:139, img:IMG.prag},
+          {name:"İsviçre Alpleri", res:126, img:IMG.swiss}
+        ];
+        document.getElementById("popularTours").innerHTML = popular.map((t,i)=>`
+          <div class="pt-item">
+            <span class="rank">${i+1}</span>
+            <img src="${t.img}" alt="${t.name}">
+            <div class="nm"><b>${t.name}</b><span>${t.res} rezervasyon</span></div>
+          </div>`).join("");
+
+        const bookings = [
+          {no:"TRV-30291", guest:"Zeynep Demir", tour:"Roma & Toskana Keşfi", date:"12 Ekim 2026", pax:"2 kişi", amount:"85.000 TL", status:"ok"},
+          {no:"TRV-30290", guest:"Mehmet Kaya", tour:"Paris & Disneyland", date:"18 Eylül 2026", pax:"3 kişi", amount:"116.700 TL", status:"wait"},
+          {no:"TRV-30289", guest:"Elif Yılmaz", tour:"Tokyo & Kyoto", date:"7 Kasım 2026", pax:"2 kişi", amount:"159.800 TL", status:"ok"},
+          {no:"TRV-30288", guest:"Burak Şahin", tour:"İsviçre Alpleri", date:"21 Eylül 2026", pax:"1 kişi", amount:"58.200 TL", status:"cancel"},
+          {no:"TRV-30287", guest:"Ayşe Arslan", tour:"Prag & Viyana", date:"3 Ekim 2026", pax:"2 kişi", amount:"72.800 TL", status:"ok"}
+        ];
+        const initials = n => n.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();
+        const stBadge = { ok:['b-ok','Onaylandı'], wait:['b-wait','Bekliyor'], cancel:['b-cancel','İptal Edildi'] };
+        document.getElementById("bookingRows").innerHTML = bookings.map(b=>`
+          <tr>
+            <td><span class="res-no">${b.no}</span></td>
+            <td><div class="guest"><span class="av">${initials(b.guest)}</span>${b.guest}</div></td>
+            <td>${b.tour}</td>
+            <td>${b.date}</td>
+            <td>${b.pax}</td>
+            <td><span class="amount">${b.amount}</span></td>
+            <td><span class="badge-x ${stBadge[b.status][0]}">${stBadge[b.status][1]}</span></td>
+          </tr>`).join("");
+
+        const reviews = [
+          {name:"Elif Yılmaz", tour:"Roma & Toskana", stars:5, text:"Tur organizasyonu gerçekten çok başarılıydı, her detay düşünülmüştü."},
+          {name:"Mert Kaya", tour:"Amsterdam Kanalları", stars:4, text:"Rehber ve program oldukça iyiydi, keyifli bir seyahatti."},
+          {name:"Zeynep Demir", tour:"İsviçre Alpleri", stars:5, text:"Muhteşem bir deneyimdi, manzaralar beklentimin ötesindeydi."}
+        ];
+        const starStr = n => { let s=""; for(let i=1;i<=5;i++) s+= i<=n?"★":"<span class='off'>★</span>"; return s; };
+        document.getElementById("recentReviews").innerHTML = reviews.map(r=>`
+          <div class="rv">
+            <div class="h">
+              <span class="av">${initials(r.name)}</span>
+              <div><b>${r.name}</b><span>${r.tour}</span></div>
+              <span class="stars">${starStr(r.stars)}</span>
+            </div>
+            <p>${r.text}</p>
+          </div>`).join("");
+
+        const questions = [
+          {tour:"Kuzey Işıkları Norveç", q:"Termal kıyafet sağlanıyor mu?", time:"2 saat önce"},
+          {tour:"Tokyo & Kyoto", q:"Japonya vizesi konusunda destek veriliyor mu?", time:"5 saat önce"},
+          {tour:"Roma & Toskana", q:"Havalimanı transferi fiyata dahil mi?", time:"1 gün önce"}
+        ];
+        document.getElementById("pendingQuestions").innerHTML = questions.map(q=>`
+          <div class="qz">
+            <div class="body">
+              <div class="tour">${q.tour}</div>
+              <div class="q">${q.q}</div>
+              <div class="time">${q.time}</div>
+            </div>
+            <button type="button" class="btn-soft">Cevapla</button>
+          </div>`).join("");
+
+        const urls = {
+          tourCreate: '@(Url.Action("Create", "Tour", new { area = "Admin" }) ?? "#")',
+          destCreate: '@(Url.Action("Create", "Destination", new { area = "Admin" }) ?? "#")'
+        };
+        const actions = [
+          {t:"Yeni Tur Ekle", href:urls.tourCreate, ic:'<path d="M12 5v14M5 12h14"/>'},
+          {t:"Rezervasyonları Gör", href:"#", ic:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'},
+          {t:"Soruları Yanıtla", href:"#", ic:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'},
+          {t:"Yeni Destinasyon Ekle", href:urls.destCreate, ic:'<path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'}
+        ];
+        document.getElementById("quickActions").innerHTML = actions.map(a=>`
+          <a href="${a.href}" class="qa-link">
+            <span class="qa-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${a.ic}</svg></span>
+            ${a.t}
+            <span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </a>`).join("");
+
+        /* ---- chart ---- */
+        const ctx = document.getElementById("resChart");
+        const grad = ctx.getContext("2d").createLinearGradient(0,0,0,280);
+        grad.addColorStop(0,"rgba(15,163,163,.28)");
+        grad.addColorStop(1,"rgba(15,163,163,0)");
+
+        const chart = new Chart(ctx, {
+          type:"line",
+          data:{
+            labels:["Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos"],
+            datasets:[{
+              label:"Rezervasyon",
+              data:[142,176,204,239,267,256],
+              borderColor:"#0fa3a3",
+              backgroundColor:grad,
+              borderWidth:3,
+              fill:true,
+              tension:.38,
+              pointBackgroundColor:"#fff",
+              pointBorderColor:"#0fa3a3",
+              pointBorderWidth:2.5,
+              pointRadius:4,
+              pointHoverRadius:6
+            }]
+          },
+          options:{
+            responsive:true, maintainAspectRatio:false,
+            plugins:{ legend:{display:false},
+              tooltip:{backgroundColor:"#0e2a3b",padding:12,cornerRadius:10,titleFont:{family:"Sora"},displayColors:false,
+                callbacks:{label:c=>c.parsed.y+" rezervasyon"}}
+            },
+            scales:{
+              y:{beginAtZero:false,grid:{color:"#eef0ef"},border:{display:false},ticks:{color:"#6a7c88",font:{size:11}}},
+              x:{grid:{display:false},border:{display:false},ticks:{color:"#6a7c88",font:{size:12}}}
+            }
+          }
+        });
+        document.getElementById("rangeSelect").addEventListener("change",()=>chart.update());
+    </script>
+}
