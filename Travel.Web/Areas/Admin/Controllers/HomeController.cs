@@ -1,12 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Travel.Web.Services.DashboardServices;
 
 namespace Travel.Web.Areas.Admin.Controllers
 {
-    public class HomeController : BaseAdminController
+    public class HomeController(IDashboardService _service) : BaseAdminController
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        public async Task<IActionResult> Index() => View(await _service.GetAsync());
     }
 }

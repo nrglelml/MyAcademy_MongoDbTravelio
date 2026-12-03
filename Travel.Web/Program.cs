@@ -7,6 +7,7 @@ using MongoDB.Driver;
 using System.Reflection;
 using Travel.Web.Entities;
 using Travel.Web.Services.CategoryServices;
+using Travel.Web.Services.DashboardServices;
 using Travel.Web.Services.DestinationServices;
 using Travel.Web.Services.ImageServices;
 using Travel.Web.Services.QuestionServices;
@@ -51,6 +52,7 @@ builder.Services.AddScoped<ITourService, TourService>();
 builder.Services.AddScoped<IImageService, ImageService>();
 builder.Services.AddScoped<IReservationService, ReservationService>();
 builder.Services.AddScoped<IQuestionService, QuestionService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 
 
