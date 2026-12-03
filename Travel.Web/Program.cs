@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using QuestPDF.Infrastructure;
 using System.Reflection;
 using Travel.Web.Entities;
 using Travel.Web.Services.CategoryServices;
@@ -11,6 +12,7 @@ using Travel.Web.Services.DashboardServices;
 using Travel.Web.Services.DestinationServices;
 using Travel.Web.Services.ImageServices;
 using Travel.Web.Services.QuestionServices;
+using Travel.Web.Services.ReportServices;
 using Travel.Web.Services.ReservationServices;
 using Travel.Web.Services.TourServices;
 using Travel.Web.Services.UserServices;
@@ -44,6 +46,10 @@ builder.Services.AddFluentValidationAutoValidation()
                 .AddFluentValidationClientsideAdapters()
                 .AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
+
+
+QuestPDF.Settings.License =LicenseType.Community;
+
 // --- Services ---
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
@@ -53,6 +59,7 @@ builder.Services.AddScoped<IImageService, ImageService>();
 builder.Services.AddScoped<IReservationService, ReservationService>();
 builder.Services.AddScoped<IQuestionService, QuestionService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 
 
