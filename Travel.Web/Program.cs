@@ -9,6 +9,7 @@ using Travel.Web.Entities;
 using Travel.Web.Services.CategoryServices;
 using Travel.Web.Services.DestinationServices;
 using Travel.Web.Services.ImageServices;
+using Travel.Web.Services.QuestionServices;
 using Travel.Web.Services.ReservationServices;
 using Travel.Web.Services.TourServices;
 using Travel.Web.Services.UserServices;
@@ -49,6 +50,7 @@ builder.Services.AddScoped<IDestinationService, DestinationService>();
 builder.Services.AddScoped<ITourService, TourService>();
 builder.Services.AddScoped<IImageService, ImageService>();
 builder.Services.AddScoped<IReservationService, ReservationService>();
+builder.Services.AddScoped<IQuestionService, QuestionService>();
 
 
 

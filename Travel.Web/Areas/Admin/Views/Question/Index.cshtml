@@ -1,0 +1,143 @@
+﻿@model List<ResultQuestion>
+@{
+    ViewData["Title"] = "Sorular";
+    var f = (QuestionFilter)ViewBag.Filter;
+    var tr = new CultureInfo("tr-TR");
+    var tourItems = (List<SelectListItem>)ViewBag.TourItems;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+
+    string Initials(string n) => string.Concat(n.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => char.ToUpperInvariant(w[0])));
+}
+
+<div class="crumb"><a asp-controller="Home" asp-action="Index">Dashboard</a> / <span class="cur">Sorular</span></div>
+<div class="page-intro">
+    <div>
+        <h1>Soru Yönetimi</h1>
+        <p>Kullanıcıların tur sayfalarından gönderdiği soruları yanıtlayın. Cevaplar ilgili turun detay sayfasında gösterilir.</p>
+    </div>
+</div>
+
+<partial name="_Alerts" />
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-4"><div class="kpi-mini"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg></div><div><div class="num">@ViewBag.Total</div><div class="lab">Toplam Soru</div></div></div></div>
+    <div class="col-6 col-lg-4"><div class="kpi-mini"><div class="ic" style="background:rgba(169,116,26,.12);color:#a9741a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div><div><div class="num">@ViewBag.Pending</div><div class="lab">Yanıt Bekleyen</div></div></div></div>
+    <div class="col-12 col-lg-4"><div class="kpi-mini"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg></div><div><div class="num">@ViewBag.Answered</div><div class="lab">Yanıtlanan</div></div></div></div>
+</div>
+
+<!-- Sekmeler -->
+<div class="tabs-x">
+    <a asp-action="Index" asp-route-Status="Pending" asp-route-TourId="@f.TourId" asp-route-Search="@f.Search" class="@(f.Status == QuestionStatus.Pending ? "active" : "")">Bekleyenler <span class="cnt">@ViewBag.Pending</span></a>
+    <a asp-action="Index" asp-route-Status="Answered" asp-route-TourId="@f.TourId" asp-route-Search="@f.Search" class="@(f.Status == QuestionStatus.Answered ? "active" : "")">Yanıtlananlar <span class="cnt">@ViewBag.Answered</span></a>
+    <a asp-action="Index" asp-route-Status="All" asp-route-TourId="@f.TourId" asp-route-Search="@f.Search" class="@(f.Status == QuestionStatus.All ? "active" : "")">Tümü <span class="cnt">@ViewBag.Total</span></a>
+</div>
+
+<form method="get" asp-action="Index" class="card-x filter-bar mb-3">
+    <input type="hidden" name="Status" value="@f.Status" />
+    <div class="row g-2 align-items-center">
+        <div class="col-lg-6 col-md-6">
+            <div class="f-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                <input type="text" name="Search" value="@f.Search" placeholder="Soru metni veya kullanıcı adı ara...">
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <select class="f-select" name="TourId" onchange="this.form.submit()">
+                <option value="">Tüm Turlar</option>
+                @foreach (var o in tourItems)
+                {
+                    <option value="@o.Value" selected="@(f.TourId == o.Value)">@o.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-lg-2"><a asp-action="Index" class="btn-clear">Temizle</a></div>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <div class="card-x">
+        <div class="empty">
+            <h3>@(f.Status == QuestionStatus.Pending ? "Yanıt bekleyen soru yok" : "Soru bulunamadı")</h3>
+            <p>@(f.Status == QuestionStatus.Pending ? "Tüm sorular yanıtlanmış görünüyor." : "Filtre kriterlerinizi değiştirerek tekrar deneyebilirsiniz.")</p>
+        </div>
+    </div>
+}
+
+@foreach (var q in Model)
+{
+    <div class="q-card">
+        <div class="q-head">
+            <span class="av">@Initials(q.UserFullName)</span>
+            <div class="who"><b>@q.UserFullName</b><span>@q.CreatedAt.ToLocalTime().ToString("d MMMM yyyy HH:mm", tr)</span></div>
+            <span class="q-tour">@q.TourTitle</span>
+        </div>
+        <p class="q-text">@q.QuestionText</p>
+
+        @if (q.IsAnswered)
+        {
+            <div class="q-answer">
+                <small>Yanıt · @(q.AnsweredAt?.ToLocalTime().ToString("d MMMM yyyy HH:mm", tr))</small>
+                <p>@q.AnswerText</p>
+            </div>
+        }
+
+        <div class="q-foot">
+            @if (q.IsAnswered)
+            {
+                <span class="badge-x b-ok">Yanıtlandı</span>
+            }
+            else
+            {
+
+                <span class="badge-x b-wait">Yanıt Bekliyor</span>
+            }
+
+            <button type="button" class="btn-teal" style="padding:.5rem 1.1rem;font-size:.84rem"
+                    data-id="@q.Id" data-q="@q.QuestionText" data-answer="@q.AnswerText" data-edit="@q.IsAnswered.ToString().ToLower()"
+                    onclick="openAnswer(this)">
+                @(q.IsAnswered ? "Cevabı Düzenle" : "Cevapla")
+            </button>
+        </div>
+    </div>
+}
+
+<!-- Cevap penceresi -->
+<div class="modal fade" id="answerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <form asp-action="Answer" method="post">
+                <input type="hidden" name="Id" id="ansId" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <div class="modal-body p-4">
+                    <h5 style="font-family:'Sora';font-weight:700;color:var(--navy);margin-bottom:1rem" id="ansTitle">Soruyu Cevapla</h5>
+                    <div class="q-answer" style="margin-bottom:1rem"><small>Kullanıcının sorusu</small><p id="ansQuestion"></p></div>
+                    <div class="field" style="margin-bottom:0">
+                        <label>Cevabınız <span class="req">*</span></label>
+                        <textarea class="ctrl" name="AnswerText" id="ansText" rows="5" maxlength="2000" placeholder="Cevabınızı yazın. Tur detay sayfasında soruyla birlikte gösterilir."></textarea>
+                    </div>
+                    <div class="d-flex gap-2 justify-content-end mt-3">
+                        <button type="button" class="btn-ghost" data-bs-dismiss="modal">Vazgeç</button>
+                        <button type="submit" class="btn-teal">Cevabı Kaydet</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openAnswer(btn){
+          document.getElementById("ansId").value = btn.dataset.id;
+          document.getElementById("ansQuestion").textContent = btn.dataset.q;
+          document.getElementById("ansText").value = btn.dataset.answer || "";
+          document.getElementById("ansTitle").textContent = btn.dataset.edit === "true" ? "Cevabı Düzenle" : "Soruyu Cevapla";
+          var m = new bootstrap.Modal(document.getElementById("answerModal"));
+          m.show();
+          document.getElementById("answerModal").addEventListener("shown.bs.modal", function () {
+            document.getElementById("ansText").focus();
+          }, { once: true });
+        }
+    </script>
+}
