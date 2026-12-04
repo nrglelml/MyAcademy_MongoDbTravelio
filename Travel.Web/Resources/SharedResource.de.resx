@@ -123,7 +123,7 @@
   <data name="Dest_Empty" xml:space="preserve"><value>Noch keine Reiseziele.</value></data>
   <data name="Tours_Eyebrow" xml:space="preserve"><value>Reisen</value></data>
   <data name="Tours_Lead" xml:space="preserve"><value>Finde deine Reise: filtere nach Reiseziel, Kategorie, Preis und Datum.</value></data>
-  <data name="Tours_SearchPlaceholder" xml:space="preserve"><value>Reisename suchen...</value></data>
+  <data name="Tours_SearchPlaceholder" xml:space="preserve"><value>Reise oder Reiseziel suchen</value></data>
   <data name="Tours_Results" xml:space="preserve"><value>{0} Reisen gefunden</value></data>
   <data name="Tour_NextDate" xml:space="preserve"><value>Nächster Termin</value></data>
   <data name="Tour_NoDate" xml:space="preserve"><value>Keine Termine</value></data>
@@ -196,4 +196,40 @@
   <data name="Tour_PerPerson" xml:space="preserve"><value>Pro Person</value></data>
   <data name="Tour_View" xml:space="preserve"><value>Reise ansehen</value></data>
   <data name="Tour_NoRating" xml:space="preserve"><value>Noch keine Bewertungen</value></data>
+  <data name="Tours_HeadEyebrow" xml:space="preserve"><value>Entdecke die Welt</value></data>
+  <data name="Tours_HeadTitle" xml:space="preserve"><value>Finde deine Traumreise</value></data>
+  <data name="Tours_HeadLead" xml:space="preserve"><value>Von Europas ikonischen Städten bis zu den faszinierenden Routen des Fernen Ostens: entdecke die passende Reise.</value></data>
+  <data name="Tours_FilterTitle" xml:space="preserve"><value>Reisen filtern</value></data>
+  <data name="Tours_FilterSub" xml:space="preserve"><value>Grenze ein, um die passende Route zu finden.</value></data>
+  <data name="Tours_SearchGroup" xml:space="preserve"><value>Reisen suchen</value></data>
+  <data name="Tours_Duration" xml:space="preserve"><value>Reisedauer</value></data>
+  <data name="Tours_PriceRange" xml:space="preserve"><value>Preisspanne</value></data>
+  <data name="Tours_Type" xml:space="preserve"><value>Reiseart</value></data>
+  <data name="Tours_RatingGroup" xml:space="preserve"><value>Bewertung</value></data>
+  <data name="Tours_Dur1" xml:space="preserve"><value>1 - 3 Tage</value></data>
+  <data name="Tours_Dur2" xml:space="preserve"><value>4 - 5 Tage</value></data>
+  <data name="Tours_Dur3" xml:space="preserve"><value>6 - 7 Tage</value></data>
+  <data name="Tours_Dur4" xml:space="preserve"><value>8 Tage und mehr</value></data>
+  <data name="Tours_Price1" xml:space="preserve"><value>0 - 25.000 ₺</value></data>
+  <data name="Tours_Price2" xml:space="preserve"><value>25.000 - 40.000 ₺</value></data>
+  <data name="Tours_Price3" xml:space="preserve"><value>40.000 - 60.000 ₺</value></data>
+  <data name="Tours_Price4" xml:space="preserve"><value>ab 60.000 ₺</value></data>
+  <data name="Tours_Rating45" xml:space="preserve"><value>4,5 und mehr</value></data>
+  <data name="Tours_Rating40" xml:space="preserve"><value>4,0 und mehr</value></data>
+  <data name="Tours_Rating35" xml:space="preserve"><value>3,5 und mehr</value></data>
+  <data name="Tours_Apply" xml:space="preserve"><value>Filter anwenden</value></data>
+  <data name="Tours_ClearFilters" xml:space="preserve"><value>Filter zurücksetzen</value></data>
+  <data name="Tours_Sort" xml:space="preserve"><value>Sortieren:</value></data>
+  <data name="Tours_SortRecommended" xml:space="preserve"><value>Empfohlen</value></data>
+  <data name="Tours_SortRating" xml:space="preserve"><value>Beste Bewertung</value></data>
+  <data name="Tours_SortPriceAsc" xml:space="preserve"><value>Preis: aufsteigend</value></data>
+  <data name="Tours_SortPriceDesc" xml:space="preserve"><value>Preis: absteigend</value></data>
+  <data name="Tours_SortNew" xml:space="preserve"><value>Neueste Reisen</value></data>
+  <data name="Tours_EmptyTitle" xml:space="preserve"><value>Keine Reisen entsprechen deinen Kriterien.</value></data>
+  <data name="Tours_EmptyText" xml:space="preserve"><value>Lockere die Filter etwas oder setze alle zurück und beginne neu.</value></data>
+  <data name="Tours_Prev" xml:space="preserve"><value>Zurück</value></data>
+  <data name="Tours_Next" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Tours_CtaEyebrow" xml:space="preserve"><value>Wir helfen gern</value></data>
+  <data name="Tours_CtaTitle" xml:space="preserve"><value>Deine Route nicht gefunden?</value></data>
+  <data name="Tours_CtaText" xml:space="preserve"><value>Nenne uns dein Traumziel und wir finden gemeinsam passende Reiseoptionen.</value></data>
 </root>

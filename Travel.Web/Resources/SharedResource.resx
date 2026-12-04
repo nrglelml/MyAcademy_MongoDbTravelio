@@ -123,7 +123,7 @@
   <data name="Dest_Empty" xml:space="preserve"><value>Henüz destinasyon eklenmedi.</value></data>
   <data name="Tours_Eyebrow" xml:space="preserve"><value>Turlar</value></data>
   <data name="Tours_Lead" xml:space="preserve"><value>Sana uygun turu bul: destinasyon, kategori, fiyat ve tarihe göre filtrele.</value></data>
-  <data name="Tours_SearchPlaceholder" xml:space="preserve"><value>Tur adı ara...</value></data>
+  <data name="Tours_SearchPlaceholder" xml:space="preserve"><value>Tur veya destinasyon ara</value></data>
   <data name="Tours_Results" xml:space="preserve"><value>{0} tur bulundu</value></data>
   <data name="Tour_NextDate" xml:space="preserve"><value>Sıradaki tarih</value></data>
   <data name="Tour_NoDate" xml:space="preserve"><value>Tarih yok</value></data>
@@ -196,4 +196,40 @@
   <data name="Tour_PerPerson" xml:space="preserve"><value>Kişi başı</value></data>
   <data name="Tour_View" xml:space="preserve"><value>Turu İncele</value></data>
   <data name="Tour_NoRating" xml:space="preserve"><value>Henüz puan yok</value></data>
+  <data name="Tours_HeadEyebrow" xml:space="preserve"><value>Dünyayı keşfet</value></data>
+  <data name="Tours_HeadTitle" xml:space="preserve"><value>Hayalindeki Turu Bul</value></data>
+  <data name="Tours_HeadLead" xml:space="preserve"><value>Avrupa'nın ikonik şehirlerinden Uzak Doğu'nun büyüleyici rotalarına kadar sana uygun seyahati keşfet.</value></data>
+  <data name="Tours_FilterTitle" xml:space="preserve"><value>Turları Filtrele</value></data>
+  <data name="Tours_FilterSub" xml:space="preserve"><value>Sana en uygun rotayı bulmak için daralt.</value></data>
+  <data name="Tours_SearchGroup" xml:space="preserve"><value>Tur Ara</value></data>
+  <data name="Tours_Duration" xml:space="preserve"><value>Tur Süresi</value></data>
+  <data name="Tours_PriceRange" xml:space="preserve"><value>Fiyat Aralığı</value></data>
+  <data name="Tours_Type" xml:space="preserve"><value>Tur Tipi</value></data>
+  <data name="Tours_RatingGroup" xml:space="preserve"><value>Değerlendirme</value></data>
+  <data name="Tours_Dur1" xml:space="preserve"><value>1 - 3 Gün</value></data>
+  <data name="Tours_Dur2" xml:space="preserve"><value>4 - 5 Gün</value></data>
+  <data name="Tours_Dur3" xml:space="preserve"><value>6 - 7 Gün</value></data>
+  <data name="Tours_Dur4" xml:space="preserve"><value>8 Gün ve Üzeri</value></data>
+  <data name="Tours_Price1" xml:space="preserve"><value>0 - 25.000 ₺</value></data>
+  <data name="Tours_Price2" xml:space="preserve"><value>25.000 - 40.000 ₺</value></data>
+  <data name="Tours_Price3" xml:space="preserve"><value>40.000 - 60.000 ₺</value></data>
+  <data name="Tours_Price4" xml:space="preserve"><value>60.000 ₺ ve üzeri</value></data>
+  <data name="Tours_Rating45" xml:space="preserve"><value>4.5 ve üzeri</value></data>
+  <data name="Tours_Rating40" xml:space="preserve"><value>4.0 ve üzeri</value></data>
+  <data name="Tours_Rating35" xml:space="preserve"><value>3.5 ve üzeri</value></data>
+  <data name="Tours_Apply" xml:space="preserve"><value>Filtreleri Uygula</value></data>
+  <data name="Tours_ClearFilters" xml:space="preserve"><value>Filtreleri Temizle</value></data>
+  <data name="Tours_Sort" xml:space="preserve"><value>Sırala:</value></data>
+  <data name="Tours_SortRecommended" xml:space="preserve"><value>Önerilen</value></data>
+  <data name="Tours_SortRating" xml:space="preserve"><value>En Yüksek Puan</value></data>
+  <data name="Tours_SortPriceAsc" xml:space="preserve"><value>Fiyat: Düşükten Yükseğe</value></data>
+  <data name="Tours_SortPriceDesc" xml:space="preserve"><value>Fiyat: Yüksekten Düşüğe</value></data>
+  <data name="Tours_SortNew" xml:space="preserve"><value>En Yeni Turlar</value></data>
+  <data name="Tours_EmptyTitle" xml:space="preserve"><value>Aradığın kriterlere uygun tur bulunamadı.</value></data>
+  <data name="Tours_EmptyText" xml:space="preserve"><value>Filtreleri biraz gevşetmeyi dene ya da tümünü temizleyerek yeniden başla.</value></data>
+  <data name="Tours_Prev" xml:space="preserve"><value>Önceki</value></data>
+  <data name="Tours_Next" xml:space="preserve"><value>Sonraki</value></data>
+  <data name="Tours_CtaEyebrow" xml:space="preserve"><value>Yardımcı olalım</value></data>
+  <data name="Tours_CtaTitle" xml:space="preserve"><value>Aradığın Rotayı Bulamadın mı?</value></data>
+  <data name="Tours_CtaText" xml:space="preserve"><value>Hayalindeki destinasyonu bize söyle, sana uygun seyahat seçeneklerini birlikte bulalım.</value></data>
 </root>

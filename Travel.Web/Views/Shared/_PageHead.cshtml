@@ -1,0 +1,9 @@
+﻿@model PageHeadVm
+<header class="page-head">
+    <div class="container">
+        <div class="breadcrumbz mb-3"><a asp-area="" asp-controller="Home" asp-action="Index">@L["Nav_Home"]</a> · @Model.Crumb</div>
+        <div class="eyebrow">@Model.Eyebrow</div>
+        <h1>@Model.Title</h1>
+        <p>@Model.Lead</p>
+    </div>
+</header>

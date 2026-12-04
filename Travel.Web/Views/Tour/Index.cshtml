@@ -1,0 +1,175 @@
+﻿@using Microsoft.AspNetCore.WebUtilities
+@model TourListVm
+@{
+    ViewData["Title"] = L["Nav_Tours"].Value + " — Travelio";
+    var q = Model.Query;
+
+    // Mevcut querystring'den, istenmeyenleri çıkararak URL üretir (sayfalama ve chip kaldırma için)
+    string BuildUrl(Func<string, string, bool> keep, int page = 1)
+    {
+        var items = new List<KeyValuePair<string, string?>>();
+        foreach (var kv in Context.Request.Query)
+        {
+            if (kv.Key == "page") continue;
+            foreach (var v in kv.Value)
+                if (keep(kv.Key, v ?? "")) items.Add(new KeyValuePair<string, string?>(kv.Key, v));
+        }
+        if (page > 1) items.Add(new KeyValuePair<string, string?>("page", page.ToString()));
+        return QueryHelpers.AddQueryString(Url.Action("Index", "Tour", new { area = "" })!, items);
+    }
+    string RemoveValue(string[] keys, string val) => BuildUrl((k, v) => !(keys.Contains(k) && v == val));
+    string RemoveKey(string key) => BuildUrl((k, v) => k != key);
+    string PageUrl(int p) => BuildUrl((k, v) => true, p);
+
+    // Aktif filtre etiketleri
+    var chips = new List<(string Label, string Url)>();
+    foreach (var id in q.Dest)
+    {
+        var o = Model.Destinations.FirstOrDefault(x => x.Id == id);
+        if (o != null) chips.Add((o.Name, RemoveValue(new[] { "dest", "destinationId" }, id)));
+    }
+    foreach (var id in q.Cat)
+    {
+        var o = Model.Categories.FirstOrDefault(x => x.Id == id);
+        if (o != null) chips.Add((o.Name, RemoveValue(new[] { "cat", "categoryId" }, id)));
+    }
+    foreach (var dk in q.Dur)
+    {
+        var o = TourFilterOptions.Durations.FirstOrDefault(x => x.Key == dk);
+        if (o != null) chips.Add((L[o.LabelKey].Value, RemoveValue(new[] { "dur" }, dk)));
+    }
+    foreach (var pk in q.Price)
+    {
+        var o = TourFilterOptions.Prices.FirstOrDefault(x => x.Key == pk);
+        if (o != null) chips.Add((L[o.LabelKey].Value, RemoveValue(new[] { "price" }, pk)));
+    }
+    var ro = TourFilterOptions.Ratings.FirstOrDefault(x => x.Key == q.Rating);
+    if (ro != null) chips.Add((L[ro.LabelKey].Value + " ★", RemoveKey("rating")));
+    if (!string.IsNullOrWhiteSpace(q.Q)) chips.Add(("\"" + q.Q + "\"", RemoveKey("q")));
+    if (q.StartDate.HasValue) chips.Add((q.StartDate.Value.ToString("d MMM yyyy"), RemoveKey("startDate")));
+
+    var sortOptions = new[]
+    {
+        ("onerilen", "Tours_SortRecommended"), ("puan", "Tours_SortRating"),
+        ("fiyat-artan", "Tours_SortPriceAsc"), ("fiyat-azalan", "Tours_SortPriceDesc"),
+        ("yeni", "Tours_SortNew")
+    };
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/tour.css" asp-append-version="true" />
+}
+
+<partial name="_PageHead" model='new PageHeadVm(L["Tours_HeadEyebrow"].Value, L["Tours_HeadTitle"].Value, L["Tours_HeadLead"].Value, L["Nav_Tours"].Value)' />
+
+<section class="listing">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- SIDEBAR (desktop) -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="sticky-side">
+                    <div class="filter-card"><partial name="_TourFilters" model="Model" /></div>
+                </div>
+            </div>
+
+            <!-- RESULTS -->
+            <div class="col-lg-9">
+                <div class="toolbar">
+                    <div>
+                        <h2>@L["Nav_Tours"]</h2>
+                        <div class="count">@string.Format(L["Tours_Results"].Value, Model.Total)</div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn-filter-mobile d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">@L["Common_Filter"]</button>
+                        <div class="sort-wrap">
+                            <label for="sortSelect" class="d-none d-sm-block">@L["Tours_Sort"]</label>
+                            <select id="sortSelect">
+                                @foreach (var (val, key) in sortOptions)
+                                {
+                                    <option value="@val" selected="@(q.Sort == val)">@L[key]</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                @if (chips.Count > 0)
+                {
+                    <div class="active-chips">
+                        @foreach (var c in chips)
+                        {
+                            <a class="chip" href="@c.Url">@c.Label <span class="x">×</span></a>
+                        }
+                    </div>
+                }
+
+                @if (Model.Tours.Count == 0)
+                {
+                    <div class="empty-state">
+                        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg></div>
+                        <h3>@L["Tours_EmptyTitle"]</h3>
+                        <p>@L["Tours_EmptyText"]</p>
+                        <a class="btn btn-teal" asp-area="" asp-controller="Tour" asp-action="Index">@L["Tours_ClearFilters"]</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="row g-4">
+                        @foreach (var t in Model.Tours)
+                        {
+                            <div class="col-md-6"><partial name="_TourCard" model="t" /></div>
+                        }
+                    </div>
+                }
+
+                @if (Model.PageCount > 1)
+                {
+                    <nav class="pager">
+                        <a class="nav-arrow @(Model.Page == 1 ? "disabled" : "")" href="@PageUrl(Model.Page - 1)" aria-label="@L["Tours_Prev"]">←</a>
+                        @for (var i = 1; i <= Model.PageCount; i++)
+                        {
+                            <a class="@(i == Model.Page ? "active" : "")" href="@PageUrl(i)">@i</a>
+                        }
+                        <a class="nav-arrow @(Model.Page == Model.PageCount ? "disabled" : "")" href="@PageUrl(Model.Page + 1)" aria-label="@L["Tours_Next"]">→</a>
+                    </nav>
+                }
+
+                <div class="mini-cta">
+                    <div class="eyebrow">@L["Tours_CtaEyebrow"]</div>
+                    <h2>@L["Tours_CtaTitle"]</h2>
+                    <p>@L["Tours_CtaText"]</p>
+                    <a asp-area="" asp-controller="Pages" asp-action="Contact" class="btn btn-teal">@L["Home_CtaContact"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OFFCANVAS FILTERS (mobil) -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="filterOffcanvas" style="width:320px">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" style="font-family:'Sora';font-weight:700;color:var(--navy)">@L["Common_Filter"]</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="filter-card" style="box-shadow:none;border:none;padding:0"><partial name="_TourFilters" model="Model" /></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Seçim değişince filtreyi otomatik uygula
+        document.querySelectorAll('.filter-form').forEach(function (f) {
+          f.addEventListener('change', function (e) {
+            if (e.target.matches('input[type=checkbox], input[type=radio], input[type=date]')) f.submit();
+          });
+        });
+        // Sıralama: mevcut filtreleri koruyarak sort parametresini değiştir
+        document.getElementById('sortSelect').addEventListener('change', function (e) {
+          var u = new URL(location.href);
+          u.searchParams.set('sort', e.target.value);
+          u.searchParams.delete('page');
+          location.href = u.toString();
+        });
+    </script>
+}

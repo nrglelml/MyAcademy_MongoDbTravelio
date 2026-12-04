@@ -1,0 +1,85 @@
+﻿@model TourListVm
+@{
+    var q = Model.Query;
+}
+<form method="get" asp-area="" asp-controller="Tours" asp-action="Index" class="filter-form">
+    <input type="hidden" name="sort" value="@q.Sort" />
+    <h2>@L["Tours_FilterTitle"]</h2>
+    <p class="filter-sub">@L["Tours_FilterSub"]</p>
+
+    <div class="filter-group">
+        <h3>@L["Tours_SearchGroup"]</h3>
+        <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+            <input type="text" name="q" value="@q.Q" placeholder="@L["Tours_SearchPlaceholder"]" />
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <h3>@L["Tour_Destination"]</h3>
+        @foreach (var o in Model.Destinations)
+        {
+            <label class="fcheck">
+                <span class="lbl"><input type="checkbox" name="dest" value="@o.Id" checked="@q.Dest.Contains(o.Id)" /> @o.Name</span>
+                <span class="cnt">(@o.Count)</span>
+            </label>
+        }
+    </div>
+
+    <div class="filter-group">
+        <h3>@L["Tours_Duration"]</h3>
+        @foreach (var o in TourFilterOptions.Durations)
+        {
+            <label class="fcheck">
+                <span class="lbl"><input type="checkbox" name="dur" value="@o.Key" checked="@q.Dur.Contains(o.Key)" /> @L[o.LabelKey]</span>
+            </label>
+        }
+    </div>
+
+    <div class="filter-group">
+        <h3>@L["Tours_PriceRange"]</h3>
+        @foreach (var o in TourFilterOptions.Prices)
+        {
+            <label class="fcheck">
+                <span class="lbl"><input type="checkbox" name="price" value="@o.Key" checked="@q.Price.Contains(o.Key)" /> @L[o.LabelKey]</span>
+            </label>
+        }
+    </div>
+
+    <div class="filter-group">
+        <h3>@L["Tours_Type"]</h3>
+        @foreach (var o in Model.Categories)
+        {
+            <label class="fcheck">
+                <span class="lbl"><input type="checkbox" name="cat" value="@o.Id" checked="@q.Cat.Contains(o.Id)" /> @o.Name</span>
+                <span class="cnt">(@o.Count)</span>
+            </label>
+        }
+    </div>
+
+    <div class="filter-group">
+        <h3>@L["Tours_RatingGroup"]</h3>
+        @foreach (var o in TourFilterOptions.Ratings)
+        {
+            <label class="fcheck">
+                <span class="lbl">
+                    <input type="radio" name="rating" value="@o.Key" checked="@(q.Rating == o.Key)" />
+                    <span class="stars-opt">@Html.Raw(string.Concat(Enumerable.Range(1, 5).Select(i => i <= o.Stars ? "★" : "<span class='off'>★</span>")))</span>
+                </span>
+                <span class="cnt">@L[o.LabelKey]</span>
+            </label>
+        }
+    </div>
+
+    <div class="filter-group">
+        <h3>@L["Tour_StartDate"]</h3>
+        <div class="search-wrap">
+            <input type="date" name="startDate" value="@(q.StartDate?.ToString("yyyy-MM-dd"))" style="padding-left:.9rem" />
+        </div>
+    </div>
+
+    <div class="filter-actions">
+        <button type="submit" class="btn-teal">@L["Tours_Apply"]</button>
+        <a class="clear-link" asp-area="" asp-controller="Tour" asp-action="Index">@L["Tours_ClearFilters"]</a>
+    </div>
+</form>

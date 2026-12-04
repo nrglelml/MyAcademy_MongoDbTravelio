@@ -63,6 +63,7 @@ builder.Services.AddScoped<IQuestionService, QuestionService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IReportService, ReportService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
+builder.Services.AddScoped<ITourUiService, TourUiService>();
 
 
 

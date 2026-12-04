@@ -38,9 +38,9 @@
             <div class="collapse navbar-collapse" id="nav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link @(IsActive("home") ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">@L["Nav_Home"]</a></li>
-                    <li class="nav-item"><a class="nav-link @(IsActive("tours") ? "active" : "")" asp-area="" asp-controller="Tours" asp-action="Index">@L["Nav_Tours"]</a></li>
-                    <li class="nav-item"><a class="nav-link @(IsActive("destinations") ? "active" : "")" asp-area="" asp-controller="Destinations" asp-action="Index">@L["Nav_Destinations"]</a></li>
-                    <li class="nav-item"><a class="nav-link @(IsActive("comments") ? "active" : "")" asp-area="" asp-controller="Comments" asp-action="Index">@L["Nav_Comments"]</a></li>
+                    <li class="nav-item"><a class="nav-link @(IsActive("tours") ? "active" : "")" asp-area="" asp-controller="Tour" asp-action="Index">@L["Nav_Tours"]</a></li>
+                    <li class="nav-item"><a class="nav-link @(IsActive("destinations") ? "active" : "")" asp-area="" asp-controller="Destination" asp-action="Index">@L["Nav_Destinations"]</a></li>
+                    <li class="nav-item"><a class="nav-link @(IsActive("comments") ? "active" : "")" asp-area="" asp-controller="Comment" asp-action="Index">@L["Nav_Comments"]</a></li>
                     <li class="nav-item"><a class="nav-link @(IsActive("pages", "about") ? "active" : "")" asp-area="" asp-controller="Pages" asp-action="About">@L["Nav_About"]</a></li>
                     <li class="nav-item"><a class="nav-link @(IsActive("pages", "contact") ? "active" : "")" asp-area="" asp-controller="Pages" asp-action="Contact">@L["Nav_Contact"]</a></li>
                 </ul>
