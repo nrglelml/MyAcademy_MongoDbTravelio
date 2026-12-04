@@ -20,3 +20,24 @@ html {
 body {
   margin-bottom: 60px;
 }
+.lang-switch {
+    display: inline-flex;
+    gap: 2px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    padding: 3px
+}
+
+    .lang-switch a {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font: 600 12px 'Inter',sans-serif;
+        color: #64748b;
+        text-decoration: none
+    }
+
+        .lang-switch a.active {
+            background: #0f766e;
+            color: #fff
+        }

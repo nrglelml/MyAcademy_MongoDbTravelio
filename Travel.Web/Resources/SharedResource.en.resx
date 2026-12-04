@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav_Tours" xml:space="preserve"><value>Tours</value></data>
+  <data name="Nav_Destinations" xml:space="preserve"><value>Destinations</value></data>
+  <data name="Nav_Login" xml:space="preserve"><value>Log in</value></data>
+  <data name="Nav_Register" xml:space="preserve"><value>Sign up</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>My Profile</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>Log out</value></data>
+  <data name="Nav_AdminPanel" xml:space="preserve"><value>Admin Panel</value></data>
+  <data name="Footer_Rights" xml:space="preserve"><value>All rights reserved.</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Common_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Common_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>View Details</value></data>
+  <data name="Common_All" xml:space="preserve"><value>All</value></data>
+  <data name="Common_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="Common_Days" xml:space="preserve"><value>Days</value></data>
+  <data name="Common_PerPerson" xml:space="preserve"><value>per person</value></data>
+  <data name="Home_HeroTitle" xml:space="preserve"><value>Discover Your Dream Holiday</value></data>
+  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Hand-picked tours around the world, booked in a click.</value></data>
+  <data name="Home_PopularTours" xml:space="preserve"><value>Popular Tours</value></data>
+  <data name="Home_PopularDestinations" xml:space="preserve"><value>Popular Destinations</value></data>
+  <data name="Stat_Tours" xml:space="preserve"><value>Tours</value></data>
+  <data name="Stat_Destinations" xml:space="preserve"><value>Destinations</value></data>
+  <data name="Stat_Users" xml:space="preserve"><value>Happy Travelers</value></data>
+  <data name="Tour_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Tour_Destination" xml:space="preserve"><value>Destination</value></data>
+  <data name="Tour_MinPrice" xml:space="preserve"><value>Min price</value></data>
+  <data name="Tour_MaxPrice" xml:space="preserve"><value>Max price</value></data>
+  <data name="Tour_StartDate" xml:space="preserve"><value>Start date</value></data>
+  <data name="Tour_NoResults" xml:space="preserve"><value>No tours match your search.</value></data>
+  <data name="Tour_Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Tour_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Tour_Route" xml:space="preserve"><value>Route</value></data>
+  <data name="Tour_Gallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="Tour_Features" xml:space="preserve"><value>Highlights</value></data>
+  <data name="Tour_Program" xml:space="preserve"><value>Day-by-Day Program</value></data>
+  <data name="Tour_Dates" xml:space="preserve"><value>Tour Dates</value></data>
+  <data name="Tour_RemainingQuota" xml:space="preserve"><value>Seats left</value></data>
+  <data name="Tour_SoldOut" xml:space="preserve"><value>Sold out</value></data>
+  <data name="Tour_Reserve" xml:space="preserve"><value>Book Now</value></data>
+  <data name="Res_Adults" xml:space="preserve"><value>Adults</value></data>
+  <data name="Res_Children" xml:space="preserve"><value>Children</value></data>
+  <data name="Res_SelectDate" xml:space="preserve"><value>Select a date</value></data>
+  <data name="Res_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Res_Success" xml:space="preserve"><value>Your reservation was received and is pending confirmation.</value></data>
+  <data name="Res_NoQuota" xml:space="preserve"><value>Not enough seats available for the selected date.</value></data>
+  <data name="Status_Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Status_Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Status_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Comment_Title" xml:space="preserve"><value>Reviews</value></data>
+  <data name="Comment_Write" xml:space="preserve"><value>Write a review</value></data>
+  <data name="Comment_Rating" xml:space="preserve"><value>Rating</value></data>
+  <data name="Fav_Add" xml:space="preserve"><value>Add to favorites</value></data>
+  <data name="Fav_Remove" xml:space="preserve"><value>Remove from favorites</value></data>
+  <data name="Question_Title" xml:space="preserve"><value>Questions</value></data>
+  <data name="Question_Ask" xml:space="preserve"><value>Ask a question</value></data>
+  <data name="Question_Pending" xml:space="preserve"><value>Awaiting answer</value></data>
+  <data name="Profile_Reservations" xml:space="preserve"><value>My Reservations</value></data>
+  <data name="Profile_Favorites" xml:space="preserve"><value>My Favorite Tours</value></data>
+  <data name="Profile_Comments" xml:space="preserve"><value>My Reviews</value></data>
+  <data name="Profile_Questions" xml:space="preserve"><value>My Questions</value></data>
+  <data name="Auth_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>Welcome back</value></data>
+  <data name="Auth_RegisterTitle" xml:space="preserve"><value>Create Account</value></data>
+  <data name="Auth_BackHome" xml:space="preserve"><value>Back to Home</value></data>
+  <data name="Auth_EmailPlaceholder" xml:space="preserve"><value>example@email.com</value></data>
+  <data name="Auth_PasswordPlaceholder" xml:space="preserve"><value>Your password</value></data>
+  <data name="Auth_ShowPassword" xml:space="preserve"><value>Show password</value></data>
+  <data name="Login_VisualTitle" xml:space="preserve"><value>Continue Your Adventure Where You Left Off</value></data>
+  <data name="Login_VisualText" xml:space="preserve"><value>Log in to reach your favorite tours and reservations in one place.</value></data>
+  <data name="Login_Perk1" xml:space="preserve"><value>Your favorite tours are waiting</value></data>
+  <data name="Login_Perk2" xml:space="preserve"><value>View your reservations</value></data>
+  <data name="Login_Perk3" xml:space="preserve"><value>Manage your reviews and questions</value></data>
+  <data name="Login_Lead" xml:space="preserve"><value>Enter your email and password to access your account.</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>Don't have an account?</value></data>
+  <data name="Footer_Tagline" xml:space="preserve"><value>Get ready to explore the world.</value></data>
+  <data name="Reg_Eyebrow" xml:space="preserve"><value>Join the Travelio community</value></data>
+  <data name="Reg_VisualTitle" xml:space="preserve"><value>Your New Adventures Start Here</value></data>
+  <data name="Reg_VisualText" xml:space="preserve"><value>Create your Travelio account, save favorite routes, manage your tours and share your travel experiences.</value></data>
+  <data name="Reg_Perk1" xml:space="preserve"><value>Save your favorite tours</value></data>
+  <data name="Reg_Perk2" xml:space="preserve"><value>Manage your reservations in one place</value></data>
+  <data name="Reg_Perk3" xml:space="preserve"><value>Share your reviews and ratings</value></data>
+  <data name="Reg_Welcome" xml:space="preserve"><value>Welcome to Travelio</value></data>
+  <data name="Reg_Heading" xml:space="preserve"><value>Create Your Account</value></data>
+  <data name="Reg_Lead" xml:space="preserve"><value>Just a few details to plan and manage your trips.</value></data>
+  <data name="Reg_FirstName" xml:space="preserve"><value>First name</value></data>
+  <data name="Reg_LastName" xml:space="preserve"><value>Last name</value></data>
+  <data name="Reg_FirstNamePlaceholder" xml:space="preserve"><value>Your first name</value></data>
+  <data name="Reg_LastNamePlaceholder" xml:space="preserve"><value>Your last name</value></data>
+  <data name="Reg_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Reg_PasswordCreate" xml:space="preserve"><value>Create a password</value></data>
+  <data name="Reg_ConfirmPassword" xml:space="preserve"><value>Confirm Password</value></data>
+  <data name="Reg_PasswordRepeat" xml:space="preserve"><value>Re-enter your password</value></data>
+  <data name="Reg_PasswordHint" xml:space="preserve"><value>Use at least 8 characters, one uppercase letter and one digit.</value></data>
+  <data name="Reg_TermsText" xml:space="preserve"><value>I have read and accept the {0} and the {1}.</value></data>
+  <data name="Reg_TermsLink" xml:space="preserve"><value>Membership Agreement</value></data>
+  <data name="Reg_PrivacyLink" xml:space="preserve"><value>Privacy Policy</value></data>
+  <data name="Reg_HaveAccount" xml:space="preserve"><value>Already have an account?</value></data>
+  <data name="Pwd_Weak" xml:space="preserve"><value>Weak</value></data>
+  <data name="Pwd_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Pwd_Strong" xml:space="preserve"><value>Strong</value></data>
+</root>

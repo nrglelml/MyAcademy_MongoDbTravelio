@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav_Home" xml:space="preserve"><value>Главная</value></data>
+  <data name="Nav_Tours" xml:space="preserve"><value>Туры</value></data>
+  <data name="Nav_Destinations" xml:space="preserve"><value>Направления</value></data>
+  <data name="Nav_Login" xml:space="preserve"><value>Войти</value></data>
+  <data name="Nav_Register" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>Мой профиль</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>Выйти</value></data>
+  <data name="Nav_AdminPanel" xml:space="preserve"><value>Панель управления</value></data>
+  <data name="Footer_Rights" xml:space="preserve"><value>Все права защищены.</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Поиск</value></data>
+  <data name="Common_Filter" xml:space="preserve"><value>Фильтр</value></data>
+  <data name="Common_Clear" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Common_Send" xml:space="preserve"><value>Отправить</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>Подробнее</value></data>
+  <data name="Common_All" xml:space="preserve"><value>Все</value></data>
+  <data name="Common_Day" xml:space="preserve"><value>День</value></data>
+  <data name="Common_Days" xml:space="preserve"><value>дн.</value></data>
+  <data name="Common_PerPerson" xml:space="preserve"><value>за человека</value></data>
+  <data name="Home_HeroTitle" xml:space="preserve"><value>Откройте для себя отдых мечты</value></data>
+  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Лучшие туры по всему миру, бронирование в один клик.</value></data>
+  <data name="Home_PopularTours" xml:space="preserve"><value>Популярные туры</value></data>
+  <data name="Home_PopularDestinations" xml:space="preserve"><value>Популярные направления</value></data>
+  <data name="Stat_Tours" xml:space="preserve"><value>Туров</value></data>
+  <data name="Stat_Destinations" xml:space="preserve"><value>Направлений</value></data>
+  <data name="Stat_Users" xml:space="preserve"><value>Довольных путешественников</value></data>
+  <data name="Tour_Category" xml:space="preserve"><value>Категория</value></data>
+  <data name="Tour_Destination" xml:space="preserve"><value>Направление</value></data>
+  <data name="Tour_MinPrice" xml:space="preserve"><value>Мин. цена</value></data>
+  <data name="Tour_MaxPrice" xml:space="preserve"><value>Макс. цена</value></data>
+  <data name="Tour_StartDate" xml:space="preserve"><value>Дата начала</value></data>
+  <data name="Tour_NoResults" xml:space="preserve"><value>Туры по вашему запросу не найдены.</value></data>
+  <data name="Tour_Duration" xml:space="preserve"><value>Длительность</value></data>
+  <data name="Tour_Price" xml:space="preserve"><value>Цена</value></data>
+  <data name="Tour_Route" xml:space="preserve"><value>Маршрут</value></data>
+  <data name="Tour_Gallery" xml:space="preserve"><value>Галерея</value></data>
+  <data name="Tour_Features" xml:space="preserve"><value>Особенности</value></data>
+  <data name="Tour_Program" xml:space="preserve"><value>Программа по дням</value></data>
+  <data name="Tour_Dates" xml:space="preserve"><value>Даты туров</value></data>
+  <data name="Tour_RemainingQuota" xml:space="preserve"><value>Осталось мест</value></data>
+  <data name="Tour_SoldOut" xml:space="preserve"><value>Распродано</value></data>
+  <data name="Tour_Reserve" xml:space="preserve"><value>Забронировать</value></data>
+  <data name="Res_Adults" xml:space="preserve"><value>Взрослые</value></data>
+  <data name="Res_Children" xml:space="preserve"><value>Дети</value></data>
+  <data name="Res_SelectDate" xml:space="preserve"><value>Выберите дату</value></data>
+  <data name="Res_Total" xml:space="preserve"><value>Итого</value></data>
+  <data name="Res_Success" xml:space="preserve"><value>Бронирование получено и ожидает подтверждения.</value></data>
+  <data name="Res_NoQuota" xml:space="preserve"><value>На выбранную дату недостаточно мест.</value></data>
+  <data name="Status_Pending" xml:space="preserve"><value>Ожидает</value></data>
+  <data name="Status_Confirmed" xml:space="preserve"><value>Подтверждено</value></data>
+  <data name="Status_Cancelled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="Comment_Title" xml:space="preserve"><value>Отзывы</value></data>
+  <data name="Comment_Write" xml:space="preserve"><value>Написать отзыв</value></data>
+  <data name="Comment_Rating" xml:space="preserve"><value>Оценка</value></data>
+  <data name="Fav_Add" xml:space="preserve"><value>В избранное</value></data>
+  <data name="Fav_Remove" xml:space="preserve"><value>Убрать из избранного</value></data>
+  <data name="Question_Title" xml:space="preserve"><value>Вопросы</value></data>
+  <data name="Question_Ask" xml:space="preserve"><value>Задать вопрос</value></data>
+  <data name="Question_Pending" xml:space="preserve"><value>Ожидает ответа</value></data>
+  <data name="Profile_Reservations" xml:space="preserve"><value>Мои бронирования</value></data>
+  <data name="Profile_Favorites" xml:space="preserve"><value>Избранные туры</value></data>
+  <data name="Profile_Comments" xml:space="preserve"><value>Мои отзывы</value></data>
+  <data name="Profile_Questions" xml:space="preserve"><value>Мои вопросы</value></data>
+  <data name="Auth_Email" xml:space="preserve"><value>Эл. почта</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>С возвращением</value></data>
+  <data name="Auth_RegisterTitle" xml:space="preserve"><value>Создать аккаунт</value></data>
+  <data name="Auth_BackHome" xml:space="preserve"><value>На главную</value></data>
+  <data name="Auth_EmailPlaceholder" xml:space="preserve"><value>primer@email.com</value></data>
+  <data name="Auth_PasswordPlaceholder" xml:space="preserve"><value>Ваш пароль</value></data>
+  <data name="Auth_ShowPassword" xml:space="preserve"><value>Показать пароль</value></data>
+  <data name="Login_VisualTitle" xml:space="preserve"><value>Продолжите приключение с того места, где остановились</value></data>
+  <data name="Login_VisualText" xml:space="preserve"><value>Войдите, чтобы видеть избранные туры и бронирования в одном месте.</value></data>
+  <data name="Login_Perk1" xml:space="preserve"><value>Ваши избранные туры ждут вас</value></data>
+  <data name="Login_Perk2" xml:space="preserve"><value>Просматривайте свои бронирования</value></data>
+  <data name="Login_Perk3" xml:space="preserve"><value>Управляйте отзывами и вопросами</value></data>
+  <data name="Login_Lead" xml:space="preserve"><value>Введите эл. почту и пароль, чтобы войти в аккаунт.</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>Нет аккаунта?</value></data>
+  <data name="Footer_Tagline" xml:space="preserve"><value>Готовьтесь открывать мир.</value></data>
+  <data name="Reg_Eyebrow" xml:space="preserve"><value>Присоединяйтесь к сообществу Travelio</value></data>
+  <data name="Reg_VisualTitle" xml:space="preserve"><value>Ваши новые приключения начинаются здесь</value></data>
+  <data name="Reg_VisualText" xml:space="preserve"><value>Создайте аккаунт Travelio, сохраняйте любимые маршруты, управляйте турами и делитесь впечатлениями.</value></data>
+  <data name="Reg_Perk1" xml:space="preserve"><value>Сохраняйте избранные туры</value></data>
+  <data name="Reg_Perk2" xml:space="preserve"><value>Управляйте бронированиями в одном месте</value></data>
+  <data name="Reg_Perk3" xml:space="preserve"><value>Делитесь отзывами и оценками</value></data>
+  <data name="Reg_Welcome" xml:space="preserve"><value>Добро пожаловать в Travelio</value></data>
+  <data name="Reg_Heading" xml:space="preserve"><value>Создайте аккаунт</value></data>
+  <data name="Reg_Lead" xml:space="preserve"><value>Несколько данных — и вы сможете планировать и управлять поездками.</value></data>
+  <data name="Reg_FirstName" xml:space="preserve"><value>Имя</value></data>
+  <data name="Reg_LastName" xml:space="preserve"><value>Фамилия</value></data>
+  <data name="Reg_FirstNamePlaceholder" xml:space="preserve"><value>Ваше имя</value></data>
+  <data name="Reg_LastNamePlaceholder" xml:space="preserve"><value>Ваша фамилия</value></data>
+  <data name="Reg_Phone" xml:space="preserve"><value>Телефон</value></data>
+  <data name="Reg_PasswordCreate" xml:space="preserve"><value>Придумайте пароль</value></data>
+  <data name="Reg_ConfirmPassword" xml:space="preserve"><value>Повтор пароля</value></data>
+  <data name="Reg_PasswordRepeat" xml:space="preserve"><value>Повторите пароль</value></data>
+  <data name="Reg_PasswordHint" xml:space="preserve"><value>Минимум 8 символов, одна заглавная буква и одна цифра.</value></data>
+  <data name="Reg_TermsText" xml:space="preserve"><value>Я прочитал(а) и принимаю {0} и {1}.</value></data>
+  <data name="Reg_TermsLink" xml:space="preserve"><value>Пользовательское соглашение</value></data>
+  <data name="Reg_PrivacyLink" xml:space="preserve"><value>Политика конфиденциальности</value></data>
+  <data name="Reg_HaveAccount" xml:space="preserve"><value>Уже есть аккаунт?</value></data>
+  <data name="Pwd_Weak" xml:space="preserve"><value>Слабый</value></data>
+  <data name="Pwd_Medium" xml:space="preserve"><value>Средний</value></data>
+  <data name="Pwd_Strong" xml:space="preserve"><value>Надёжный</value></data>
+</root>

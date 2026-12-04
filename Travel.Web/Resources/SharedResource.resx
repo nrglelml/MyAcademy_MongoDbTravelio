@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav_Home" xml:space="preserve"><value>Ana Sayfa</value></data>
+  <data name="Nav_Tours" xml:space="preserve"><value>Turlar</value></data>
+  <data name="Nav_Destinations" xml:space="preserve"><value>Destinasyonlar</value></data>
+  <data name="Nav_Login" xml:space="preserve"><value>Giriş Yap</value></data>
+  <data name="Nav_Register" xml:space="preserve"><value>Kayıt Ol</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>Profilim</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>Çıkış Yap</value></data>
+  <data name="Nav_AdminPanel" xml:space="preserve"><value>Yönetim Paneli</value></data>
+  <data name="Footer_Rights" xml:space="preserve"><value>Tüm hakları saklıdır.</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Ara</value></data>
+  <data name="Common_Filter" xml:space="preserve"><value>Filtrele</value></data>
+  <data name="Common_Clear" xml:space="preserve"><value>Temizle</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Common_Send" xml:space="preserve"><value>Gönder</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>Detayları Gör</value></data>
+  <data name="Common_All" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Common_Day" xml:space="preserve"><value>Gün</value></data>
+  <data name="Common_Days" xml:space="preserve"><value>Gün</value></data>
+  <data name="Common_PerPerson" xml:space="preserve"><value>kişi başı</value></data>
+  <data name="Home_HeroTitle" xml:space="preserve"><value>Hayalindeki Tatili Keşfet</value></data>
+  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Dünyanın dört bir yanında seçkin turlar, tek tıkla rezervasyon.</value></data>
+  <data name="Home_PopularTours" xml:space="preserve"><value>Popüler Turlar</value></data>
+  <data name="Home_PopularDestinations" xml:space="preserve"><value>Popüler Destinasyonlar</value></data>
+  <data name="Stat_Tours" xml:space="preserve"><value>Tur</value></data>
+  <data name="Stat_Destinations" xml:space="preserve"><value>Destinasyon</value></data>
+  <data name="Stat_Users" xml:space="preserve"><value>Mutlu Gezgin</value></data>
+  <data name="Tour_Category" xml:space="preserve"><value>Kategori</value></data>
+  <data name="Tour_Destination" xml:space="preserve"><value>Destinasyon</value></data>
+  <data name="Tour_MinPrice" xml:space="preserve"><value>En az fiyat</value></data>
+  <data name="Tour_MaxPrice" xml:space="preserve"><value>En çok fiyat</value></data>
+  <data name="Tour_StartDate" xml:space="preserve"><value>Başlangıç tarihi</value></data>
+  <data name="Tour_NoResults" xml:space="preserve"><value>Aramanıza uygun tur bulunamadı.</value></data>
+  <data name="Tour_Duration" xml:space="preserve"><value>Süre</value></data>
+  <data name="Tour_Price" xml:space="preserve"><value>Fiyat</value></data>
+  <data name="Tour_Route" xml:space="preserve"><value>Rota</value></data>
+  <data name="Tour_Gallery" xml:space="preserve"><value>Galeri</value></data>
+  <data name="Tour_Features" xml:space="preserve"><value>Öne Çıkanlar</value></data>
+  <data name="Tour_Program" xml:space="preserve"><value>Gün Gün Program</value></data>
+  <data name="Tour_Dates" xml:space="preserve"><value>Tur Tarihleri</value></data>
+  <data name="Tour_RemainingQuota" xml:space="preserve"><value>Kalan kontenjan</value></data>
+  <data name="Tour_SoldOut" xml:space="preserve"><value>Tükendi</value></data>
+  <data name="Tour_Reserve" xml:space="preserve"><value>Rezervasyon Yap</value></data>
+  <data name="Res_Adults" xml:space="preserve"><value>Yetişkin</value></data>
+  <data name="Res_Children" xml:space="preserve"><value>Çocuk</value></data>
+  <data name="Res_SelectDate" xml:space="preserve"><value>Tarih seçin</value></data>
+  <data name="Res_Total" xml:space="preserve"><value>Toplam</value></data>
+  <data name="Res_Success" xml:space="preserve"><value>Rezervasyonunuz alındı. Onay bekleniyor.</value></data>
+  <data name="Res_NoQuota" xml:space="preserve"><value>Seçilen tarihte yeterli kontenjan yok.</value></data>
+  <data name="Status_Pending" xml:space="preserve"><value>Beklemede</value></data>
+  <data name="Status_Confirmed" xml:space="preserve"><value>Onaylandı</value></data>
+  <data name="Status_Cancelled" xml:space="preserve"><value>İptal Edildi</value></data>
+  <data name="Comment_Title" xml:space="preserve"><value>Yorumlar</value></data>
+  <data name="Comment_Write" xml:space="preserve"><value>Yorum yaz</value></data>
+  <data name="Comment_Rating" xml:space="preserve"><value>Puan</value></data>
+  <data name="Fav_Add" xml:space="preserve"><value>Favorilere ekle</value></data>
+  <data name="Fav_Remove" xml:space="preserve"><value>Favorilerden çıkar</value></data>
+  <data name="Question_Title" xml:space="preserve"><value>Sorular</value></data>
+  <data name="Question_Ask" xml:space="preserve"><value>Soru sor</value></data>
+  <data name="Question_Pending" xml:space="preserve"><value>Cevap bekleniyor</value></data>
+  <data name="Profile_Reservations" xml:space="preserve"><value>Rezervasyonlarım</value></data>
+  <data name="Profile_Favorites" xml:space="preserve"><value>Favori Turlarım</value></data>
+  <data name="Profile_Comments" xml:space="preserve"><value>Yorumlarım</value></data>
+  <data name="Profile_Questions" xml:space="preserve"><value>Sorularım</value></data>
+  <data name="Auth_Email" xml:space="preserve"><value>E-posta</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>Şifre</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>Tekrar hoş geldin</value></data>
+  <data name="Auth_RegisterTitle" xml:space="preserve"><value>Hesap Oluştur</value></data>
+  <data name="Auth_BackHome" xml:space="preserve"><value>Ana Sayfaya Dön</value></data>
+  <data name="Auth_EmailPlaceholder" xml:space="preserve"><value>ornek@email.com</value></data>
+  <data name="Auth_PasswordPlaceholder" xml:space="preserve"><value>Şifreniz</value></data>
+  <data name="Auth_ShowPassword" xml:space="preserve"><value>Şifreyi göster</value></data>
+  <data name="Login_VisualTitle" xml:space="preserve"><value>Maceraya Kaldığın Yerden Devam Et</value></data>
+  <data name="Login_VisualText" xml:space="preserve"><value>Hesabına giriş yap, favori turlarına ve rezervasyonlarına tek yerden ulaş.</value></data>
+  <data name="Login_Perk1" xml:space="preserve"><value>Favori turların seni bekliyor</value></data>
+  <data name="Login_Perk2" xml:space="preserve"><value>Rezervasyonlarını görüntüle</value></data>
+  <data name="Login_Perk3" xml:space="preserve"><value>Yorum ve sorularını yönet</value></data>
+  <data name="Login_Lead" xml:space="preserve"><value>Hesabına erişmek için e-posta ve şifreni gir.</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>Hesabın yok mu?</value></data>
+  <data name="Footer_Tagline" xml:space="preserve"><value>Dünyayı keşfetmeye hazır ol.</value></data>
+  <data name="Reg_Eyebrow" xml:space="preserve"><value>Travelio topluluğuna katıl</value></data>
+  <data name="Reg_VisualTitle" xml:space="preserve"><value>Yeni Maceraların Burada Başlıyor</value></data>
+  <data name="Reg_VisualText" xml:space="preserve"><value>Travelio hesabını oluştur, favori rotalarını kaydet, turlarını yönet ve seyahat deneyimlerini paylaş.</value></data>
+  <data name="Reg_Perk1" xml:space="preserve"><value>Favori turlarını kaydet</value></data>
+  <data name="Reg_Perk2" xml:space="preserve"><value>Rezervasyonlarını tek yerden yönet</value></data>
+  <data name="Reg_Perk3" xml:space="preserve"><value>Yorum ve değerlendirmelerini paylaş</value></data>
+  <data name="Reg_Welcome" xml:space="preserve"><value>Travelio'ya Hoş Geldin</value></data>
+  <data name="Reg_Heading" xml:space="preserve"><value>Hesabını Oluştur</value></data>
+  <data name="Reg_Lead" xml:space="preserve"><value>Seyahatlerini planlamak ve yönetmek için birkaç bilgi yeterli.</value></data>
+  <data name="Reg_FirstName" xml:space="preserve"><value>Ad</value></data>
+  <data name="Reg_LastName" xml:space="preserve"><value>Soyad</value></data>
+  <data name="Reg_FirstNamePlaceholder" xml:space="preserve"><value>Adınız</value></data>
+  <data name="Reg_LastNamePlaceholder" xml:space="preserve"><value>Soyadınız</value></data>
+  <data name="Reg_Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Reg_PasswordCreate" xml:space="preserve"><value>Şifrenizi oluşturun</value></data>
+  <data name="Reg_ConfirmPassword" xml:space="preserve"><value>Şifre Tekrar</value></data>
+  <data name="Reg_PasswordRepeat" xml:space="preserve"><value>Şifrenizi tekrar girin</value></data>
+  <data name="Reg_PasswordHint" xml:space="preserve"><value>En az 8 karakter, bir büyük harf ve bir rakam kullan.</value></data>
+  <data name="Reg_TermsText" xml:space="preserve"><value>{0} ve {1}'nı okudum ve kabul ediyorum.</value></data>
+  <data name="Reg_TermsLink" xml:space="preserve"><value>Üyelik Sözleşmesi</value></data>
+  <data name="Reg_PrivacyLink" xml:space="preserve"><value>Gizlilik Politikası</value></data>
+  <data name="Reg_HaveAccount" xml:space="preserve"><value>Zaten hesabın var mı?</value></data>
+  <data name="Pwd_Weak" xml:space="preserve"><value>Zayıf</value></data>
+  <data name="Pwd_Medium" xml:space="preserve"><value>Orta</value></data>
+  <data name="Pwd_Strong" xml:space="preserve"><value>Güçlü</value></data>
+</root>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav_Home" xml:space="preserve"><value>Startseite</value></data>
+  <data name="Nav_Tours" xml:space="preserve"><value>Reisen</value></data>
+  <data name="Nav_Destinations" xml:space="preserve"><value>Reiseziele</value></data>
+  <data name="Nav_Login" xml:space="preserve"><value>Anmelden</value></data>
+  <data name="Nav_Register" xml:space="preserve"><value>Registrieren</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>Mein Profil</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>Abmelden</value></data>
+  <data name="Nav_AdminPanel" xml:space="preserve"><value>Verwaltung</value></data>
+  <data name="Footer_Rights" xml:space="preserve"><value>Alle Rechte vorbehalten.</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Suchen</value></data>
+  <data name="Common_Filter" xml:space="preserve"><value>Filtern</value></data>
+  <data name="Common_Clear" xml:space="preserve"><value>Zurücksetzen</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Common_Send" xml:space="preserve"><value>Senden</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>Details ansehen</value></data>
+  <data name="Common_All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Common_Day" xml:space="preserve"><value>Tag</value></data>
+  <data name="Common_Days" xml:space="preserve"><value>Tage</value></data>
+  <data name="Common_PerPerson" xml:space="preserve"><value>pro Person</value></data>
+  <data name="Home_HeroTitle" xml:space="preserve"><value>Entdecke deinen Traumurlaub</value></data>
+  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Ausgewählte Reisen weltweit, mit einem Klick gebucht.</value></data>
+  <data name="Home_PopularTours" xml:space="preserve"><value>Beliebte Reisen</value></data>
+  <data name="Home_PopularDestinations" xml:space="preserve"><value>Beliebte Reiseziele</value></data>
+  <data name="Stat_Tours" xml:space="preserve"><value>Reisen</value></data>
+  <data name="Stat_Destinations" xml:space="preserve"><value>Reiseziele</value></data>
+  <data name="Stat_Users" xml:space="preserve"><value>Zufriedene Reisende</value></data>
+  <data name="Tour_Category" xml:space="preserve"><value>Kategorie</value></data>
+  <data name="Tour_Destination" xml:space="preserve"><value>Reiseziel</value></data>
+  <data name="Tour_MinPrice" xml:space="preserve"><value>Mindestpreis</value></data>
+  <data name="Tour_MaxPrice" xml:space="preserve"><value>Höchstpreis</value></data>
+  <data name="Tour_StartDate" xml:space="preserve"><value>Startdatum</value></data>
+  <data name="Tour_NoResults" xml:space="preserve"><value>Keine passenden Reisen gefunden.</value></data>
+  <data name="Tour_Duration" xml:space="preserve"><value>Dauer</value></data>
+  <data name="Tour_Price" xml:space="preserve"><value>Preis</value></data>
+  <data name="Tour_Route" xml:space="preserve"><value>Route</value></data>
+  <data name="Tour_Gallery" xml:space="preserve"><value>Galerie</value></data>
+  <data name="Tour_Features" xml:space="preserve"><value>Highlights</value></data>
+  <data name="Tour_Program" xml:space="preserve"><value>Tagesprogramm</value></data>
+  <data name="Tour_Dates" xml:space="preserve"><value>Reisetermine</value></data>
+  <data name="Tour_RemainingQuota" xml:space="preserve"><value>Freie Plätze</value></data>
+  <data name="Tour_SoldOut" xml:space="preserve"><value>Ausgebucht</value></data>
+  <data name="Tour_Reserve" xml:space="preserve"><value>Jetzt buchen</value></data>
+  <data name="Res_Adults" xml:space="preserve"><value>Erwachsene</value></data>
+  <data name="Res_Children" xml:space="preserve"><value>Kinder</value></data>
+  <data name="Res_SelectDate" xml:space="preserve"><value>Datum wählen</value></data>
+  <data name="Res_Total" xml:space="preserve"><value>Gesamt</value></data>
+  <data name="Res_Success" xml:space="preserve"><value>Ihre Reservierung wurde empfangen und wird bestätigt.</value></data>
+  <data name="Res_NoQuota" xml:space="preserve"><value>Für das gewählte Datum sind nicht genug Plätze frei.</value></data>
+  <data name="Status_Pending" xml:space="preserve"><value>Ausstehend</value></data>
+  <data name="Status_Confirmed" xml:space="preserve"><value>Bestätigt</value></data>
+  <data name="Status_Cancelled" xml:space="preserve"><value>Storniert</value></data>
+  <data name="Comment_Title" xml:space="preserve"><value>Bewertungen</value></data>
+  <data name="Comment_Write" xml:space="preserve"><value>Bewertung schreiben</value></data>
+  <data name="Comment_Rating" xml:space="preserve"><value>Bewertung</value></data>
+  <data name="Fav_Add" xml:space="preserve"><value>Zu Favoriten</value></data>
+  <data name="Fav_Remove" xml:space="preserve"><value>Aus Favoriten entfernen</value></data>
+  <data name="Question_Title" xml:space="preserve"><value>Fragen</value></data>
+  <data name="Question_Ask" xml:space="preserve"><value>Frage stellen</value></data>
+  <data name="Question_Pending" xml:space="preserve"><value>Antwort ausstehend</value></data>
+  <data name="Profile_Reservations" xml:space="preserve"><value>Meine Reservierungen</value></data>
+  <data name="Profile_Favorites" xml:space="preserve"><value>Meine Favoriten</value></data>
+  <data name="Profile_Comments" xml:space="preserve"><value>Meine Bewertungen</value></data>
+  <data name="Profile_Questions" xml:space="preserve"><value>Meine Fragen</value></data>
+  <data name="Auth_Email" xml:space="preserve"><value>E-Mail</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>Passwort</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>Willkommen zurück</value></data>
+  <data name="Auth_RegisterTitle" xml:space="preserve"><value>Konto erstellen</value></data>
+  <data name="Auth_BackHome" xml:space="preserve"><value>Zur Startseite</value></data>
+  <data name="Auth_EmailPlaceholder" xml:space="preserve"><value>beispiel@email.de</value></data>
+  <data name="Auth_PasswordPlaceholder" xml:space="preserve"><value>Ihr Passwort</value></data>
+  <data name="Auth_ShowPassword" xml:space="preserve"><value>Passwort anzeigen</value></data>
+  <data name="Login_VisualTitle" xml:space="preserve"><value>Setze dein Abenteuer fort, wo du aufgehört hast</value></data>
+  <data name="Login_VisualText" xml:space="preserve"><value>Melde dich an und greife an einem Ort auf deine Lieblingsreisen und Reservierungen zu.</value></data>
+  <data name="Login_Perk1" xml:space="preserve"><value>Deine Lieblingsreisen warten auf dich</value></data>
+  <data name="Login_Perk2" xml:space="preserve"><value>Sieh dir deine Reservierungen an</value></data>
+  <data name="Login_Perk3" xml:space="preserve"><value>Verwalte deine Bewertungen und Fragen</value></data>
+  <data name="Login_Lead" xml:space="preserve"><value>Gib deine E-Mail und dein Passwort ein, um auf dein Konto zuzugreifen.</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>Noch kein Konto?</value></data>
+  <data name="Footer_Tagline" xml:space="preserve"><value>Bereit, die Welt zu entdecken.</value></data>
+  <data name="Reg_Eyebrow" xml:space="preserve"><value>Werde Teil der Travelio-Community</value></data>
+  <data name="Reg_VisualTitle" xml:space="preserve"><value>Deine neuen Abenteuer beginnen hier</value></data>
+  <data name="Reg_VisualText" xml:space="preserve"><value>Erstelle dein Travelio-Konto, speichere Lieblingsrouten, verwalte deine Reisen und teile deine Erfahrungen.</value></data>
+  <data name="Reg_Perk1" xml:space="preserve"><value>Speichere deine Lieblingsreisen</value></data>
+  <data name="Reg_Perk2" xml:space="preserve"><value>Verwalte deine Reservierungen an einem Ort</value></data>
+  <data name="Reg_Perk3" xml:space="preserve"><value>Teile deine Bewertungen und Rezensionen</value></data>
+  <data name="Reg_Welcome" xml:space="preserve"><value>Willkommen bei Travelio</value></data>
+  <data name="Reg_Heading" xml:space="preserve"><value>Erstelle dein Konto</value></data>
+  <data name="Reg_Lead" xml:space="preserve"><value>Ein paar Angaben genügen, um deine Reisen zu planen und zu verwalten.</value></data>
+  <data name="Reg_FirstName" xml:space="preserve"><value>Vorname</value></data>
+  <data name="Reg_LastName" xml:space="preserve"><value>Nachname</value></data>
+  <data name="Reg_FirstNamePlaceholder" xml:space="preserve"><value>Ihr Vorname</value></data>
+  <data name="Reg_LastNamePlaceholder" xml:space="preserve"><value>Ihr Nachname</value></data>
+  <data name="Reg_Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Reg_PasswordCreate" xml:space="preserve"><value>Passwort erstellen</value></data>
+  <data name="Reg_ConfirmPassword" xml:space="preserve"><value>Passwort wiederholen</value></data>
+  <data name="Reg_PasswordRepeat" xml:space="preserve"><value>Passwort erneut eingeben</value></data>
+  <data name="Reg_PasswordHint" xml:space="preserve"><value>Mindestens 8 Zeichen, ein Großbuchstabe und eine Ziffer.</value></data>
+  <data name="Reg_TermsText" xml:space="preserve"><value>Ich habe die {0} und die {1} gelesen und akzeptiere sie.</value></data>
+  <data name="Reg_TermsLink" xml:space="preserve"><value>Mitgliedsvereinbarung</value></data>
+  <data name="Reg_PrivacyLink" xml:space="preserve"><value>Datenschutzerklärung</value></data>
+  <data name="Reg_HaveAccount" xml:space="preserve"><value>Hast du schon ein Konto?</value></data>
+  <data name="Pwd_Weak" xml:space="preserve"><value>Schwach</value></data>
+  <data name="Pwd_Medium" xml:space="preserve"><value>Mittel</value></data>
+  <data name="Pwd_Strong" xml:space="preserve"><value>Stark</value></data>
+</root>
