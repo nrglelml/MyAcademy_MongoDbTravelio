@@ -277,4 +277,17 @@
   <data name="TD_Secure" xml:space="preserve"><value>Безопасное бронирование</value></data>
   <data name="TD_PendingNote" xml:space="preserve"><value>Бронирование подтверждается после одобрения администратором.</value></data>
   <data name="TD_Similar" xml:space="preserve"><value>Вам также может понравиться</value></data>
+  <data name="About_StatTours" xml:space="preserve"><value>Активных туров</value></data>
+  <data name="About_StatDest" xml:space="preserve"><value>Направлений</value></data>
+  <data name="About_StatReviews" xml:space="preserve"><value>Отзывов путешественников</value></data>
+  <data name="About_StatLangs" xml:space="preserve"><value>Языка</value></data>
+  <data name="About_HowTitle" xml:space="preserve"><value>Как это работает</value></data>
+  <data name="About_Step1Title" xml:space="preserve"><value>Выберите тур</value></data>
+  <data name="About_Step1Text" xml:space="preserve"><value>Фильтруйте по направлению, длительности и бюджету и изучите программу по дням.</value></data>
+  <data name="About_Step2Title" xml:space="preserve"><value>Выберите дату</value></data>
+  <data name="About_Step2Text" xml:space="preserve"><value>Выберите дату и число гостей и сразу увидите оставшиеся места.</value></data>
+  <data name="About_Step3Title" xml:space="preserve"><value>Забронируйте</value></data>
+  <data name="About_Step3Text" xml:space="preserve"><value>Войдите, оформите бронирование и следите за ним в профиле.</value></data>
+  <data name="About_CtaTitle" xml:space="preserve"><value>Ваше следующее путешествие ждёт</value></data>
+  <data name="About_CtaText" xml:space="preserve"><value>Откройте для себя туры и найдите маршрут мечты.</value></data>
 </root>

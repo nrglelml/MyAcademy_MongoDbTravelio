@@ -1,0 +1,68 @@
+﻿@model AboutVm
+@{
+    ViewData["Title"] = L["Nav_About"].Value + " — Travelio";
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+}
+<partial name="_PageHead"
+         model='new PageHeadVm(L["About_Eyebrow"].Value, L["Nav_About"].Value, L["About_Lead"].Value, L["Nav_About"].Value)' />
+<div class="container pb-5">
+
+    <!-- Hikaye -->
+    <div class="about-story">
+        <div class="story-text">
+            <h2>@L["About_StoryTitle"]</h2>
+            <p>@L["About_StoryText"]</p>
+        </div>
+        <div class="stat-grid">
+            <div class="stat"><b>@Model.TourCount</b><span>@L["About_StatTours"]</span></div>
+            <div class="stat"><b>@Model.DestinationCount</b><span>@L["About_StatDest"]</span></div>
+            <div class="stat"><b>@Model.ReviewCount</b><span>@L["About_StatReviews"]</span></div>
+            <div class="stat"><b>4</b><span>@L["About_StatLangs"]</span></div>
+        </div>
+    </div>
+
+    <!-- Değerler -->
+    <div class="row g-4 mt-1">
+        <div class="col-md-4">
+            <div class="vcard">
+                <span class="v-ico">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                </span>
+                <h4>@L["About_V1Title"]</h4><p>@L["About_V1Text"]</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="vcard">
+                <span class="v-ico">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>
+                </span>
+                <h4>@L["About_V2Title"]</h4><p>@L["About_V2Text"]</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="vcard">
+                <span class="v-ico">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.3 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.3 9 9" /></svg>
+                </span>
+                <h4>@L["About_V3Title"]</h4><p>@L["About_V3Text"]</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nasıl çalışır -->
+    <h2 class="about-h2">@L["About_HowTitle"]</h2>
+    <div class="row g-4">
+        <div class="col-md-4"><div class="step"><span class="step-no">1</span><h4>@L["About_Step1Title"]</h4><p>@L["About_Step1Text"]</p></div></div>
+        <div class="col-md-4"><div class="step"><span class="step-no">2</span><h4>@L["About_Step2Title"]</h4><p>@L["About_Step2Text"]</p></div></div>
+        <div class="col-md-4"><div class="step"><span class="step-no">3</span><h4>@L["About_Step3Title"]</h4><p>@L["About_Step3Text"]</p></div></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="about-cta">
+        <h3>@L["About_CtaTitle"]</h3>
+        <p>@L["About_CtaText"]</p>
+        <a class="btn btn-light btn-lg-x" asp-area="" asp-controller="Tour" asp-action="Index">@L["About_Cta"]</a>
+    </div>
+</div>

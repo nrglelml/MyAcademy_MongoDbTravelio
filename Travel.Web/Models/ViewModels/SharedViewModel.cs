@@ -49,4 +49,10 @@ namespace Travel.Web.Models.ViewModels
         public List<DestinationCardVm> PopularDestinations { get; set; } = new();
         public List<CommentItemVm> LatestComments { get; set; } = new();
     }
+    public class AboutVm { 
+        public int TourCount { get; set; } 
+        public int DestinationCount { get; set; } 
+        public int ReviewCount { get; set; } 
+    }
+
 }

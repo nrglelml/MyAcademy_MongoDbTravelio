@@ -277,4 +277,17 @@
   <data name="TD_Secure" xml:space="preserve"><value>Secure booking</value></data>
   <data name="TD_PendingNote" xml:space="preserve"><value>Your reservation is confirmed after admin approval.</value></data>
   <data name="TD_Similar" xml:space="preserve"><value>You May Also Like</value></data>
+  <data name="About_StatTours" xml:space="preserve"><value>Active Tours</value></data>
+  <data name="About_StatDest" xml:space="preserve"><value>Destinations</value></data>
+  <data name="About_StatReviews" xml:space="preserve"><value>Traveler Reviews</value></data>
+  <data name="About_StatLangs" xml:space="preserve"><value>Languages</value></data>
+  <data name="About_HowTitle" xml:space="preserve"><value>How It Works</value></data>
+  <data name="About_Step1Title" xml:space="preserve"><value>Pick Your Tour</value></data>
+  <data name="About_Step1Text" xml:space="preserve"><value>Filter by destination, duration and budget, and browse the day-by-day itinerary.</value></data>
+  <data name="About_Step2Title" xml:space="preserve"><value>Choose Your Date</value></data>
+  <data name="About_Step2Text" xml:space="preserve"><value>Pick a date and the number of guests and see the remaining seats instantly.</value></data>
+  <data name="About_Step3Title" xml:space="preserve"><value>Book It</value></data>
+  <data name="About_Step3Text" xml:space="preserve"><value>Log in, make your reservation and track it from your profile.</value></data>
+  <data name="About_CtaTitle" xml:space="preserve"><value>Your Next Trip Is Waiting</value></data>
+  <data name="About_CtaText" xml:space="preserve"><value>Explore the tours and find your dream route.</value></data>
 </root>

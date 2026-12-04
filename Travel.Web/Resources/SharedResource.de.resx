@@ -277,4 +277,17 @@
   <data name="TD_Secure" xml:space="preserve"><value>Sichere Buchung</value></data>
   <data name="TD_PendingNote" xml:space="preserve"><value>Deine Reservierung wird nach Bestätigung durch die Verwaltung gültig.</value></data>
   <data name="TD_Similar" xml:space="preserve"><value>Das könnte dir auch gefallen</value></data>
+  <data name="About_StatTours" xml:space="preserve"><value>Aktive Reisen</value></data>
+  <data name="About_StatDest" xml:space="preserve"><value>Reiseziele</value></data>
+  <data name="About_StatReviews" xml:space="preserve"><value>Reisebewertungen</value></data>
+  <data name="About_StatLangs" xml:space="preserve"><value>Sprachen</value></data>
+  <data name="About_HowTitle" xml:space="preserve"><value>So funktioniert's</value></data>
+  <data name="About_Step1Title" xml:space="preserve"><value>Reise auswählen</value></data>
+  <data name="About_Step1Text" xml:space="preserve"><value>Filtere nach Reiseziel, Dauer und Budget und sieh dir das Tagesprogramm an.</value></data>
+  <data name="About_Step2Title" xml:space="preserve"><value>Termin wählen</value></data>
+  <data name="About_Step2Text" xml:space="preserve"><value>Wähle Termin und Personenzahl und sieh freie Plätze sofort.</value></data>
+  <data name="About_Step3Title" xml:space="preserve"><value>Jetzt buchen</value></data>
+  <data name="About_Step3Text" xml:space="preserve"><value>Melde dich an, buche und verfolge alles in deinem Profil.</value></data>
+  <data name="About_CtaTitle" xml:space="preserve"><value>Deine nächste Reise wartet</value></data>
+  <data name="About_CtaText" xml:space="preserve"><value>Entdecke jetzt die Reisen und finde deine Traumroute.</value></data>
 </root>

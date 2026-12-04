@@ -277,4 +277,17 @@
   <data name="TD_Secure" xml:space="preserve"><value>Güvenli rezervasyon</value></data>
   <data name="TD_PendingNote" xml:space="preserve"><value>Rezervasyonun yönetici onayıyla kesinleşir.</value></data>
   <data name="TD_Similar" xml:space="preserve"><value>Bunları da Beğenebilirsin</value></data>
+  <data name="About_StatTours" xml:space="preserve"><value>Aktif Tur</value></data>
+  <data name="About_StatDest" xml:space="preserve"><value>Destinasyon</value></data>
+  <data name="About_StatReviews" xml:space="preserve"><value>Gezgin Yorumu</value></data>
+  <data name="About_StatLangs" xml:space="preserve"><value>Dil Desteği</value></data>
+  <data name="About_HowTitle" xml:space="preserve"><value>Nasıl Çalışır?</value></data>
+  <data name="About_Step1Title" xml:space="preserve"><value>Turunu Seç</value></data>
+  <data name="About_Step1Text" xml:space="preserve"><value>Destinasyon, süre ve bütçene göre filtrele; gün gün programı incele.</value></data>
+  <data name="About_Step2Title" xml:space="preserve"><value>Tarihini Belirle</value></data>
+  <data name="About_Step2Text" xml:space="preserve"><value>Uygun tarihi ve kişi sayısını seç, kalan kontenjanı anında gör.</value></data>
+  <data name="About_Step3Title" xml:space="preserve"><value>Rezervasyonunu Yap</value></data>
+  <data name="About_Step3Text" xml:space="preserve"><value>Giriş yap, rezervasyonunu oluştur ve profilinden takip et.</value></data>
+  <data name="About_CtaTitle" xml:space="preserve"><value>Bir Sonraki Seyahatin Seni Bekliyor</value></data>
+  <data name="About_CtaText" xml:space="preserve"><value>Hemen turları keşfet, hayalindeki rotayı bul.</value></data>
 </root>
