@@ -1,0 +1,43 @@
+﻿@model TourCardVm
+<article class="tour-card">
+    <div class="tour-media">
+        @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+        {
+            <img src="@Model.CoverImageUrl" alt="@Model.Title" loading="lazy" />
+        }
+        else
+        {
+            <div class="tour-noimg"></div>
+        }
+        @if (!string.IsNullOrEmpty(Model.Category))
+        {
+            <span class="tour-badge">@Model.Category</span>
+        }
+        <button type="button" class="fav" data-tour-id="@Model.Id" aria-label="@L["Fav_Add"]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+        </button>
+    </div>
+    <div class="tour-body">
+        <div class="tour-country">@(string.Join(" · ", new[] { Model.City, Model.Country }.Where(x => !string.IsNullOrEmpty(x))))</div>
+        <h3 class="tour-title">@Model.Title</h3>
+        <div class="tour-meta">
+            <span>🗓️ @Model.DurationDays @L["Tour_DaysShort"]</span>
+            <span class="rating">
+                @if (Model.RatingCount > 0)
+                {
+                    <span class="star">★</span> 
+                    @Model.AvgRating.ToString("0.0")
+                    <span class="rating-count">(@Model.RatingCount)</span>
+                }
+                else
+                {
+                    <span class="rating-count">@L["Tour_NoRating"]</span>
+                }
+            </span>
+        </div>
+        <div class="tour-foot">
+            <div class="price"><small>@L["Tour_PerPerson"]</small><b>@Model.Price.ToString("N0") <span>TL</span></b></div>
+            <a class="btn-incele" asp-area="" asp-controller="Tours" asp-action="Details" asp-route-id="@Model.Id">@L["Tour_View"]</a>
+        </div>
+    </div>
+</article>

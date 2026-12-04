@@ -16,6 +16,7 @@ using Travel.Web.Services.QuestionServices;
 using Travel.Web.Services.ReportServices;
 using Travel.Web.Services.ReservationServices;
 using Travel.Web.Services.TourServices;
+using Travel.Web.Services.UiServices;
 using Travel.Web.Services.UserServices;
 using Travel.Web.Settings;
 
@@ -61,6 +62,7 @@ builder.Services.AddScoped<IReservationService, ReservationService>();
 builder.Services.AddScoped<IQuestionService, QuestionService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IReportService, ReportService>();
+builder.Services.AddScoped<IHomeService, HomeService>();
 
 
 

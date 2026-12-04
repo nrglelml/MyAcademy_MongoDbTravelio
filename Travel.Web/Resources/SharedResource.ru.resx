@@ -25,8 +25,8 @@
   <data name="Common_Day" xml:space="preserve"><value>День</value></data>
   <data name="Common_Days" xml:space="preserve"><value>дн.</value></data>
   <data name="Common_PerPerson" xml:space="preserve"><value>за человека</value></data>
-  <data name="Home_HeroTitle" xml:space="preserve"><value>Откройте для себя отдых мечты</value></data>
-  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Лучшие туры по всему миру, бронирование в один клик.</value></data>
+  <data name="Home_HeroTitle" xml:space="preserve"><value>Готовы открывать мир?</value></data>
+  <data name="Home_HeroSubtitle" xml:space="preserve"><value>От знаковых городов Европы до уникальных маршрутов Дальнего Востока — вас ждут незабываемые впечатления.</value></data>
   <data name="Home_PopularTours" xml:space="preserve"><value>Популярные туры</value></data>
   <data name="Home_PopularDestinations" xml:space="preserve"><value>Популярные направления</value></data>
   <data name="Stat_Tours" xml:space="preserve"><value>Туров</value></data>
@@ -110,4 +110,90 @@
   <data name="Pwd_Weak" xml:space="preserve"><value>Слабый</value></data>
   <data name="Pwd_Medium" xml:space="preserve"><value>Средний</value></data>
   <data name="Pwd_Strong" xml:space="preserve"><value>Надёжный</value></data>
+  <data name="Nav_Comments" xml:space="preserve"><value>Отзывы</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>О нас</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>Контакты</value></data>
+  <data name="Nav_Menu" xml:space="preserve"><value>Меню</value></data>
+  <data name="Footer_Desc" xml:space="preserve"><value>Незабываемые путешествия по всему миру с тщательно продуманными турами.</value></data>
+  <data name="Footer_Explore" xml:space="preserve"><value>Обзор</value></data>
+  <data name="Footer_Support" xml:space="preserve"><value>Поддержка</value></data>
+  <data name="Dest_Eyebrow" xml:space="preserve"><value>Открывайте</value></data>
+  <data name="Dest_Lead" xml:space="preserve"><value>Выберите направление мечты и посмотрите все туры.</value></data>
+  <data name="Dest_TourCount" xml:space="preserve"><value>Туров: {0}</value></data>
+  <data name="Dest_Empty" xml:space="preserve"><value>Направлений пока нет.</value></data>
+  <data name="Tours_Eyebrow" xml:space="preserve"><value>Туры</value></data>
+  <data name="Tours_Lead" xml:space="preserve"><value>Найдите свой тур: фильтр по направлению, категории, цене и дате.</value></data>
+  <data name="Tours_SearchPlaceholder" xml:space="preserve"><value>Поиск по названию...</value></data>
+  <data name="Tours_Results" xml:space="preserve"><value>Найдено туров: {0}</value></data>
+  <data name="Tour_NextDate" xml:space="preserve"><value>Ближайшая дата</value></data>
+  <data name="Tour_NoDate" xml:space="preserve"><value>Нет дат</value></data>
+  <data name="Cm_Eyebrow" xml:space="preserve"><value>Сообщество</value></data>
+  <data name="Cm_Lead" xml:space="preserve"><value>Последние отзывы наших путешественников.</value></data>
+  <data name="Cm_Average" xml:space="preserve"><value>Средняя оценка</value></data>
+  <data name="Cm_Total" xml:space="preserve"><value>Отзывов: {0}</value></data>
+  <data name="Cm_Empty" xml:space="preserve"><value>Отзывов пока нет.</value></data>
+  <data name="Cm_Anonymous" xml:space="preserve"><value>Гость</value></data>
+  <data name="About_Eyebrow" xml:space="preserve"><value>Кто мы</value></data>
+  <data name="About_Lead" xml:space="preserve"><value>Travelio создан, чтобы путешествия были простыми, безопасными и вдохновляющими.</value></data>
+  <data name="About_StoryTitle" xml:space="preserve"><value>Наша история</value></data>
+  <data name="About_StoryText" xml:space="preserve"><value>Мы — группа любителей путешествий — заметили, что найти и забронировать подходящий тур сложнее, чем должно быть. Мы создали Travelio с прозрачными ценами, понятным наличием мест и программой по дням.</value></data>
+  <data name="About_V1Title" xml:space="preserve"><value>Прозрачность</value></data>
+  <data name="About_V1Text" xml:space="preserve"><value>Цена, длительность и наличие мест всегда на виду.</value></data>
+  <data name="About_V2Title" xml:space="preserve"><value>Безопасное бронирование</value></data>
+  <data name="About_V2Text" xml:space="preserve"><value>Наличие мест обновляется мгновенно, двойных броней нет.</value></data>
+  <data name="About_V3Title" xml:space="preserve"><value>Настоящие отзывы</value></data>
+  <data name="About_V3Text" xml:space="preserve"><value>Решайте на основе оценок и отзывов реальных путешественников.</value></data>
+  <data name="About_Cta" xml:space="preserve"><value>Смотреть туры</value></data>
+  <data name="Contact_Eyebrow" xml:space="preserve"><value>Свяжитесь с нами</value></data>
+  <data name="Contact_Lead" xml:space="preserve"><value>Есть вопросы? Заполните форму, и мы скоро свяжемся с вами.</value></data>
+  <data name="Contact_Name" xml:space="preserve"><value>Имя и фамилия</value></data>
+  <data name="Contact_Subject" xml:space="preserve"><value>Тема</value></data>
+  <data name="Contact_Message" xml:space="preserve"><value>Ваше сообщение</value></data>
+  <data name="Contact_Success" xml:space="preserve"><value>Ваше сообщение получено, спасибо!</value></data>
+  <data name="Contact_InfoTitle" xml:space="preserve"><value>Контактная информация</value></data>
+  <data name="Contact_Address" xml:space="preserve"><value>Адрес</value></data>
+  <data name="Contact_Phone" xml:space="preserve"><value>Телефон</value></data>
+  <data name="Contact_Mail" xml:space="preserve"><value>Эл. почта</value></data>
+  <data name="Contact_Hours" xml:space="preserve"><value>Часы работы</value></data>
+  <data name="Contact_HoursText" xml:space="preserve"><value>Пн-Пт 09:00 - 18:00</value></data>
+  <data name="Err_Required" xml:space="preserve"><value>Обязательное поле.</value></data>
+  <data name="Err_Email" xml:space="preserve"><value>Введите корректный адрес эл. почты.</value></data>
+  <data name="Err_MessageShort" xml:space="preserve"><value>Сообщение должно содержать минимум 10 символов.</value></data>
+  <data name="Home_PageTitle" xml:space="preserve"><value>Открой мир</value></data>
+  <data name="Home_Eyebrow" xml:space="preserve"><value>Путешествуйте с Travelio</value></data>
+  <data name="Home_SearchWhere" xml:space="preserve"><value>Куда поедем?</value></data>
+  <data name="Home_SearchBtn" xml:space="preserve"><value>Найти туры</value></data>
+  <data name="Home_StatTours" xml:space="preserve"><value>Туров с гидом</value></data>
+  <data name="Common_Date" xml:space="preserve"><value>Дата</value></data>
+  <data name="Home_ToursEyebrow" xml:space="preserve"><value>Популярные маршруты</value></data>
+  <data name="Home_ToursTitle" xml:space="preserve"><value>Самые популярные туры</value></data>
+  <data name="Home_ToursText" xml:space="preserve"><value>Тщательно спланированные маршруты, которые бронируют чаще всего.</value></data>
+  <data name="Home_ViewAllTours" xml:space="preserve"><value>Все туры</value></data>
+  <data name="Home_NoTours" xml:space="preserve"><value>Туры пока не добавлены.</value></data>
+  <data name="Home_DestEyebrow" xml:space="preserve"><value>Города, которые вдохновляют</value></data>
+  <data name="Home_DestText" xml:space="preserve"><value>Города мечты, в которые миллионы путешественников хотят возвращаться снова и снова.</value></data>
+  <data name="Home_ViewAllDest" xml:space="preserve"><value>Все направления</value></data>
+  <data name="Home_WhyEyebrow" xml:space="preserve"><value>Почему мы</value></data>
+  <data name="Home_WhyTitle" xml:space="preserve"><value>Почему Travelio?</value></data>
+  <data name="Home_WhyText" xml:space="preserve"><value>Не просто тур, а продуманное от начала до конца путешествие.</value></data>
+  <data name="Home_Why1Title" xml:space="preserve"><value>Тщательно отобранные маршруты</value></data>
+  <data name="Home_Why1Text" xml:space="preserve"><value>Каждый тур состоит из реальных впечатлений, проверенных нашими местными экспертами, а не из банальных туристических точек.</value></data>
+  <data name="Home_Why2Title" xml:space="preserve"><value>Никаких скрытых платежей</value></data>
+  <data name="Home_Why2Text" xml:space="preserve"><value>Цена, которую вы видите, — это цена, которую вы платите. Проживание, транспорт и гид — в одном пакете.</value></data>
+  <data name="Home_Why3Title" xml:space="preserve"><value>Мы рядом 24/7</value></data>
+  <data name="Home_Why3Text" xml:space="preserve"><value>Во время поездки наша служба поддержки всего в одном сообщении от вас. Мы сразу придём на помощь.</value></data>
+  <data name="Home_ReviewsEyebrow" xml:space="preserve"><value>Отзывы путешественников</value></data>
+  <data name="Home_ReviewsTitle" xml:space="preserve"><value>Что говорят путешественники?</value></data>
+  <data name="Home_ViewAllReviews" xml:space="preserve"><value>Все отзывы</value></data>
+  <data name="Home_CtaEyebrow" xml:space="preserve"><value>Следующая остановка — вы</value></data>
+  <data name="Home_CtaTitle" xml:space="preserve"><value>Ваше следующее приключение — в одном клике</value></data>
+  <data name="Home_CtaText" xml:space="preserve"><value>Выберите маршрут мечты, остальное оставьте Travelio. Не упустите преимущества раннего бронирования туров с ограниченным числом мест.</value></data>
+  <data name="Home_CtaTours" xml:space="preserve"><value>Смотреть туры</value></data>
+  <data name="Home_CtaContact" xml:space="preserve"><value>Связаться с нами</value></data>
+  <data name="Footer_Corporate" xml:space="preserve"><value>Компания</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Панель управления</value></data>
+  <data name="Tour_DaysShort" xml:space="preserve"><value>дн.</value></data>
+  <data name="Tour_PerPerson" xml:space="preserve"><value>За человека</value></data>
+  <data name="Tour_View" xml:space="preserve"><value>Смотреть тур</value></data>
+  <data name="Tour_NoRating" xml:space="preserve"><value>Оценок пока нет</value></data>
 </root>

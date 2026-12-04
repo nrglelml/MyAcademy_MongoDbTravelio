@@ -25,8 +25,8 @@
   <data name="Common_Day" xml:space="preserve"><value>Gün</value></data>
   <data name="Common_Days" xml:space="preserve"><value>Gün</value></data>
   <data name="Common_PerPerson" xml:space="preserve"><value>kişi başı</value></data>
-  <data name="Home_HeroTitle" xml:space="preserve"><value>Hayalindeki Tatili Keşfet</value></data>
-  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Dünyanın dört bir yanında seçkin turlar, tek tıkla rezervasyon.</value></data>
+  <data name="Home_HeroTitle" xml:space="preserve"><value>Dünyayı Keşfetmeye Hazır Mısın?</value></data>
+  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Avrupa'nın ikonik şehirlerinden Uzak Doğu'nun benzersiz rotalarına kadar unutulmaz deneyimler seni bekliyor.</value></data>
   <data name="Home_PopularTours" xml:space="preserve"><value>Popüler Turlar</value></data>
   <data name="Home_PopularDestinations" xml:space="preserve"><value>Popüler Destinasyonlar</value></data>
   <data name="Stat_Tours" xml:space="preserve"><value>Tur</value></data>
@@ -110,4 +110,90 @@
   <data name="Pwd_Weak" xml:space="preserve"><value>Zayıf</value></data>
   <data name="Pwd_Medium" xml:space="preserve"><value>Orta</value></data>
   <data name="Pwd_Strong" xml:space="preserve"><value>Güçlü</value></data>
+  <data name="Nav_Comments" xml:space="preserve"><value>Yorumlar</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>Hakkımızda</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>İletişim</value></data>
+  <data name="Nav_Menu" xml:space="preserve"><value>Menü</value></data>
+  <data name="Footer_Desc" xml:space="preserve"><value>Dünyanın dört bir yanına, özenle tasarlanmış turlarla unutulmaz seyahatler.</value></data>
+  <data name="Footer_Explore" xml:space="preserve"><value>Keşfet</value></data>
+  <data name="Footer_Support" xml:space="preserve"><value>Destek</value></data>
+  <data name="Dest_Eyebrow" xml:space="preserve"><value>Keşfet</value></data>
+  <data name="Dest_Lead" xml:space="preserve"><value>Hayalindeki rotayı seç, o destinasyondaki tüm turları gör.</value></data>
+  <data name="Dest_TourCount" xml:space="preserve"><value>{0} tur</value></data>
+  <data name="Dest_Empty" xml:space="preserve"><value>Henüz destinasyon eklenmedi.</value></data>
+  <data name="Tours_Eyebrow" xml:space="preserve"><value>Turlar</value></data>
+  <data name="Tours_Lead" xml:space="preserve"><value>Sana uygun turu bul: destinasyon, kategori, fiyat ve tarihe göre filtrele.</value></data>
+  <data name="Tours_SearchPlaceholder" xml:space="preserve"><value>Tur adı ara...</value></data>
+  <data name="Tours_Results" xml:space="preserve"><value>{0} tur bulundu</value></data>
+  <data name="Tour_NextDate" xml:space="preserve"><value>Sıradaki tarih</value></data>
+  <data name="Tour_NoDate" xml:space="preserve"><value>Tarih yok</value></data>
+  <data name="Cm_Eyebrow" xml:space="preserve"><value>Topluluk</value></data>
+  <data name="Cm_Lead" xml:space="preserve"><value>Gezginlerimizin turlar hakkındaki son yorumları.</value></data>
+  <data name="Cm_Average" xml:space="preserve"><value>Ortalama puan</value></data>
+  <data name="Cm_Total" xml:space="preserve"><value>{0} yorum</value></data>
+  <data name="Cm_Empty" xml:space="preserve"><value>Henüz yorum yapılmadı.</value></data>
+  <data name="Cm_Anonymous" xml:space="preserve"><value>Misafir</value></data>
+  <data name="About_Eyebrow" xml:space="preserve"><value>Biz Kimiz</value></data>
+  <data name="About_Lead" xml:space="preserve"><value>Travelio, seyahati kolay, güvenli ve ilham verici hale getirmek için kuruldu.</value></data>
+  <data name="About_StoryTitle" xml:space="preserve"><value>Hikayemiz</value></data>
+  <data name="About_StoryText" xml:space="preserve"><value>Bir grup seyahat tutkunu olarak, doğru turu bulmanın ve rezervasyon yapmanın gereğinden zor olduğunu fark ettik. Travelio'yu; şeffaf fiyat, net kontenjan bilgisi ve gün gün program sunan bir platform olarak tasarladık.</value></data>
+  <data name="About_V1Title" xml:space="preserve"><value>Şeffaflık</value></data>
+  <data name="About_V1Text" xml:space="preserve"><value>Fiyat, süre ve kalan kontenjan her zaman açıkça görünür.</value></data>
+  <data name="About_V2Title" xml:space="preserve"><value>Güvenli Rezervasyon</value></data>
+  <data name="About_V2Text" xml:space="preserve"><value>Kontenjan anında güncellenir, çifte rezervasyon olmaz.</value></data>
+  <data name="About_V3Title" xml:space="preserve"><value>Gerçek Yorumlar</value></data>
+  <data name="About_V3Text" xml:space="preserve"><value>Turlara gerçek gezginlerin puan ve yorumlarıyla karar ver.</value></data>
+  <data name="About_Cta" xml:space="preserve"><value>Turları Keşfet</value></data>
+  <data name="Contact_Eyebrow" xml:space="preserve"><value>Bize Ulaş</value></data>
+  <data name="Contact_Lead" xml:space="preserve"><value>Soruların mı var? Formu doldur, en kısa sürede dönelim.</value></data>
+  <data name="Contact_Name" xml:space="preserve"><value>Ad Soyad</value></data>
+  <data name="Contact_Subject" xml:space="preserve"><value>Konu</value></data>
+  <data name="Contact_Message" xml:space="preserve"><value>Mesajınız</value></data>
+  <data name="Contact_Success" xml:space="preserve"><value>Mesajın bize ulaştı, teşekkürler!</value></data>
+  <data name="Contact_InfoTitle" xml:space="preserve"><value>İletişim Bilgileri</value></data>
+  <data name="Contact_Address" xml:space="preserve"><value>Adres</value></data>
+  <data name="Contact_Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Contact_Mail" xml:space="preserve"><value>E-posta</value></data>
+  <data name="Contact_Hours" xml:space="preserve"><value>Çalışma Saatleri</value></data>
+  <data name="Contact_HoursText" xml:space="preserve"><value>Hafta içi 09:00 - 18:00</value></data>
+  <data name="Err_Required" xml:space="preserve"><value>Bu alan zorunludur.</value></data>
+  <data name="Err_Email" xml:space="preserve"><value>Geçerli bir e-posta girin.</value></data>
+  <data name="Err_MessageShort" xml:space="preserve"><value>Mesaj en az 10 karakter olmalı.</value></data>
+  <data name="Home_PageTitle" xml:space="preserve"><value>Dünyayı Keşfet</value></data>
+  <data name="Home_Eyebrow" xml:space="preserve"><value>Travelio ile keşfet</value></data>
+  <data name="Home_SearchWhere" xml:space="preserve"><value>Nereye gidelim?</value></data>
+  <data name="Home_SearchBtn" xml:space="preserve"><value>Turları Ara</value></data>
+  <data name="Home_StatTours" xml:space="preserve"><value>Rehberli Tur</value></data>
+  <data name="Common_Date" xml:space="preserve"><value>Tarih</value></data>
+  <data name="Home_ToursEyebrow" xml:space="preserve"><value>Popüler rotalar</value></data>
+  <data name="Home_ToursTitle" xml:space="preserve"><value>En Çok Tercih Edilen Turlar</value></data>
+  <data name="Home_ToursText" xml:space="preserve"><value>Gezginlerin en çok rezervasyon yaptığı, özenle planlanmış rotalar.</value></data>
+  <data name="Home_ViewAllTours" xml:space="preserve"><value>Tüm turları gör</value></data>
+  <data name="Home_NoTours" xml:space="preserve"><value>Henüz tur eklenmedi.</value></data>
+  <data name="Home_DestEyebrow" xml:space="preserve"><value>İlham veren şehirler</value></data>
+  <data name="Home_DestText" xml:space="preserve"><value>Milyonlarca gezginin tekrar tekrar dönmek istediği rüya şehirler.</value></data>
+  <data name="Home_ViewAllDest" xml:space="preserve"><value>Tüm destinasyonlar</value></data>
+  <data name="Home_WhyEyebrow" xml:space="preserve"><value>Neden biz</value></data>
+  <data name="Home_WhyTitle" xml:space="preserve"><value>Neden Travelio?</value></data>
+  <data name="Home_WhyText" xml:space="preserve"><value>Sadece bir tur değil, baştan sona düşünülmüş bir seyahat deneyimi.</value></data>
+  <data name="Home_Why1Title" xml:space="preserve"><value>Özenle Seçilmiş Rotalar</value></data>
+  <data name="Home_Why1Text" xml:space="preserve"><value>Her tur, yerel uzmanlarımız tarafından test edilmiş gerçek deneyimlerden oluşur; klişe turistik duraklar değil.</value></data>
+  <data name="Home_Why2Title" xml:space="preserve"><value>Gizli Ücret Yok</value></data>
+  <data name="Home_Why2Text" xml:space="preserve"><value>Gördüğün fiyat ödediğin fiyattır. Konaklama, ulaşım ve rehberlik tek pakette şeffaf şekilde sunulur.</value></data>
+  <data name="Home_Why3Title" xml:space="preserve"><value>7/24 Yanındayız</value></data>
+  <data name="Home_Why3Text" xml:space="preserve"><value>Seyahatin boyunca destek ekibimiz tek mesaj uzağında. Herhangi bir aksilikte anında yanındayız.</value></data>
+  <data name="Home_ReviewsEyebrow" xml:space="preserve"><value>Gezgin yorumları</value></data>
+  <data name="Home_ReviewsTitle" xml:space="preserve"><value>Gezginler Ne Diyor?</value></data>
+  <data name="Home_ViewAllReviews" xml:space="preserve"><value>Tüm yorumlar</value></data>
+  <data name="Home_CtaEyebrow" xml:space="preserve"><value>Sıradaki durak sensin</value></data>
+  <data name="Home_CtaTitle" xml:space="preserve"><value>Bir Sonraki Maceran Bir Tık Uzağında</value></data>
+  <data name="Home_CtaText" xml:space="preserve"><value>Hayalindeki rotayı seç, gerisini Travelio'ya bırak. Sınırlı kontenjanlı turlar için erken rezervasyon avantajlarını kaçırma.</value></data>
+  <data name="Home_CtaTours" xml:space="preserve"><value>Turları Keşfet</value></data>
+  <data name="Home_CtaContact" xml:space="preserve"><value>Bize Ulaş</value></data>
+  <data name="Footer_Corporate" xml:space="preserve"><value>Kurumsal</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Yönetim Paneli</value></data>
+  <data name="Tour_DaysShort" xml:space="preserve"><value>gün</value></data>
+  <data name="Tour_PerPerson" xml:space="preserve"><value>Kişi başı</value></data>
+  <data name="Tour_View" xml:space="preserve"><value>Turu İncele</value></data>
+  <data name="Tour_NoRating" xml:space="preserve"><value>Henüz puan yok</value></data>
 </root>

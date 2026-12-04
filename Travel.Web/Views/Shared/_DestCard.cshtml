@@ -1,0 +1,11 @@
+﻿@model DestinationCardVm
+<a class="dest-card @(Model.Tall ? "tall" : "")" asp-area="" asp-controller="Tours" asp-action="Index" asp-route-destinationId="@Model.Id">
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" alt="@Model.Name" loading="lazy" />
+    }
+    <div class="dest-cap">
+        <h3>@Model.Name</h3>
+        <span>@string.Format(L["Dest_TourCount"].Value, Model.TourCount)</span>
+    </div>
+</a>

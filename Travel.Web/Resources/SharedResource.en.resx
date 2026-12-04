@@ -25,8 +25,8 @@
   <data name="Common_Day" xml:space="preserve"><value>Day</value></data>
   <data name="Common_Days" xml:space="preserve"><value>Days</value></data>
   <data name="Common_PerPerson" xml:space="preserve"><value>per person</value></data>
-  <data name="Home_HeroTitle" xml:space="preserve"><value>Discover Your Dream Holiday</value></data>
-  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Hand-picked tours around the world, booked in a click.</value></data>
+  <data name="Home_HeroTitle" xml:space="preserve"><value>Ready to Explore the World?</value></data>
+  <data name="Home_HeroSubtitle" xml:space="preserve"><value>From Europe's iconic cities to the Far East's unique routes, unforgettable experiences await you.</value></data>
   <data name="Home_PopularTours" xml:space="preserve"><value>Popular Tours</value></data>
   <data name="Home_PopularDestinations" xml:space="preserve"><value>Popular Destinations</value></data>
   <data name="Stat_Tours" xml:space="preserve"><value>Tours</value></data>
@@ -110,4 +110,90 @@
   <data name="Pwd_Weak" xml:space="preserve"><value>Weak</value></data>
   <data name="Pwd_Medium" xml:space="preserve"><value>Medium</value></data>
   <data name="Pwd_Strong" xml:space="preserve"><value>Strong</value></data>
+  <data name="Nav_Comments" xml:space="preserve"><value>Reviews</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>About Us</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Nav_Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Footer_Desc" xml:space="preserve"><value>Unforgettable journeys around the world with carefully designed tours.</value></data>
+  <data name="Footer_Explore" xml:space="preserve"><value>Explore</value></data>
+  <data name="Footer_Support" xml:space="preserve"><value>Support</value></data>
+  <data name="Dest_Eyebrow" xml:space="preserve"><value>Explore</value></data>
+  <data name="Dest_Lead" xml:space="preserve"><value>Pick your dream destination and see all its tours.</value></data>
+  <data name="Dest_TourCount" xml:space="preserve"><value>{0} tours</value></data>
+  <data name="Dest_Empty" xml:space="preserve"><value>No destinations yet.</value></data>
+  <data name="Tours_Eyebrow" xml:space="preserve"><value>Tours</value></data>
+  <data name="Tours_Lead" xml:space="preserve"><value>Find your tour: filter by destination, category, price and date.</value></data>
+  <data name="Tours_SearchPlaceholder" xml:space="preserve"><value>Search tour name...</value></data>
+  <data name="Tours_Results" xml:space="preserve"><value>{0} tours found</value></data>
+  <data name="Tour_NextDate" xml:space="preserve"><value>Next date</value></data>
+  <data name="Tour_NoDate" xml:space="preserve"><value>No dates</value></data>
+  <data name="Cm_Eyebrow" xml:space="preserve"><value>Community</value></data>
+  <data name="Cm_Lead" xml:space="preserve"><value>Latest reviews from our travelers.</value></data>
+  <data name="Cm_Average" xml:space="preserve"><value>Average rating</value></data>
+  <data name="Cm_Total" xml:space="preserve"><value>{0} reviews</value></data>
+  <data name="Cm_Empty" xml:space="preserve"><value>No reviews yet.</value></data>
+  <data name="Cm_Anonymous" xml:space="preserve"><value>Guest</value></data>
+  <data name="About_Eyebrow" xml:space="preserve"><value>Who we are</value></data>
+  <data name="About_Lead" xml:space="preserve"><value>Travelio was built to make travel easy, safe and inspiring.</value></data>
+  <data name="About_StoryTitle" xml:space="preserve"><value>Our Story</value></data>
+  <data name="About_StoryText" xml:space="preserve"><value>As a group of travel enthusiasts, we noticed that finding the right tour and booking it was harder than it should be. We built Travelio as a platform with transparent pricing, clear availability and a day-by-day program.</value></data>
+  <data name="About_V1Title" xml:space="preserve"><value>Transparency</value></data>
+  <data name="About_V1Text" xml:space="preserve"><value>Price, duration and remaining seats are always clearly shown.</value></data>
+  <data name="About_V2Title" xml:space="preserve"><value>Secure Booking</value></data>
+  <data name="About_V2Text" xml:space="preserve"><value>Availability updates instantly, no double bookings.</value></data>
+  <data name="About_V3Title" xml:space="preserve"><value>Real Reviews</value></data>
+  <data name="About_V3Text" xml:space="preserve"><value>Decide with ratings and reviews from real travelers.</value></data>
+  <data name="About_Cta" xml:space="preserve"><value>Explore Tours</value></data>
+  <data name="Contact_Eyebrow" xml:space="preserve"><value>Get in touch</value></data>
+  <data name="Contact_Lead" xml:space="preserve"><value>Have questions? Fill in the form and we will get back to you soon.</value></data>
+  <data name="Contact_Name" xml:space="preserve"><value>Full name</value></data>
+  <data name="Contact_Subject" xml:space="preserve"><value>Subject</value></data>
+  <data name="Contact_Message" xml:space="preserve"><value>Your message</value></data>
+  <data name="Contact_Success" xml:space="preserve"><value>Your message has been received, thank you!</value></data>
+  <data name="Contact_InfoTitle" xml:space="preserve"><value>Contact Information</value></data>
+  <data name="Contact_Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Contact_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Contact_Mail" xml:space="preserve"><value>Email</value></data>
+  <data name="Contact_Hours" xml:space="preserve"><value>Working Hours</value></data>
+  <data name="Contact_HoursText" xml:space="preserve"><value>Mon-Fri 09:00 - 18:00</value></data>
+  <data name="Err_Required" xml:space="preserve"><value>This field is required.</value></data>
+  <data name="Err_Email" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Err_MessageShort" xml:space="preserve"><value>Message must be at least 10 characters.</value></data>
+  <data name="Home_PageTitle" xml:space="preserve"><value>Discover the World</value></data>
+  <data name="Home_Eyebrow" xml:space="preserve"><value>Explore with Travelio</value></data>
+  <data name="Home_SearchWhere" xml:space="preserve"><value>Where to?</value></data>
+  <data name="Home_SearchBtn" xml:space="preserve"><value>Search Tours</value></data>
+  <data name="Home_StatTours" xml:space="preserve"><value>Guided Tours</value></data>
+  <data name="Common_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Home_ToursEyebrow" xml:space="preserve"><value>Popular routes</value></data>
+  <data name="Home_ToursTitle" xml:space="preserve"><value>Most Popular Tours</value></data>
+  <data name="Home_ToursText" xml:space="preserve"><value>Carefully planned routes that travelers book the most.</value></data>
+  <data name="Home_ViewAllTours" xml:space="preserve"><value>View all tours</value></data>
+  <data name="Home_NoTours" xml:space="preserve"><value>No tours added yet.</value></data>
+  <data name="Home_DestEyebrow" xml:space="preserve"><value>Inspiring cities</value></data>
+  <data name="Home_DestText" xml:space="preserve"><value>Dream cities that millions of travelers want to return to again and again.</value></data>
+  <data name="Home_ViewAllDest" xml:space="preserve"><value>All destinations</value></data>
+  <data name="Home_WhyEyebrow" xml:space="preserve"><value>Why us</value></data>
+  <data name="Home_WhyTitle" xml:space="preserve"><value>Why Travelio?</value></data>
+  <data name="Home_WhyText" xml:space="preserve"><value>Not just a tour, but a travel experience thought through from start to finish.</value></data>
+  <data name="Home_Why1Title" xml:space="preserve"><value>Carefully Selected Routes</value></data>
+  <data name="Home_Why1Text" xml:space="preserve"><value>Every tour is built from real experiences tested by our local experts, not cliché tourist stops.</value></data>
+  <data name="Home_Why2Title" xml:space="preserve"><value>No Hidden Fees</value></data>
+  <data name="Home_Why2Text" xml:space="preserve"><value>The price you see is the price you pay. Accommodation, transport and guiding are offered transparently in one package.</value></data>
+  <data name="Home_Why3Title" xml:space="preserve"><value>We're With You 24/7</value></data>
+  <data name="Home_Why3Text" xml:space="preserve"><value>Throughout your trip our support team is just a message away. We are there instantly if anything goes wrong.</value></data>
+  <data name="Home_ReviewsEyebrow" xml:space="preserve"><value>Traveler reviews</value></data>
+  <data name="Home_ReviewsTitle" xml:space="preserve"><value>What Do Travelers Say?</value></data>
+  <data name="Home_ViewAllReviews" xml:space="preserve"><value>All reviews</value></data>
+  <data name="Home_CtaEyebrow" xml:space="preserve"><value>You are the next stop</value></data>
+  <data name="Home_CtaTitle" xml:space="preserve"><value>Your Next Adventure Is One Click Away</value></data>
+  <data name="Home_CtaText" xml:space="preserve"><value>Pick your dream route and leave the rest to Travelio. Don't miss early booking advantages for limited-capacity tours.</value></data>
+  <data name="Home_CtaTours" xml:space="preserve"><value>Explore Tours</value></data>
+  <data name="Home_CtaContact" xml:space="preserve"><value>Contact Us</value></data>
+  <data name="Footer_Corporate" xml:space="preserve"><value>Company</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Admin Panel</value></data>
+  <data name="Tour_DaysShort" xml:space="preserve"><value>days</value></data>
+  <data name="Tour_PerPerson" xml:space="preserve"><value>Per person</value></data>
+  <data name="Tour_View" xml:space="preserve"><value>View Tour</value></data>
+  <data name="Tour_NoRating" xml:space="preserve"><value>No ratings yet</value></data>
 </root>

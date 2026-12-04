@@ -1,8 +1,200 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeVm
+@{
+    ViewData["Title"] = "Travelio — " + L["Home_PageTitle"].Value;
+    var d = Model.PopularDestinations;
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- HERO -->
+<header class="hero">
+    <div class="container hero-content">
+        <div class="eyebrow mb-3">@L["Home_Eyebrow"]</div>
+        <h1>@L["Home_HeroTitle"]</h1>
+        <p class="lead">@L["Home_HeroSubtitle"]</p>
+
+        <form method="get" asp-area="" asp-controller="Tours" asp-action="Index" class="search-box">
+            <div class="row g-0 align-items-center">
+                <div class="col-md-3 search-field">
+                    <label>@L["Tour_Destination"]</label>
+                    <select class="control" name="destinationId">
+                        <option value="">@L["Home_SearchWhere"]</option>
+                        @foreach (var o in Model.Destinations)
+                        {
+                            <option value="@o.Id">@o.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3 search-field">
+                    <label>@L["Common_Date"]</label>
+                    <input class="control" type="date" name="startDate" />
+                </div>
+                <div class="col-md-3 search-field">
+                    <label>@L["Tour_Category"]</label>
+                    <select class="control" name="categoryId">
+                        <option value="">@L["Common_All"]</option>
+                        @foreach (var o in Model.Categories)
+                        {
+                            <option value="@o.Id">@o.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3 p-2">
+                    <button type="submit" class="btn-teal">@L["Home_SearchBtn"]</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="stats-row">
+            <div class="stat"><b>@Model.DestinationCount.ToString("N0")</b><span>@L["Tour_Destination"]</span></div>
+            <div class="stat"><b>@Model.TourCount.ToString("N0")</b><span>@L["Home_StatTours"]</span></div>
+            <div class="stat"><b>@Model.UserCount.ToString("N0")</b><span>@L["Stat_Users"]</span></div>
+        </div>
+    </div>
+</header>
+
+<!-- TOURS -->
+<section class="sec" id="turlar">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-5">
+            <div class="section-head">
+                <div class="eyebrow">@L["Home_ToursEyebrow"]</div>
+                <h2>@L["Home_ToursTitle"]</h2>
+                <p>@L["Home_ToursText"]</p>
+            </div>
+            <a asp-area="" asp-controller="Tours" asp-action="Index" class="btn btn-teal d-none d-md-inline-block mt-3">@L["Home_ViewAllTours"]</a>
+        </div>
+
+        @if (Model.PopularTours.Count == 0)
+        {
+            <div class="empty-box">@L["Home_NoTours"]</div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var t in Model.PopularTours)
+                {
+                    <div class="col-md-6 col-lg-4"><partial name="_TourCard" model="t" /></div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- DESTINATIONS -->
+@if (d.Count > 0)
+{
+    <section class="sec dest-section" id="destinasyonlar">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-5">
+                <div class="section-head">
+                    <div class="eyebrow">@L["Home_DestEyebrow"]</div>
+                    <h2>@L["Home_PopularDestinations"]</h2>
+                    <p>@L["Home_DestText"]</p>
+                </div>
+                <a asp-area="" asp-controller="Destinations" asp-action="Index" class="btn-ghost mt-3">@L["Home_ViewAllDest"]</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6"><partial name="_DestCard" model="d[0]" /></div>
+                @if (d.Count > 1)
+                {
+                    <div class="col-lg-6">
+                        <div class="row g-4">
+                            <div class="col-12"><partial name="_DestCard" model="d[1]" /></div>
+                            @if (d.Count > 2)
+                            {
+                                <div class="col-md-6"><partial name="_DestCard" model="d[2]" /></div>
+                            }
+                            @if (d.Count > 3)
+                            {
+                                <div class="col-md-6"><partial name="_DestCard" model="d[3]" /></div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- WHY -->
+<section class="sec" id="hakkimizda">
+    <div class="container">
+        <div class="section-head mb-5">
+            <div class="eyebrow">@L["Home_WhyEyebrow"]</div>
+            <h2>@L["Home_WhyTitle"]</h2>
+            <p>@L["Home_WhyText"]</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg></div>
+                    <h4>@L["Home_Why1Title"]</h4>
+                    <p>@L["Home_Why1Text"]</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg></div>
+                    <h4>@L["Home_Why2Title"]</h4>
+                    <p>@L["Home_Why2Text"]</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1" /><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /><line x1="6" y1="1" x2="6" y2="4" /><line x1="10" y1="1" x2="10" y2="4" /><line x1="14" y1="1" x2="14" y2="4" /></svg></div>
+                    <h4>@L["Home_Why3Title"]</h4>
+                    <p>@L["Home_Why3Text"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+@if (Model.LatestComments.Count > 0)
+{
+    <section class="sec bg-white" id="yorumlar">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-5">
+                <div class="section-head">
+                    <div class="eyebrow">@L["Home_ReviewsEyebrow"]</div>
+                    <h2>@L["Home_ReviewsTitle"]</h2>
+                </div>
+                <a asp-area="" asp-controller="Comments" asp-action="Index" class="btn btn-teal d-none d-md-inline-block mt-3">@L["Home_ViewAllReviews"]</a>
+            </div>
+            <div class="row g-4">
+                @foreach (var c in Model.LatestComments)
+                {
+                    var name = string.IsNullOrWhiteSpace(c.UserName) ? L["Cm_Anonymous"].Value : c.UserName;
+                    <div class="col-md-4">
+                        <div class="review-card">
+                            <div class="review-stars">@(new string('★', c.Rating))@(new string('☆', 5 - c.Rating))</div>
+                            <p>@c.Text</p>
+                            <div class="review-user">
+                                <span class="r-avatar">@name.Substring(0, 1).ToUpperInvariant()</span>
+                                <div><b>@name</b><span>@c.TourTitle</span></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- CTA -->
+<section class="sec" id="iletisim">
+    <div class="container">
+        <div class="cta-wrap text-center">
+            <div class="eyebrow" style="color:#7fe3e3">@L["Home_CtaEyebrow"]</div>
+            <h2 class="mt-2">@L["Home_CtaTitle"]</h2>
+            <p>@L["Home_CtaText"]</p>
+            <div class="mt-4 d-flex gap-3 justify-content-center flex-wrap">
+                <a asp-area="" asp-controller="Tours" asp-action="Index" class="btn btn-teal">@L["Home_CtaTours"]</a>
+                <a asp-area="" asp-controller="Pages" asp-action="Contact" class="btn-ghost">@L["Home_CtaContact"]</a>
+            </div>
+        </div>
+    </div>
+</section>
