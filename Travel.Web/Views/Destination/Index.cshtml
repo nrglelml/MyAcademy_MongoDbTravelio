@@ -1,0 +1,22 @@
+﻿@model List<DestinationCardVm>
+@{
+    ViewData["Title"] = L["Nav_Destinations"].Value + " — Travelio";
+}
+<partial name="_PageHead"
+         model='new PageHeadVm(L["Dest_Eyebrow"].Value, L["Nav_Destinations"].Value, L["Dest_Lead"].Value, L["Nav_Destinations"].Value)' />
+
+<div class="container pb-5">
+    @if (Model.Count == 0)
+    {
+        <div class="empty-box">@L["Dest_Empty"]</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var d in Model)
+            {
+                <div class="col-md-6 col-lg-4"><partial name="_DestCard" model="d" /></div>
+            }
+        </div>
+    }
+</div>
