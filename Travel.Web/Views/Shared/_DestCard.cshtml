@@ -1,5 +1,5 @@
 ﻿@model DestinationCardVm
-<a class="dest-card @(Model.Tall ? "tall" : "")" asp-area="" asp-controller="Tours" asp-action="Index" asp-route-destinationId="@Model.Id">
+<a class="dest-card @(Model.Tall ? "tall" : "")" asp-area="" asp-controller="Tour" asp-action="Index" asp-route-destinationId="@Model.Id">
     @if (!string.IsNullOrEmpty(Model.ImageUrl))
     {
         <img src="@Model.ImageUrl" alt="@Model.Name" loading="lazy" />

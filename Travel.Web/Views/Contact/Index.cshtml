@@ -1,0 +1,58 @@
+﻿@model ContactForm
+@{
+    ViewData["Title"] = L["Nav_Contact"].Value + " — Travelio";
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+}
+<partial name="_PageHead"
+         model='new PageHeadVm(L["Contact_Eyebrow"].Value, L["Nav_Contact"].Value, L["Contact_Lead"].Value, L["Nav_Contact"].Value)' />
+         <br />
+<div class="container pb-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="form-card">
+                @if (TempData["ContactSuccess"] is string ok)
+                {
+                    <div class="alert alert-success py-2">@ok</div>
+                }
+                <form asp-area="" asp-controller="Contact" asp-action="Index" method="post" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Name">@L["Contact_Name"]</label>
+                            <input asp-for="Name" autocomplete="name" />
+                            <span asp-validation-for="Name" class="err-msg"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email">@L["Auth_Email"]</label>
+                            <input asp-for="Email" type="email" autocomplete="email" />
+                            <span asp-validation-for="Email" class="err-msg"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Subject">@L["Contact_Subject"]</label>
+                            <input asp-for="Subject" />
+                            <span asp-validation-for="Subject" class="err-msg"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Message">@L["Contact_Message"]</label>
+                            <textarea asp-for="Message" rows="6"></textarea>
+                            <span asp-validation-for="Message" class="err-msg"></span>
+                        </div>
+                        <div class="col-12"><button type="submit" class="btn btn-teal btn-lg-x">@L["Common_Send"]</button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="info-card">
+                <h4>@L["Contact_InfoTitle"]</h4>
+                <ul>
+                    <li><small>@L["Contact_Address"]</small>İstanbul, Türkiye</li>
+                    <li><small>@L["Contact_Phone"]</small>+90 212 000 00 00</li>
+                    <li><small>@L["Contact_Mail"]</small>info@travelio.com</li>
+                    <li><small>@L["Contact_Hours"]</small>@L["Contact_HoursText"]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

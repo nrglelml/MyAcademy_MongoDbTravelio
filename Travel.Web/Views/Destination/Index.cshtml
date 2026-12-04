@@ -2,9 +2,10 @@
 @{
     ViewData["Title"] = L["Nav_Destinations"].Value + " — Travelio";
 }
+<br />
 <partial name="_PageHead"
          model='new PageHeadVm(L["Dest_Eyebrow"].Value, L["Nav_Destinations"].Value, L["Dest_Lead"].Value, L["Nav_Destinations"].Value)' />
-
+         <br />
 <div class="container pb-5">
     @if (Model.Count == 0)
     {

@@ -14,7 +14,7 @@
         <h1>@L["Home_HeroTitle"]</h1>
         <p class="lead">@L["Home_HeroSubtitle"]</p>
 
-        <form method="get" asp-area="" asp-controller="Tours" asp-action="Index" class="search-box">
+        <form method="get" asp-area="" asp-controller="Tour"  asp-action="Index" class="search-box">
             <div class="row g-0 align-items-center">
                 <div class="col-md-3 search-field">
                     <label>@L["Tour_Destination"]</label>
@@ -63,7 +63,7 @@
                 <h2>@L["Home_ToursTitle"]</h2>
                 <p>@L["Home_ToursText"]</p>
             </div>
-            <a asp-area="" asp-controller="Tours" asp-action="Index" class="btn btn-teal d-none d-md-inline-block mt-3">@L["Home_ViewAllTours"]</a>
+            <a asp-area="" asp-controller="Tour" asp-action="Index" class="btn btn-teal d-none d-md-inline-block mt-3">@L["Home_ViewAllTours"]</a>
         </div>
 
         @if (Model.PopularTours.Count == 0)
@@ -192,8 +192,8 @@
             <h2 class="mt-2">@L["Home_CtaTitle"]</h2>
             <p>@L["Home_CtaText"]</p>
             <div class="mt-4 d-flex gap-3 justify-content-center flex-wrap">
-                <a asp-area="" asp-controller="Tours" asp-action="Index" class="btn btn-teal">@L["Home_CtaTours"]</a>
-                <a asp-area="" asp-controller="Pages" asp-action="Contact" class="btn-ghost">@L["Home_CtaContact"]</a>
+                <a asp-area="" asp-controller="Tour" asp-action="Index" class="btn btn-teal">@L["Home_CtaTours"]</a>
+                <a asp-area="" asp-controller="Contact" asp-action="Index" class="btn-ghost">@L["Home_CtaContact"]</a>
             </div>
         </div>
     </div>
