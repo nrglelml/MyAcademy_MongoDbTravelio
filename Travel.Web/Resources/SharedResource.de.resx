@@ -232,4 +232,49 @@
   <data name="Tours_CtaEyebrow" xml:space="preserve"><value>Wir helfen gern</value></data>
   <data name="Tours_CtaTitle" xml:space="preserve"><value>Deine Route nicht gefunden?</value></data>
   <data name="Tours_CtaText" xml:space="preserve"><value>Nenne uns dein Traumziel und wir finden gemeinsam passende Reiseoptionen.</value></data>
+  <data name="TD_Share" xml:space="preserve"><value>Teilen</value></data>
+  <data name="TD_LinkCopied" xml:space="preserve"><value>Link kopiert</value></data>
+  <data name="TD_ReviewsCount" xml:space="preserve"><value>{0} Bewertungen</value></data>
+  <data name="TD_DaysNights" xml:space="preserve"><value>{0} Tage / {1} Nächte</value></data>
+  <data name="TD_MorePhotos" xml:space="preserve"><value>+{0} Fotos</value></data>
+  <data name="TD_About" xml:space="preserve"><value>Über die Reise</value></data>
+  <data name="TD_Highlights" xml:space="preserve"><value>Highlights der Reise</value></data>
+  <data name="TD_Program" xml:space="preserve"><value>Tagesprogramm</value></data>
+  <data name="TD_Info" xml:space="preserve"><value>Reiseinformationen</value></data>
+  <data name="TD_Country" xml:space="preserve"><value>Land</value></data>
+  <data name="TD_City" xml:space="preserve"><value>Stadt</value></data>
+  <data name="TD_DayTag" xml:space="preserve"><value>Tag {0}</value></data>
+  <data name="TD_GuestReviews" xml:space="preserve"><value>Gästebewertungen</value></data>
+  <data name="TD_StarsLabel" xml:space="preserve"><value>{0} Sterne</value></data>
+  <data name="TD_NoReviews" xml:space="preserve"><value>Für diese Reise gibt es noch keine Bewertungen.</value></data>
+  <data name="TD_WriteBoxTitle" xml:space="preserve"><value>Hast du an dieser Reise teilgenommen?</value></data>
+  <data name="TD_WriteBoxText" xml:space="preserve"><value>Teile deine Erfahrung mit anderen Reisenden.</value></data>
+  <data name="TD_WriteReview" xml:space="preserve"><value>Bewertung schreiben</value></data>
+  <data name="TD_ShareExp" xml:space="preserve"><value>Teile deine Erfahrung</value></data>
+  <data name="TD_YourRating" xml:space="preserve"><value>Deine Bewertung</value></data>
+  <data name="TD_YourComment" xml:space="preserve"><value>Dein Kommentar</value></data>
+  <data name="TD_CommentPlaceholder" xml:space="preserve"><value>Beschreibe deine Reiseerfahrung in ein paar Sätzen...</value></data>
+  <data name="TD_SendReview" xml:space="preserve"><value>Bewertung absenden</value></data>
+  <data name="TD_PickRating" xml:space="preserve"><value>Bitte wähle eine Bewertung.</value></data>
+  <data name="TD_QATitle" xml:space="preserve"><value>Fragen zur Reise</value></data>
+  <data name="TD_NoQuestions" xml:space="preserve"><value>Für diese Reise gibt es noch keine beantworteten Fragen.</value></data>
+  <data name="TD_AskTitle" xml:space="preserve"><value>Möchtest du etwas über diese Reise wissen?</value></data>
+  <data name="TD_AskPlaceholder" xml:space="preserve"><value>Schreibe deine Frage...</value></data>
+  <data name="TD_AskSend" xml:space="preserve"><value>Frage senden</value></data>
+  <data name="TD_AskNote" xml:space="preserve"><value>Deine Frage erscheint hier, sobald sie beantwortet wurde.</value></data>
+  <data name="TD_LoginToAct" xml:space="preserve"><value>Dafür musst du dich anmelden.</value></data>
+  <data name="TD_PriceNote" xml:space="preserve"><value>Steuern und genannte Leistungen sind inbegriffen.</value></data>
+  <data name="TD_TourDate" xml:space="preserve"><value>Reisetermin</value></data>
+  <data name="TD_Seats" xml:space="preserve"><value>Nur noch {0} Plätze</value></data>
+  <data name="TD_NoDates" xml:space="preserve"><value>Aktuell sind keine Termine buchbar.</value></data>
+  <data name="TD_Guests" xml:space="preserve"><value>Anzahl der Gäste</value></data>
+  <data name="TD_AdultAge" xml:space="preserve"><value>Ab 12 Jahren</value></data>
+  <data name="TD_ChildAge" xml:space="preserve"><value>2 - 11 Jahre</value></data>
+  <data name="TD_AdultLine" xml:space="preserve"><value>{0} Erwachsene</value></data>
+  <data name="TD_ChildLine" xml:space="preserve"><value>{0} Kinder</value></data>
+  <data name="TD_Subtotal" xml:space="preserve"><value>Zwischensumme</value></data>
+  <data name="TD_LoginToReserve" xml:space="preserve"><value>Zum Buchen musst du dich anmelden.</value></data>
+  <data name="TD_Secure" xml:space="preserve"><value>Sichere Buchung</value></data>
+  <data name="TD_PendingNote" xml:space="preserve"><value>Deine Reservierung wird nach Bestätigung durch die Verwaltung gültig.</value></data>
+  <data name="TD_Similar" xml:space="preserve"><value>Das könnte dir auch gefallen</value></data>
 </root>

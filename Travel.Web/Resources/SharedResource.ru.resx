@@ -232,4 +232,49 @@
   <data name="Tours_CtaEyebrow" xml:space="preserve"><value>Давайте поможем</value></data>
   <data name="Tours_CtaTitle" xml:space="preserve"><value>Не нашли свой маршрут?</value></data>
   <data name="Tours_CtaText" xml:space="preserve"><value>Расскажите о направлении мечты, и мы вместе подберём подходящие варианты.</value></data>
+  <data name="TD_Share" xml:space="preserve"><value>Поделиться</value></data>
+  <data name="TD_LinkCopied" xml:space="preserve"><value>Ссылка скопирована</value></data>
+  <data name="TD_ReviewsCount" xml:space="preserve"><value>Отзывов: {0}</value></data>
+  <data name="TD_DaysNights" xml:space="preserve"><value>{0} дн. / {1} ноч.</value></data>
+  <data name="TD_MorePhotos" xml:space="preserve"><value>+{0} фото</value></data>
+  <data name="TD_About" xml:space="preserve"><value>О туре</value></data>
+  <data name="TD_Highlights" xml:space="preserve"><value>Особенности тура</value></data>
+  <data name="TD_Program" xml:space="preserve"><value>Программа по дням</value></data>
+  <data name="TD_Info" xml:space="preserve"><value>Информация о туре</value></data>
+  <data name="TD_Country" xml:space="preserve"><value>Страна</value></data>
+  <data name="TD_City" xml:space="preserve"><value>Город</value></data>
+  <data name="TD_DayTag" xml:space="preserve"><value>День {0}</value></data>
+  <data name="TD_GuestReviews" xml:space="preserve"><value>Отзывы гостей</value></data>
+  <data name="TD_StarsLabel" xml:space="preserve"><value>{0} зв.</value></data>
+  <data name="TD_NoReviews" xml:space="preserve"><value>Отзывов об этом туре пока нет.</value></data>
+  <data name="TD_WriteBoxTitle" xml:space="preserve"><value>Вы участвовали в этом туре?</value></data>
+  <data name="TD_WriteBoxText" xml:space="preserve"><value>Поделитесь впечатлениями с другими путешественниками.</value></data>
+  <data name="TD_WriteReview" xml:space="preserve"><value>Написать отзыв</value></data>
+  <data name="TD_ShareExp" xml:space="preserve"><value>Поделитесь впечатлениями</value></data>
+  <data name="TD_YourRating" xml:space="preserve"><value>Ваша оценка</value></data>
+  <data name="TD_YourComment" xml:space="preserve"><value>Ваш отзыв</value></data>
+  <data name="TD_CommentPlaceholder" xml:space="preserve"><value>Опишите ваши впечатления от тура в нескольких предложениях...</value></data>
+  <data name="TD_SendReview" xml:space="preserve"><value>Отправить отзыв</value></data>
+  <data name="TD_PickRating" xml:space="preserve"><value>Пожалуйста, выберите оценку.</value></data>
+  <data name="TD_QATitle" xml:space="preserve"><value>Вопросы о туре</value></data>
+  <data name="TD_NoQuestions" xml:space="preserve"><value>Ответов на вопросы об этом туре пока нет.</value></data>
+  <data name="TD_AskTitle" xml:space="preserve"><value>Есть вопрос об этом туре?</value></data>
+  <data name="TD_AskPlaceholder" xml:space="preserve"><value>Напишите свой вопрос...</value></data>
+  <data name="TD_AskSend" xml:space="preserve"><value>Отправить вопрос</value></data>
+  <data name="TD_AskNote" xml:space="preserve"><value>Ваш вопрос появится здесь после ответа.</value></data>
+  <data name="TD_LoginToAct" xml:space="preserve"><value>Для этого действия необходимо войти.</value></data>
+  <data name="TD_PriceNote" xml:space="preserve"><value>Налоги и указанные услуги включены.</value></data>
+  <data name="TD_TourDate" xml:space="preserve"><value>Дата тура</value></data>
+  <data name="TD_Seats" xml:space="preserve"><value>Осталось {0} мест</value></data>
+  <data name="TD_NoDates" xml:space="preserve"><value>Сейчас нет доступных дат для бронирования.</value></data>
+  <data name="TD_Guests" xml:space="preserve"><value>Количество гостей</value></data>
+  <data name="TD_AdultAge" xml:space="preserve"><value>От 12 лет</value></data>
+  <data name="TD_ChildAge" xml:space="preserve"><value>2 - 11 лет</value></data>
+  <data name="TD_AdultLine" xml:space="preserve"><value>Взрослых: {0}</value></data>
+  <data name="TD_ChildLine" xml:space="preserve"><value>Детей: {0}</value></data>
+  <data name="TD_Subtotal" xml:space="preserve"><value>Промежуточный итог</value></data>
+  <data name="TD_LoginToReserve" xml:space="preserve"><value>Для бронирования необходимо войти.</value></data>
+  <data name="TD_Secure" xml:space="preserve"><value>Безопасное бронирование</value></data>
+  <data name="TD_PendingNote" xml:space="preserve"><value>Бронирование подтверждается после одобрения администратором.</value></data>
+  <data name="TD_Similar" xml:space="preserve"><value>Вам также может понравиться</value></data>
 </root>

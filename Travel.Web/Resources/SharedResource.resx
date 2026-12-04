@@ -232,4 +232,49 @@
   <data name="Tours_CtaEyebrow" xml:space="preserve"><value>Yardımcı olalım</value></data>
   <data name="Tours_CtaTitle" xml:space="preserve"><value>Aradığın Rotayı Bulamadın mı?</value></data>
   <data name="Tours_CtaText" xml:space="preserve"><value>Hayalindeki destinasyonu bize söyle, sana uygun seyahat seçeneklerini birlikte bulalım.</value></data>
+  <data name="TD_Share" xml:space="preserve"><value>Paylaş</value></data>
+  <data name="TD_LinkCopied" xml:space="preserve"><value>Bağlantı kopyalandı</value></data>
+  <data name="TD_ReviewsCount" xml:space="preserve"><value>{0} değerlendirme</value></data>
+  <data name="TD_DaysNights" xml:space="preserve"><value>{0} Gün / {1} Gece</value></data>
+  <data name="TD_MorePhotos" xml:space="preserve"><value>+{0} fotoğraf</value></data>
+  <data name="TD_About" xml:space="preserve"><value>Tur Hakkında</value></data>
+  <data name="TD_Highlights" xml:space="preserve"><value>Turun Öne Çıkanları</value></data>
+  <data name="TD_Program" xml:space="preserve"><value>Gün Gün Tur Programı</value></data>
+  <data name="TD_Info" xml:space="preserve"><value>Tur Bilgileri</value></data>
+  <data name="TD_Country" xml:space="preserve"><value>Ülke</value></data>
+  <data name="TD_City" xml:space="preserve"><value>Şehir</value></data>
+  <data name="TD_DayTag" xml:space="preserve"><value>{0}. Gün</value></data>
+  <data name="TD_GuestReviews" xml:space="preserve"><value>Misafir Yorumları</value></data>
+  <data name="TD_StarsLabel" xml:space="preserve"><value>{0} yıldız</value></data>
+  <data name="TD_NoReviews" xml:space="preserve"><value>Bu tur için henüz yorum yok.</value></data>
+  <data name="TD_WriteBoxTitle" xml:space="preserve"><value>Bu Tura Katıldın mı?</value></data>
+  <data name="TD_WriteBoxText" xml:space="preserve"><value>Deneyimini diğer gezginlerle paylaş.</value></data>
+  <data name="TD_WriteReview" xml:space="preserve"><value>Yorum Yaz</value></data>
+  <data name="TD_ShareExp" xml:space="preserve"><value>Deneyimini Paylaş</value></data>
+  <data name="TD_YourRating" xml:space="preserve"><value>Puanın</value></data>
+  <data name="TD_YourComment" xml:space="preserve"><value>Yorumun</value></data>
+  <data name="TD_CommentPlaceholder" xml:space="preserve"><value>Tur deneyimini birkaç cümleyle anlat...</value></data>
+  <data name="TD_SendReview" xml:space="preserve"><value>Yorumu Gönder</value></data>
+  <data name="TD_PickRating" xml:space="preserve"><value>Lütfen bir puan seç.</value></data>
+  <data name="TD_QATitle" xml:space="preserve"><value>Tur Hakkında Sorular</value></data>
+  <data name="TD_NoQuestions" xml:space="preserve"><value>Bu tur için henüz cevaplanmış soru yok.</value></data>
+  <data name="TD_AskTitle" xml:space="preserve"><value>Bu tur hakkında merak ettiğin bir şey mi var?</value></data>
+  <data name="TD_AskPlaceholder" xml:space="preserve"><value>Sorunu yaz...</value></data>
+  <data name="TD_AskSend" xml:space="preserve"><value>Soru Gönder</value></data>
+  <data name="TD_AskNote" xml:space="preserve"><value>Sorun yanıtlandığında burada görünür.</value></data>
+  <data name="TD_LoginToAct" xml:space="preserve"><value>Bu işlem için giriş yapmalısın.</value></data>
+  <data name="TD_PriceNote" xml:space="preserve"><value>Vergiler ve belirtilen hizmetler dahildir.</value></data>
+  <data name="TD_TourDate" xml:space="preserve"><value>Tur Tarihi</value></data>
+  <data name="TD_Seats" xml:space="preserve"><value>Son {0} Kontenjan</value></data>
+  <data name="TD_NoDates" xml:space="preserve"><value>Şu an rezervasyona açık tarih yok.</value></data>
+  <data name="TD_Guests" xml:space="preserve"><value>Kişi Sayısı</value></data>
+  <data name="TD_AdultAge" xml:space="preserve"><value>12 yaş ve üzeri</value></data>
+  <data name="TD_ChildAge" xml:space="preserve"><value>2 - 11 yaş</value></data>
+  <data name="TD_AdultLine" xml:space="preserve"><value>{0} Yetişkin</value></data>
+  <data name="TD_ChildLine" xml:space="preserve"><value>{0} Çocuk</value></data>
+  <data name="TD_Subtotal" xml:space="preserve"><value>Ara Toplam</value></data>
+  <data name="TD_LoginToReserve" xml:space="preserve"><value>Rezervasyon yapmak için giriş yapmalısın.</value></data>
+  <data name="TD_Secure" xml:space="preserve"><value>Güvenli rezervasyon</value></data>
+  <data name="TD_PendingNote" xml:space="preserve"><value>Rezervasyonun yönetici onayıyla kesinleşir.</value></data>
+  <data name="TD_Similar" xml:space="preserve"><value>Bunları da Beğenebilirsin</value></data>
 </root>

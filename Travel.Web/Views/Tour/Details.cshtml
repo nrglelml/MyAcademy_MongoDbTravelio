@@ -1,0 +1,526 @@
+﻿@model TourDetailVm
+@{
+    ViewData["Title"] = Model.Title + " — Travelio";
+    var isAuth = User.Identity?.IsAuthenticated == true;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var inv = CultureInfo.InvariantCulture;
+    var imgs = Model.Images;
+    var firstOpen = Model.Dates.FirstOrDefault(d => !d.SoldOut);
+    var catLine = string.Join(" · ", new[] { Model.Country, Model.Category }.Where(x => !string.IsNullOrEmpty(x)));
+    var initials = (string n) => string.IsNullOrWhiteSpace(n) ? "?" : n.Trim().Substring(0, 1).ToUpperInvariant();
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/tour-detail.css" asp-append-version="true" />
+}
+
+<div class="container">
+    <!-- BREADCRUMB -->
+    <div class="crumb">
+        <a asp-area="" asp-controller="Home" asp-action="Index">@L["Nav_Home"]</a> /
+        <a asp-area="" asp-controller="Tour" asp-action="Index">@L["Nav_Tours"]</a> /
+        <span class="cur">@Model.Title</span>
+    </div>
+
+    <!-- HEADER -->
+    <div class="detail-head">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+            <div>
+                <div class="cat-line">@catLine</div>
+                <h1>@Model.Title</h1>
+                <div class="head-meta">
+                    @if (Model.RatingCount > 0)
+                    {
+                        <span class="rating"><span class="star">★</span> @Model.AvgRating.ToString("0.0")</span>
+                        <span>@string.Format(L["TD_ReviewsCount"].Value, Model.RatingCount)</span>
+                        <span class="dot-sep"></span>
+                    }
+                    <span>@string.Format(L["TD_DaysNights"].Value, Model.DurationDays, Math.Max(0, Model.DurationDays - 1))</span>
+                    @if (Model.Route.Count > 0)
+                    {
+                        <span class="dot-sep"></span>
+                        <span>@string.Join(" · ", Model.Route)</span>
+                    }
+                </div>
+            </div>
+            <div class="head-actions">
+                @if (isAuth)
+                {
+                    <form method="post" asp-area="" asp-controller="Favorites" asp-action="Toggle">
+                        <input type="hidden" name="tourId" value="@Model.Id" />
+                        <button type="submit" class="icon-btn @(Model.IsFavorite ? "on" : "")">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+                            @(Model.IsFavorite? L["Fav_Remove"] : L["Fav_Add"])
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a class="icon-btn" asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+                        @L["Fav_Add"]
+                    </a>
+                }
+                <button type="button" class="icon-btn" id="shareBtn" data-copied="@L["TD_LinkCopied"]" data-title="@Model.Title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.6" y1="13.5" x2="15.4" y2="17.5" /><line x1="15.4" y1="6.5" x2="8.6" y2="10.5" /></svg>
+                    @L["TD_Share"]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="gallery">
+        @if (imgs.Count == 0)
+        {
+            <div class="g-wrap"><div class="g-img g-main g-empty"></div></div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="@(imgs.Count > 1 ? "col-lg-6" : "col-12")">
+                    <div class="g-wrap"><img class="g-img g-main" src="@imgs[0]" alt="@Model.Title" /></div>
+                </div>
+                @if (imgs.Count > 1)
+                {
+                    <div class="col-lg-6">
+                        <div class="row">
+                            @for (var i = 1; i < Math.Min(imgs.Count, 5); i++)
+                            {
+                                <div class="col-6">
+                                    <div class="g-wrap">
+                                        <img class="g-img g-small" src="@imgs[i]" alt="@Model.Title" />
+                                        @if (i == 4 && imgs.Count > 5)
+                                        {
+                                            <span class="g-more">@string.Format(L["TD_MorePhotos"].Value, imgs.Count - 5)</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<!-- BODY -->
+<div class="container body-section">
+    <div class="row g-4">
+        <!-- LEFT -->
+        <div class="col-lg-8">
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <div class="content-block">
+                    <h2>@L["TD_About"]</h2>
+                    <p class="pre">@Model.Description</p>
+                </div>
+            }
+
+            @if (Model.Features.Count > 0)
+            {
+                <div class="content-block">
+                    <h2>@L["TD_Highlights"]</h2>
+                    <ul class="hl-list">
+                        @foreach (var f in Model.Features)
+                        {
+                            <li><span class="hl-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg></span>@f</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            @if (Model.Days.Count > 0)
+            {
+                <div class="content-block">
+                    <h2>@L["TD_Program"]</h2>
+                    <div id="itinerary">
+                        @for (var i = 0; i < Model.Days.Count; i++)
+                        {
+                            var d = Model.Days[i];
+                            <div class="itin-item @(i == 0 ? "open" : "")">
+                                <div class="itin-head">
+                                    <span class="day-tag">@string.Format(L["TD_DayTag"].Value, d.Number)</span>
+                                    <span class="itin-title">@d.Title</span>
+                                    <span class="itin-toggle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg></span>
+                                </div>
+                                <div class="itin-body">
+                                    <div class="itin-inner">
+                                        @if (!string.IsNullOrWhiteSpace(d.Description))
+                                        {
+                                            <p class="pre" style="margin-bottom:.4rem">@d.Description</p>
+                                        }
+                                        <div class="itin-tags">
+                                            @if (!string.IsNullOrEmpty(d.City))
+                                            {
+                                                <span>📍 @d.City</span>
+                                            }
+                                            @if (!string.IsNullOrEmpty(d.Transport))
+                                            {
+                                                <span>🚌 @d.Transport</span>
+                                            }
+                                            @if (!string.IsNullOrEmpty(d.Meal))
+                                            {
+                                                <span>🍽️ @d.Meal</span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- INFO -->
+            <div class="content-block">
+                <h2>@L["TD_Info"]</h2>
+                <div class="info-grid">
+                    <div class="info-cell"><div class="k">@L["Tours_Duration"]</div><div class="v">@string.Format(L["TD_DaysNights"].Value, Model.DurationDays, Math.Max(0, Model.DurationDays - 1))</div></div>
+                    @if (!string.IsNullOrEmpty(Model.Country))
+                    {
+                        <div class="info-cell"><div class="k">@L["TD_Country"]</div><div class="v">@Model.Country</div></div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.City))
+                    {
+                        <div class="info-cell"><div class="k">@L["TD_City"]</div><div class="v">@Model.City</div></div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Category))
+                    {
+                        <div class="info-cell"><div class="k">@L["Tour_Category"]</div><div class="v">@Model.Category</div></div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Destination))
+                    {
+                        <div class="info-cell"><div class="k">@L["Tour_Destination"]</div><div class="v">@Model.Destination</div></div>
+                    }
+                </div>
+            </div>
+
+            <!-- REVIEWS -->
+            <div class="content-block">
+                <h2>@L["TD_GuestReviews"]</h2>
+                @if (Model.RatingCount == 0)
+                {
+                    <p>@L["TD_NoReviews"]</p>
+                }
+                else
+                {
+                    <div class="rev-summary mb-3">
+                        <div class="rev-score">
+                            <div class="num">@Model.AvgRating.ToString("0.0")</div>
+                            <div class="stars">@(new string('★', (int)Math.Round(Model.AvgRating)))@(new string('☆', 5 - (int)Math.Round(Model.AvgRating)))</div>
+                            <div class="cnt">@string.Format(L["TD_ReviewsCount"].Value, Model.RatingCount)</div>
+                        </div>
+                        <div class="rev-bars">
+                            @for (var s = 5; s >= 1; s--)
+                            {
+                                var pct = (int)Math.Round(Model.StarCounts[s] * 100.0 / Model.RatingCount);
+                                <div class="bar-row">
+                                    <span class="lab">@string.Format(L["TD_StarsLabel"].Value, s)</span>
+                                    <div class="bar-track"><div class="bar-fill" style="width:@(pct.ToString(inv))%"></div></div>
+                                    <span class="pct">%@pct</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    @foreach (var r in Model.Reviews)
+                    {
+                        <div class="rev-card">
+                            <div class="rev-user">
+                                <span class="rev-avatar">@initials(r.UserName)</span>
+                                <div><b>@(string.IsNullOrWhiteSpace(r.UserName) ? L["Cm_Anonymous"].Value : r.UserName)</b><span class="sub">@r.CreatedAt.ToString("d MMMM yyyy")</span></div>
+                                <span class="rev-stars">@(new string('★', r.Rating))<span class="off">@(new string('★', 5 - r.Rating))</span></span>
+                            </div>
+                            <p>@r.Text</p>
+                        </div>
+                    }
+                }
+
+                <div class="write-box">
+                    <div>
+                        <b>@L["TD_WriteBoxTitle"]</b>
+                        <p>@(isAuth? L["TD_WriteBoxText"] : L["TD_LoginToAct"])</p>
+                    </div>
+                    @if (isAuth)
+                    {
+                        <button type="button" class="btn btn-teal" data-bs-toggle="modal" data-bs-target="#reviewModal">@L["TD_WriteReview"]</button>
+                    }
+                    else
+                    {
+                        <a class="btn btn-teal" asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl">@L["Nav_Login"]</a>
+                    }
+                </div>
+            </div>
+
+            <!-- Q&A -->
+            <div class="content-block">
+                <h2>@L["TD_QATitle"]</h2>
+                @if (Model.Questions.Count == 0)
+                {
+                    <p>@L["TD_NoQuestions"]</p>
+                }
+                @foreach (var q in Model.Questions)
+                {
+                    <div class="qa-item">
+                        <div class="qa-q">
+                            <span class="qa-avatar">@initials(q.UserName)</span>
+                            <div><div class="who">@(string.IsNullOrWhiteSpace(q.UserName) ? L["Cm_Anonymous"].Value : q.UserName)</div><div class="txt">@q.Question</div></div>
+                        </div>
+                        <div class="qa-a"><span class="brand-mini">Travelio</span><span class="txt">@q.Answer</span></div>
+                    </div>
+                }
+
+                <div class="ask-box">
+                    <div class="book-label" style="margin-top:0">@L["TD_AskTitle"]</div>
+                    @if (isAuth)
+                    {
+                        <form method="post" asp-area="" asp-controller="Question" asp-action="Create">
+                            <input type="hidden" name="tourId" value="@Model.Id" />
+                            <textarea name="questionText" required maxlength="500" placeholder="@L["TD_AskPlaceholder"]"></textarea>
+                            <div class="d-flex align-items-center gap-3 mt-3 flex-wrap">
+                                <button type="submit" class="btn btn-teal">@L["TD_AskSend"]</button>
+                                <span class="ask-note">@L["TD_AskNote"]</span>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-teal" asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl">@L["Nav_Login"]</a>
+                        <span class="ask-note ms-2">@L["TD_LoginToAct"]</span>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: BOOKING -->
+        <div class="col-lg-4">
+            <div class="book-sticky">
+                <div class="book-card" id="bookCard"
+                     data-unit="@Model.Price.ToString(inv)"
+                     data-child-rate="@Model.ChildRate.ToString(inv)"
+                     data-lang="@CultureInfo.CurrentUICulture.Name">
+                    <div class="price-top">
+                        <small>@L["Tour_PerPerson"]</small>
+                        <div class="big">@Model.Price.ToString("N0") <span>TL</span></div>
+                        <div class="price-note">@L["TD_PriceNote"]</div>
+                    </div>
+
+                    <form method="post" id="bookForm" asp-area="" asp-controller="Reservation" asp-action="Create">
+                        <input type="hidden" name="tourId" value="@Model.Id" />
+                        <input type="hidden" name="adultCount" id="adultInput" value="1" />
+                        <input type="hidden" name="childCount" id="childInput" value="0" />
+
+                        <div class="book-label">@L["TD_TourDate"]</div>
+                        @if (Model.Dates.Count == 0)
+                        {
+                            <p class="small text-muted">@L["TD_NoDates"]</p>
+                        }
+                        else
+                        {
+                            <div id="dateOptions">
+                                @foreach (var d in Model.Dates)
+                                {
+                                    var isFirst = firstOpen != null && d.Id == firstOpen.Id;
+                                    <label class="date-opt @(isFirst ? "sel" : "") @(d.SoldOut ? "sold" : "")">
+                                        <span class="d">@d.Label</span>
+                                        <input type="radio" name="tourDateId" value="@d.Id" data-remaining="@d.Remaining" checked="@isFirst" disabled="@d.SoldOut" />
+                                        @if (d.SoldOut)
+                                        {
+                                            <span class="left">@L["Tour_SoldOut"]</span>
+                                        }
+                                        else if (d.Low)
+                                        {
+
+                                            <span class="left">@string.Format(L["TD_Seats"].Value, d.Remaining)</span>
+                                        }
+                                    </label>
+                                }
+                            </div>
+                        }
+
+                        <div class="book-label">@L["TD_Guests"]</div>
+                        <div class="counter-row">
+                            <div class="cl"><b>@L["Res_Adults"]</b><span>@L["TD_AdultAge"]</span></div>
+                            <div class="counter">
+                                <button type="button" data-type="adult" data-delta="-1" id="adultMinus">−</button>
+                                <span class="val" id="adultVal">1</span>
+                                <button type="button" data-type="adult" data-delta="1" id="adultPlus">+</button>
+                            </div>
+                        </div>
+                        <div class="counter-row">
+                            <div class="cl"><b>@L["Res_Children"]</b><span>@L["TD_ChildAge"]</span></div>
+                            <div class="counter">
+                                <button type="button" data-type="child" data-delta="-1" id="childMinus">−</button>
+                                <span class="val" id="childVal">0</span>
+                                <button type="button" data-type="child" data-delta="1" id="childPlus">+</button>
+                            </div>
+                        </div>
+
+                        <div class="summary">
+                            <div class="row-line"><span id="adultLine"></span><b id="adultSum"></b></div>
+                            <div class="row-line" id="childRow" style="display:none"><span id="childLine"></span><b id="childSum"></b></div>
+                            <div class="total"><span>@L["Res_Total"]</span><b id="grandTotal"></b></div>
+                        </div>
+
+                        @if (isAuth)
+                        {
+                            <button type="submit" class="btn btn-teal" id="reserveBtn" disabled="@(firstOpen == null)">@L["Tour_Reserve"]</button>
+                        }
+                        else
+                        {
+                            <a class="btn btn-teal" asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl">@L["Tour_Reserve"]</a>
+                            <p class="login-note">@L["TD_LoginToReserve"]</p>
+                        }
+                    </form>
+
+                    <div class="trust">
+                        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> @L["TD_Secure"]</span>
+                    </div>
+                    <p class="pending-note">@L["TD_PendingNote"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIMILAR TOURS -->
+    @if (Model.Similar.Count > 0)
+    {
+        <div class="mt-4">
+            <h2 class="similar-title">@L["TD_Similar"]</h2>
+            <div class="row g-4">
+                @foreach (var t in Model.Similar)
+                {
+                    <div class="col-md-6 col-lg-4"><partial name="_TourCard" model="t" /></div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@if (isAuth)
+{
+    <!-- REVIEW MODAL -->
+    <div class="modal fade" id="reviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" method="post" asp-area="" asp-controller="Comment" asp-action="Create" id="reviewForm" data-pick="@L["TD_PickRating"]">
+                <input type="hidden" name="tourId" value="@Model.Id" />
+                <input type="hidden" name="rating" id="ratingInput" value="0" />
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">@L["TD_ShareExp"]</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="book-label" style="margin-top:0">@L["TD_YourRating"]</div>
+                    <div id="starPicker" class="mb-3">
+                        @for (var s = 1; s <= 5; s++)
+                        {
+                            <span class="star-pick" data-v="@s">★</span>
+                        }
+                    </div>
+                    <div class="book-label" style="margin-top:0">@L["TD_YourComment"]</div>
+                    <textarea name="content" required maxlength="1000" class="form-control review-text" placeholder="@L["TD_CommentPlaceholder"]"></textarea>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="submit" class="btn btn-teal">@L["TD_SendReview"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+          // ---- Program akordiyonu ----
+          document.querySelectorAll('.itin-item').forEach(function (item) {
+            var body = item.querySelector('.itin-body');
+            if (item.classList.contains('open')) body.style.maxHeight = body.scrollHeight + 40 + 'px';
+            item.querySelector('.itin-head').addEventListener('click', function () {
+              var open = item.classList.toggle('open');
+              body.style.maxHeight = open ? body.scrollHeight + 40 + 'px' : '0';
+            });
+          });
+
+          // ---- Paylaş ----
+          var shareBtn = document.getElementById('shareBtn');
+          shareBtn.addEventListener('click', function () {
+            if (navigator.share) { navigator.share({ title: shareBtn.dataset.title, url: location.href }).catch(function () {}); }
+            else if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(function () { alert(shareBtn.dataset.copied); }); }
+          });
+
+          // ---- Rezervasyon kartı ----
+          var card = document.getElementById('bookCard');
+          var UNIT = parseFloat(card.dataset.unit);
+          var CHILD = UNIT * parseFloat(card.dataset.childRate);
+          var lang = card.dataset.lang;
+          var adult = 1, child = 0;
+          var T = {
+            adult: @Json.Serialize(L["TD_AdultLine"].Value),
+            child: @Json.Serialize(L["TD_ChildLine"].Value)
+          };
+          function money(n) { return Math.round(n).toLocaleString(lang) + ' TL'; }
+          function fmt(t, n) { return t.replace('{0}', n); }
+          function remaining() {
+            var r = document.querySelector('input[name="tourDateId"]:checked');
+            return r ? parseInt(r.dataset.remaining, 10) : 0;
+          }
+          function update() {
+            var max = remaining();
+            // seçili tarihin kontenjanını aşma
+            if (adult + child > max && max > 0) { child = Math.max(0, max - adult); if (adult > max) adult = max; }
+            document.getElementById('adultVal').textContent = adult;
+            document.getElementById('childVal').textContent = child;
+            document.getElementById('adultInput').value = adult;
+            document.getElementById('childInput').value = child;
+            document.getElementById('adultMinus').disabled = adult <= 1;
+            document.getElementById('childMinus').disabled = child <= 0;
+            var full = max > 0 && adult + child >= max;
+            document.getElementById('adultPlus').disabled = full;
+            document.getElementById('childPlus').disabled = full;
+
+            document.getElementById('adultLine').textContent = fmt(T.adult, adult) + ' (' + money(UNIT) + ')';
+            document.getElementById('adultSum').textContent = money(adult * UNIT);
+            var row = document.getElementById('childRow');
+            if (child > 0) {
+              row.style.display = 'flex';
+              document.getElementById('childLine').textContent = fmt(T.child, child) + ' (' + money(CHILD) + ')';
+              document.getElementById('childSum').textContent = money(child * CHILD);
+            } else { row.style.display = 'none'; }
+            document.getElementById('grandTotal').textContent = money(adult * UNIT + child * CHILD);
+          }
+          document.querySelectorAll('.counter button').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var d = parseInt(b.dataset.delta, 10);
+              if (b.dataset.type === 'adult') adult = Math.max(1, adult + d); else child = Math.max(0, child + d);
+              update();
+            });
+          });
+          document.querySelectorAll('.date-opt').forEach(function (opt) {
+            opt.addEventListener('click', function () {
+              var input = opt.querySelector('input');
+              if (input.disabled) return;
+              document.querySelectorAll('.date-opt').forEach(function (o) { o.classList.remove('sel'); });
+              opt.classList.add('sel');
+              input.checked = true;
+              update();
+            });
+          });
+          update();
+
+          // ---- Yorum yıldız seçici ----
+          var picked = 0;
+          document.querySelectorAll('.star-pick').forEach(function (s) {
+            s.addEventListener('click', function () {
+              picked = parseInt(s.dataset.v, 10);
+              document.getElementById('ratingInput').value = picked;
+              document.querySelectorAll('.star-pick').forEach(function (x) { x.classList.toggle('on', parseInt(x.dataset.v, 10) <= picked); });
+            });
+          });
+          var rf = document.getElementById('reviewForm');
+          if (rf) rf.addEventListener('submit', function (e) { if (!picked) { e.preventDefault(); alert(rf.dataset.pick); } });
+        })();
+    </script>
+}
