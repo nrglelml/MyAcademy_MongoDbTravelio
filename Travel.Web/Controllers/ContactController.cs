@@ -24,7 +24,7 @@ namespace Travel.Web.Controllers
 
             if (!ModelState.IsValid) return View(f);
 
-            await _db.GetCollection<Contact>("ContactMessages").InsertOneAsync(new Contact
+            await _db.GetCollection<ContactMessages>("ContactMessages").InsertOneAsync(new ContactMessages
             {
                 Name = f.Name!.Trim(),
                 Email = f.Email!.Trim(),

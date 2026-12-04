@@ -1,6 +1,8 @@
-﻿namespace Travel.Web.Entities
+﻿using Travel.Web.Entities.Common;
+
+namespace Travel.Web.Entities
 {
-    public class Contact
+    public class ContactMessages:BaseEntity
     {
         public string Name { get; set; } = "";
         public string Email { get; set; } = "";
