@@ -371,4 +371,17 @@
   <data name="Fv_Intro" xml:space="preserve"><value>Reisen, die du für später gespeichert hast.</value></data>
   <data name="Fv_Empty" xml:space="preserve"><value>Du hast noch keine Lieblingsreisen.</value></data>
   <data name="Fv_EmptyText" xml:space="preserve"><value>Wie wäre es mit neuen Routen?</value></data>
+  <data name="Val_FirstNameRequired" xml:space="preserve"><value>Bitte gib deinen Vornamen ein.</value></data>
+  <data name="Val_LastNameRequired" xml:space="preserve"><value>Bitte gib deinen Nachnamen ein.</value></data>
+  <data name="Val_NameMax" xml:space="preserve"><value>Darf höchstens 50 Zeichen lang sein.</value></data>
+  <data name="Val_EmailRequired" xml:space="preserve"><value>Bitte gib deine E-Mail-Adresse ein.</value></data>
+  <data name="Val_EmailInvalid" xml:space="preserve"><value>Gib eine gültige E-Mail-Adresse ein.</value></data>
+  <data name="Val_PhoneRequired" xml:space="preserve"><value>Bitte gib deine Telefonnummer ein.</value></data>
+  <data name="Val_PhoneMax" xml:space="preserve"><value>Die Telefonnummer darf höchstens 20 Zeichen lang sein.</value></data>
+  <data name="Val_PasswordRequired" xml:space="preserve"><value>Passwort ist erforderlich.</value></data>
+  <data name="Val_PasswordMin" xml:space="preserve"><value>Dein Passwort muss mindestens 8 Zeichen lang sein.</value></data>
+  <data name="Val_PasswordUpper" xml:space="preserve"><value>Verwende mindestens einen Großbuchstaben.</value></data>
+  <data name="Val_PasswordDigit" xml:space="preserve"><value>Verwende mindestens eine Ziffer.</value></data>
+  <data name="Val_ConfirmMismatch" xml:space="preserve"><value>Die Passwörter stimmen nicht überein.</value></data>
+  <data name="Val_TermsRequired" xml:space="preserve"><value>Du musst die Vereinbarung akzeptieren, um fortzufahren.</value></data>
 </root>

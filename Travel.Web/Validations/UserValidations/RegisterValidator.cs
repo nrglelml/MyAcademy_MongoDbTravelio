@@ -1,23 +1,40 @@
 ﻿using FluentValidation;
+using Microsoft.Extensions.Localization;
 using Travel.Web.DTOs.UserDtos;
 
 namespace Travel.Web.Validations.UserValidations
 {
     public class RegisterValidator:AbstractValidator<RegisterDto>
     {
-        public RegisterValidator()
+        public RegisterValidator(IStringLocalizer<SharedResource> L)
         {
-            RuleFor(x => x.FirstName).NotEmpty().WithMessage("Lütfen adını gir.").MaximumLength(50);
-            RuleFor(x => x.LastName).NotEmpty().WithMessage("Lütfen soyadını gir.").MaximumLength(50);
-            RuleFor(x => x.Email).NotEmpty().EmailAddress().WithMessage("Geçerli bir e-posta adresi gir.");
-            RuleFor(x => x.Phone).NotEmpty().WithMessage("Lütfen telefon numaranı gir.").MaximumLength(20);
-            RuleFor(x => x.Password)
-      .NotEmpty().WithMessage("Şifre gerekli.")
-      .MinimumLength(8).WithMessage("Şifren en az 8 karakter olmalı.")
-      .Matches(".*[A-Z].*").WithMessage("En az bir büyük harf kullan.")
-      .Matches(".*[0-9].*").WithMessage("En az bir rakam kullan.");
-            RuleFor(x => x.ConfirmPassword).Equal(x => x.Password).WithMessage("Şifreler eşleşmiyor.");
-            RuleFor(x => x.AcceptTerms).Equal(true).WithMessage("Devam etmek için sözleşmeyi kabul etmelisin.");
+            RuleFor(x => x.FirstName)
+                .NotEmpty().WithMessage(_ => L["Val_FirstNameRequired"])
+                .MaximumLength(50).WithMessage(_ => L["Val_NameMax"]);
+
+            RuleFor(x => x.LastName)
+                .NotEmpty().WithMessage(_ => L["Val_LastNameRequired"])
+                .MaximumLength(50).WithMessage(_ => L["Val_NameMax"]);
+
+            RuleFor(x => x.Email).Cascade(CascadeMode.Stop)
+                .NotEmpty().WithMessage(_ => L["Val_EmailRequired"])
+                .EmailAddress().WithMessage(_ => L["Val_EmailInvalid"]);
+
+            RuleFor(x => x.Phone)
+                .NotEmpty().WithMessage(_ => L["Val_PhoneRequired"])
+                .MaximumLength(20).WithMessage(_ => L["Val_PhoneMax"]);
+
+            RuleFor(x => x.Password).Cascade(CascadeMode.Stop)
+                .NotEmpty().WithMessage(_ => L["Val_PasswordRequired"])
+                .MinimumLength(8).WithMessage(_ => L["Val_PasswordMin"])
+                .Matches(".*[A-Z].*").WithMessage(_ => L["Val_PasswordUpper"])
+                .Matches(".*[0-9].*").WithMessage(_ => L["Val_PasswordDigit"]);
+
+            RuleFor(x => x.ConfirmPassword)
+                .Equal(x => x.Password).WithMessage(_ => L["Val_ConfirmMismatch"]);
+
+            RuleFor(x => x.AcceptTerms)
+                .Equal(true).WithMessage(_ => L["Val_TermsRequired"]);
         }
     }
 }

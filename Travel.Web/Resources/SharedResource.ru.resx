@@ -371,4 +371,17 @@
   <data name="Fv_Intro" xml:space="preserve"><value>Туры, сохранённые для просмотра позже.</value></data>
   <data name="Fv_Empty" xml:space="preserve"><value>У вас пока нет избранных туров.</value></data>
   <data name="Fv_EmptyText" xml:space="preserve"><value>Как насчёт новых маршрутов?</value></data>
+  <data name="Val_FirstNameRequired" xml:space="preserve"><value>Пожалуйста, введите имя.</value></data>
+  <data name="Val_LastNameRequired" xml:space="preserve"><value>Пожалуйста, введите фамилию.</value></data>
+  <data name="Val_NameMax" xml:space="preserve"><value>Не более 50 символов.</value></data>
+  <data name="Val_EmailRequired" xml:space="preserve"><value>Пожалуйста, введите адрес эл. почты.</value></data>
+  <data name="Val_EmailInvalid" xml:space="preserve"><value>Введите корректный адрес эл. почты.</value></data>
+  <data name="Val_PhoneRequired" xml:space="preserve"><value>Пожалуйста, введите номер телефона.</value></data>
+  <data name="Val_PhoneMax" xml:space="preserve"><value>Номер телефона не более 20 символов.</value></data>
+  <data name="Val_PasswordRequired" xml:space="preserve"><value>Введите пароль.</value></data>
+  <data name="Val_PasswordMin" xml:space="preserve"><value>Пароль должен содержать не менее 8 символов.</value></data>
+  <data name="Val_PasswordUpper" xml:space="preserve"><value>Используйте хотя бы одну заглавную букву.</value></data>
+  <data name="Val_PasswordDigit" xml:space="preserve"><value>Используйте хотя бы одну цифру.</value></data>
+  <data name="Val_ConfirmMismatch" xml:space="preserve"><value>Пароли не совпадают.</value></data>
+  <data name="Val_TermsRequired" xml:space="preserve"><value>Для продолжения необходимо принять соглашение.</value></data>
 </root>

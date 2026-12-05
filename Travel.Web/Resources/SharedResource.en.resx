@@ -371,4 +371,17 @@
   <data name="Fv_Intro" xml:space="preserve"><value>Tours you saved to check out later.</value></data>
   <data name="Fv_Empty" xml:space="preserve"><value>You have no favorite tours yet.</value></data>
   <data name="Fv_EmptyText" xml:space="preserve"><value>How about discovering new routes?</value></data>
+  <data name="Val_FirstNameRequired" xml:space="preserve"><value>Please enter your first name.</value></data>
+  <data name="Val_LastNameRequired" xml:space="preserve"><value>Please enter your last name.</value></data>
+  <data name="Val_NameMax" xml:space="preserve"><value>Must be at most 50 characters.</value></data>
+  <data name="Val_EmailRequired" xml:space="preserve"><value>Please enter your email address.</value></data>
+  <data name="Val_EmailInvalid" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Val_PhoneRequired" xml:space="preserve"><value>Please enter your phone number.</value></data>
+  <data name="Val_PhoneMax" xml:space="preserve"><value>The phone number can be at most 20 characters.</value></data>
+  <data name="Val_PasswordRequired" xml:space="preserve"><value>Password is required.</value></data>
+  <data name="Val_PasswordMin" xml:space="preserve"><value>Your password must be at least 8 characters.</value></data>
+  <data name="Val_PasswordUpper" xml:space="preserve"><value>Use at least one uppercase letter.</value></data>
+  <data name="Val_PasswordDigit" xml:space="preserve"><value>Use at least one digit.</value></data>
+  <data name="Val_ConfirmMismatch" xml:space="preserve"><value>Passwords do not match.</value></data>
+  <data name="Val_TermsRequired" xml:space="preserve"><value>You must accept the agreement to continue.</value></data>
 </root>
