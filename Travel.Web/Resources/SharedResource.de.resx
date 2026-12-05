@@ -326,4 +326,10 @@
   <data name="Act_Favorited" xml:space="preserve"><value>Du hast &lt;b&gt;{0}&lt;/b&gt; zu den Favoriten hinzugefügt.</value></data>
   <data name="Time_Today" xml:space="preserve"><value>Heute</value></data>
   <data name="Time_DaysAgo" xml:space="preserve"><value>vor {0} Tagen</value></data>
+  <data name="Res_Intro" xml:space="preserve"><value>Alle deine bevorstehenden und abgeschlossenen Reisen.</value></data>
+  <data name="Res_TabUpcoming" xml:space="preserve"><value>Bevorstehend</value></data>
+  <data name="Res_TabCompleted" xml:space="preserve"><value>Abgeschlossen</value></data>
+  <data name="Status_Completed" xml:space="preserve"><value>Abgeschlossen</value></data>
+  <data name="Res_Review" xml:space="preserve"><value>Bewertung schreiben</value></data>
+  <data name="Res_EmptyTab" xml:space="preserve"><value>Keine Reservierungen in dieser Kategorie.</value></data>
 </root>

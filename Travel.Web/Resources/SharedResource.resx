@@ -326,4 +326,10 @@
   <data name="Act_Favorited" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; turunu favorilere ekledin.</value></data>
   <data name="Time_Today" xml:space="preserve"><value>Bugün</value></data>
   <data name="Time_DaysAgo" xml:space="preserve"><value>{0} gün önce</value></data>
+  <data name="Res_Intro" xml:space="preserve"><value>Yaklaşan ve tamamlanan tüm seyahatlerin.</value></data>
+  <data name="Res_TabUpcoming" xml:space="preserve"><value>Yaklaşan</value></data>
+  <data name="Res_TabCompleted" xml:space="preserve"><value>Tamamlanan</value></data>
+  <data name="Status_Completed" xml:space="preserve"><value>Tamamlandı</value></data>
+  <data name="Res_Review" xml:space="preserve"><value>Yorum Yap</value></data>
+  <data name="Res_EmptyTab" xml:space="preserve"><value>Bu kategoride rezervasyon yok.</value></data>
 </root>

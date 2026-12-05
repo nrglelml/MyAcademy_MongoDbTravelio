@@ -453,3 +453,183 @@
         color: var(--muted);
         margin: .3rem 0 1.2rem
     }
+.subtabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .25rem;
+    margin-bottom: 1.4rem
+}
+
+.subtab {
+    border: none;
+    background: none;
+    border-radius: 999px;
+    padding: .45rem 1.1rem;
+    font-weight: 600;
+    font-size: .88rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: .2s
+}
+
+    .subtab.active {
+        background: var(--navy);
+        color: #fff
+    }
+
+.trip-card {
+    display: flex;
+    gap: 1.1rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(14,42,59,.06);
+    border: 1px solid rgba(231,226,216,.7);
+    padding: .9rem;
+    margin-bottom: 1rem;
+    align-items: center
+}
+
+    .trip-card img, .trip-ph {
+        width: 120px;
+        height: 92px;
+        border-radius: 12px;
+        object-fit: cover;
+        flex: none
+    }
+
+.trip-ph {
+    background: linear-gradient(135deg,var(--teal),var(--navy))
+}
+
+.trip-info {
+    flex: 1;
+    min-width: 0
+}
+
+    .trip-info h4 {
+        font-family: Sora,sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--navy);
+        margin: .1rem 0 .3rem
+    }
+
+    .trip-info .meta {
+        font-size: .84rem;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: .3rem 1rem
+    }
+
+        .trip-info .meta b {
+            color: var(--navy)
+        }
+
+    .trip-info .resno {
+        font-size: .78rem;
+        color: var(--muted);
+        margin-top: .2rem
+    }
+
+.trip-right {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .6rem
+}
+
+    .trip-right .acts {
+        display: flex;
+        gap: .4rem;
+        flex-wrap: wrap;
+        justify-content: flex-end
+    }
+
+    .trip-right form {
+        margin: 0
+    }
+
+.badge-soft {
+    font-size: .74rem;
+    font-weight: 600;
+    padding: .3rem .7rem;
+    border-radius: 999px
+}
+
+    .badge-soft.ok {
+        background: rgba(15,163,163,.12);
+        color: var(--teal-dark)
+    }
+
+    .badge-soft.wait {
+        background: rgba(214,158,46,.15);
+        color: #a9741a
+    }
+
+    .badge-soft.done {
+        background: rgba(14,42,59,.08);
+        color: var(--navy)
+    }
+
+    .badge-soft.off {
+        background: rgba(192,85,79,.12);
+        color: #b4443e
+    }
+
+.mini-btn {
+    font-size: .8rem;
+    font-weight: 600;
+    padding: .4rem .8rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+    transition: .2s;
+    text-decoration: none;
+    display: inline-block
+}
+
+    .mini-btn:hover {
+        border-color: var(--teal);
+        color: var(--teal-dark)
+    }
+
+    .mini-btn.solid {
+        background: var(--navy);
+        color: #fff;
+        border-color: var(--navy)
+    }
+
+        .mini-btn.solid:hover {
+            background: var(--teal-dark);
+            border-color: var(--teal-dark);
+            color: #fff
+        }
+
+    .mini-btn.danger {
+        color: #b4443e
+    }
+
+        .mini-btn.danger:hover {
+            border-color: #b4443e;
+            color: #b4443e
+        }
+
+@media(max-width:767px) {
+    .trip-card {
+        flex-wrap: wrap
+    }
+
+    .trip-right {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center
+    }
+}

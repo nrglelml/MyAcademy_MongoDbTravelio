@@ -1,0 +1,124 @@
+﻿@model List<UserReservationVm>
+@{
+    ViewData["Title"] = L["Profile_Reservations"].Value + " — Travelio";
+    var ci = CultureInfo.CurrentUICulture;
+    var today = DateTime.Today;
+
+    bool IsCancelled(UserReservationVm r) => r.Status == ReservationStatus.Cancelled;
+    bool IsDone(UserReservationVm r) => !IsCancelled(r) && r.EndDate != null && r.EndDate.Value.Date < today;
+    string Group(UserReservationVm r) => IsCancelled(r) ? "cancelled" : IsDone(r) ? "completed" : "upcoming";
+    string StatusKey(UserReservationVm r) => IsDone(r) ? "Status_Completed" : r.Status == ReservationStatus.Confirmed ? "Status_Confirmed" : r.Status == ReservationStatus.Cancelled ? "Status_Cancelled" : "Status_Pending";
+    string StatusCss(UserReservationVm r) => IsDone(r) ? "done" : r.Status == ReservationStatus.Confirmed ? "ok" : r.Status == ReservationStatus.Cancelled ? "off" : "wait";
+    string ResNo(string id) => "TRV-" + (id.Length > 6 ? id[^6..] : id).ToUpperInvariant();
+
+    var ordered = Model.OrderBy(r => IsCancelled(r) ? 2 : IsDone(r) ? 1 : 0)
+                       .ThenBy(r => IsDone(r) || IsCancelled(r) ? 0 : (r.StartDate ?? DateTime.MaxValue).Ticks)
+                       .ThenByDescending(r => r.CreatedAt).ToList();
+}
+
+<div class="pane-head">
+    <h1>@L["Profile_Reservations"]</h1>
+    <p>@L["Res_Intro"]</p>
+</div>
+
+@if (TempData["ResOk"] is string ok)
+{
+    <div class="alert alert-success py-2">@ok</div>
+}
+@if (TempData["ResError"] is string err)
+{
+    <div class="alert alert-danger py-2">@err</div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="card-soft">
+        <div class="empty">
+            <h3>@L["Res_Empty"]</h3>
+            <p>@L["Dash_NoUpcomingText"]</p>
+            <a class="btn btn-teal" asp-area="" asp-controller="Tour" asp-action="Index">@L["Nav_Tours"]</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="subtabs" id="resTabs">
+        <button type="button" class="subtab active" data-g="all">@L["Common_All"]</button>
+        <button type="button" class="subtab" data-g="upcoming">@L["Res_TabUpcoming"]</button>
+        <button type="button" class="subtab" data-g="completed">@L["Res_TabCompleted"]</button>
+        <button type="button" class="subtab" data-g="cancelled">@L["Status_Cancelled"]</button>
+    </div>
+
+    <div id="resList">
+        @foreach (var r in ordered)
+        {
+            <div class="trip-card" data-g="@Group(r)">
+                @if (!string.IsNullOrEmpty(r.CoverImageUrl))
+                {
+                    <img src="@r.CoverImageUrl" alt="@r.TourTitle" />
+                }
+                else
+                {
+
+                    <div class="trip-ph"></div>
+                }
+                <div class="trip-info">
+                    <h4>@r.TourTitle</h4>
+                    <div class="meta">
+                        @if (r.StartDate != null)
+                        {
+                            <span>📅 @r.StartDate.Value.ToString("d MMM yyyy", ci)@(r.EndDate != null ? " - " + r.EndDate.Value.ToString("d MMM yyyy", ci) : "")</span>
+                        }
+                        <span>👥 @string.Format(L["Res_Guests"].Value, r.AdultCount, r.ChildCount)</span>
+                        <span>💳 <b>@r.TotalPrice.ToString("N0") TL</b></span>
+                    </div>
+                    <div class="resno">@string.Format(L["Dash_ResNo"].Value, ResNo(r.Id))@(r.CreatedAt > DateTime.MinValue ? " · " + L["Res_BookedOn"].Value + ": " + r.CreatedAt.ToString("d MMM yyyy", ci) : "")</div>
+                </div>
+                <div class="trip-right">
+                    <span class="badge-soft @StatusCss(r)">@L[StatusKey(r)]</span>
+                    <div class="acts">
+                        <a class="mini-btn" asp-area="" asp-controller="Tour" asp-action="Details" asp-route-id="@r.TourId">@L["Res_ViewTour"]</a>
+                        @if (IsDone(r))
+                        {
+                            <a class="mini-btn solid" asp-area="" asp-controller="Tour" asp-action="Details" asp-route-id="@r.TourId">@L["Res_Review"]</a>
+                        }
+                        @if (r.CanCancel)
+                        {
+                            <form method="post" asp-area="User" asp-controller="Reservation" asp-action="Cancel" class="js-cancel" data-confirm="@L["Res_CancelConfirm"]">
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <button type="submit" class="mini-btn danger">@L["Res_Cancel"]</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="card-soft d-none" id="resEmptyTab"><div class="empty"><p class="mb-0">@L["Res_EmptyTab"]</p></div></div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+          var tabs = document.querySelectorAll('#resTabs .subtab');
+          var cards = document.querySelectorAll('#resList .trip-card');
+          var empty = document.getElementById('resEmptyTab');
+          tabs.forEach(function (t) {
+            t.addEventListener('click', function () {
+              tabs.forEach(function (x) { x.classList.remove('active'); });
+              t.classList.add('active');
+              var g = t.dataset.g, shown = 0;
+              cards.forEach(function (c) {
+                var show = g === 'all' || c.dataset.g === g;
+                c.style.display = show ? '' : 'none';
+                if (show) shown++;
+              });
+              empty.classList.toggle('d-none', shown !== 0);
+            });
+          });
+          document.querySelectorAll('form.js-cancel').forEach(function (f) {
+            f.addEventListener('submit', function (e) { if (!confirm(f.dataset.confirm)) e.preventDefault(); });
+          });
+        })();
+    </script>
+}
