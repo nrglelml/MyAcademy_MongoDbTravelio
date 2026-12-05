@@ -1,0 +1,68 @@
+﻿@model List<TourCardVm>
+@{
+    ViewData["Title"] = L["Profile_Favorites"].Value + " — Travelio";
+}
+
+<div class="pane-head">
+    <h1>@L["Profile_Favorites"]</h1>
+    <p>@L["Fv_Intro"]</p>
+</div>
+
+@if (TempData["FvOk"] is string ok)
+{
+    <div class="alert alert-success py-2">@ok</div>
+}
+@if (TempData["FvError"] is string err)
+{
+    <div class="alert alert-danger py-2">@err</div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="card-soft">
+        <div class="empty">
+            <h3>@L["Fv_Empty"]</h3><p>@L["Fv_EmptyText"]</p>
+            <a class="btn btn-teal" asp-area="" asp-controller="Tour" asp-action="Index">@L["Nav_Tours"]</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var t in Model)
+        {
+            <div class="col-sm-6 col-lg-4">
+                <article class="fav-card">
+                    <div class="fav-media">
+                        @if (!string.IsNullOrEmpty(t.CoverImageUrl))
+                        {
+                            <img src="@t.CoverImageUrl" alt="@t.Title" />
+                        }
+                        <form method="post" asp-area="User" asp-controller="Favorite" asp-action="Toggle" class="fav-form">
+                            <input type="hidden" name="tourId" value="@t.Id" />
+                            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                            <button type="submit" class="fav-btn" title="@L["Fav_Remove"]">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="fav-body">
+                        <div class="fav-country">@string.Join(" · ", new[] { t.City, t.Country }.Where(x => !string.IsNullOrEmpty(x)))</div>
+                        <h3 class="fav-title">@t.Title</h3>
+                        <div class="fav-meta">
+                            <span>🗓️ @string.Format(L["TD_DaysNights"].Value, t.DurationDays, Math.Max(0, t.DurationDays - 1))</span>
+                            @if (t.RatingCount > 0)
+                            {
+                                <span><span style="color:#f4a92c">★</span> @t.AvgRating.ToString("0.0")</span>
+                            }
+                        </div>
+                        <div class="fav-foot">
+                            <div class="fav-price"><small>@L["Tour_PerPerson"]</small><b>@t.Price.ToString("N0") <span>TL</span></b></div>
+                            <a class="btn-incele" asp-area="" asp-controller="Tour" asp-action="Details" asp-route-id="@t.Id">@L["Tour_View"]</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}

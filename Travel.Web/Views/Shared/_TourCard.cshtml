@@ -1,4 +1,28 @@
-﻿@model TourCardVm
+﻿@using System.Security.Claims
+@using MongoDB.Driver
+@using Travel.Web.Entities
+@inject IMongoDatabase Db
+@model TourCardVm
+@{
+    var isAuth = User.Identity?.IsAuthenticated == true;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var isFav = false;
+
+    if (isAuth)
+    {
+        // Favori id'leri istek başına bir kez okunur, diğer kartlar aynı listeyi kullanır
+        var favIds = Context.Items["FavIds"] as HashSet<string>;
+        if (favIds == null)
+        {
+            var uid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var list = await Db.GetCollection<Favorite>("Favorites")
+                               .Find(f => f.UserId == uid).Project(f => f.TourId).ToListAsync();
+            favIds = list.ToHashSet();
+            Context.Items["FavIds"] = favIds;
+        }
+        isFav = favIds.Contains(Model.Id);
+    }
+}
 <article class="tour-card">
     <div class="tour-media">
         @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
@@ -13,9 +37,22 @@
         {
             <span class="tour-badge">@Model.Category</span>
         }
-        <button type="button" class="fav" data-tour-id="@Model.Id" aria-label="@L["Fav_Add"]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
-        </button>
+        @if (isAuth)
+        {
+            <form method="post" asp-area="User" asp-controller="Favorites" asp-action="Toggle" class="m-0">
+                <input type="hidden" name="tourId" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button type="submit" class="fav @(isFav ? "on" : "")" aria-label="@(isFav? L["Fav_Remove"] : L["Fav_Add"])">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+                </button>
+            </form>
+        }
+        else
+        {
+            <a class="fav" asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" aria-label="@L["Fav_Add"]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+            </a>
+        }
     </div>
     <div class="tour-body">
         <div class="tour-country">@(string.Join(" · ", new[] { Model.City, Model.Country }.Where(x => !string.IsNullOrEmpty(x))))</div>

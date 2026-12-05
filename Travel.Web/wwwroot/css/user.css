@@ -792,3 +792,135 @@
     .q-acts form {
         margin: 0
     }
+.fav-card {
+    background: #fff;
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(14,42,59,.06);
+    transition: .3s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(231,226,216,.7)
+}
+
+    .fav-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 50px rgba(14,42,59,.12)
+    }
+
+.fav-media {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+    background: linear-gradient(135deg,var(--teal),var(--navy))
+}
+
+    .fav-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .5s
+    }
+
+.fav-card:hover .fav-media img {
+    transform: scale(1.07)
+}
+
+.fav-form {
+    position: absolute;
+    top: .7rem;
+    right: .75rem;
+    margin: 0
+}
+
+.fav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.94);
+    display: grid;
+    place-items: center;
+    color: #e0575b;
+    border: none;
+    transition: .2s;
+    cursor: pointer
+}
+
+    .fav-btn:hover {
+        transform: scale(1.1)
+    }
+
+.fav-body {
+    padding: 1.05rem 1.15rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1
+}
+
+.fav-country {
+    font-size: .76rem;
+    color: var(--teal-dark);
+    font-weight: 600
+}
+
+.fav-title {
+    font-family: Sora,sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: .15rem 0 .45rem;
+    color: var(--navy)
+}
+
+.fav-meta {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    font-size: .82rem;
+    color: var(--muted);
+    margin-bottom: .8rem
+}
+
+.fav-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: .5rem;
+    border-top: 1px solid var(--line)
+}
+
+.fav-price small {
+    color: var(--muted);
+    font-size: .72rem;
+    display: block
+}
+
+.fav-price b {
+    font-family: Sora,sans-serif;
+    font-size: 1.18rem;
+    color: var(--navy)
+}
+
+    .fav-price b span {
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--muted)
+    }
+
+.btn-incele {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 600;
+    padding: .5rem 1rem;
+    border: none;
+    text-decoration: none;
+    transition: .25s
+}
+
+    .btn-incele:hover {
+        background: var(--teal-dark);
+        color: #fff
+    }

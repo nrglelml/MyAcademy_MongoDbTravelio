@@ -365,4 +365,10 @@
   <data name="Qn_Answered" xml:space="preserve"><value>Beantwortet</value></data>
   <data name="Qn_WaitNote" xml:space="preserve"><value>Unser Team beantwortet deine Frage so schnell wie möglich.</value></data>
   <data name="Qn_DeleteConfirm" xml:space="preserve"><value>Möchtest du die Frage wirklich löschen?</value></data>
+  <data name="Fv_Added" xml:space="preserve"><value>Reise zu deinen Favoriten hinzugefügt.</value></data>
+  <data name="Fv_Removed" xml:space="preserve"><value>Reise aus deinen Favoriten entfernt.</value></data>
+  <data name="Fv_Failed" xml:space="preserve"><value>Die Aktion konnte nicht ausgeführt werden. Bitte versuche es erneut.</value></data>
+  <data name="Fv_Intro" xml:space="preserve"><value>Reisen, die du für später gespeichert hast.</value></data>
+  <data name="Fv_Empty" xml:space="preserve"><value>Du hast noch keine Lieblingsreisen.</value></data>
+  <data name="Fv_EmptyText" xml:space="preserve"><value>Wie wäre es mit neuen Routen?</value></data>
 </root>

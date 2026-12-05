@@ -24,7 +24,14 @@
         <a asp-area="" asp-controller="Tour" asp-action="Index">@L["Nav_Tours"]</a> /
         <span class="cur">@Model.Title</span>
     </div>
-
+    @if (TempData["FvOk"] is string fvOk)
+    {
+        <div class="alert alert-success mt-3">@fvOk</div>
+    }
+    @if (TempData["FvError"] is string fvErr)
+    {
+        <div class="alert alert-danger mt-3">@fvErr</div>
+    }
     <!-- HEADER -->
     <div class="detail-head">
         <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
@@ -49,7 +56,7 @@
             <div class="head-actions">
                 @if (isAuth)
                 {
-                    <form method="post" asp-area="User" asp-controller="Favorite" asp-action="Toggle">
+                    <form method="post" asp-area="User" asp-controller="Favorites" asp-action="Toggle">
                         <input type="hidden" name="tourId" value="@Model.Id" />
                         <button type="submit" class="icon-btn @(Model.IsFavorite ? "on" : "")">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>

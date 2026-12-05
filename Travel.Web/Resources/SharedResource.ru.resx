@@ -365,4 +365,10 @@
   <data name="Qn_Answered" xml:space="preserve"><value>Отвечено</value></data>
   <data name="Qn_WaitNote" xml:space="preserve"><value>Наша команда ответит на ваш вопрос в ближайшее время.</value></data>
   <data name="Qn_DeleteConfirm" xml:space="preserve"><value>Вы уверены, что хотите удалить вопрос?</value></data>
+  <data name="Fv_Added" xml:space="preserve"><value>Тур добавлен в избранное.</value></data>
+  <data name="Fv_Removed" xml:space="preserve"><value>Тур удалён из избранного.</value></data>
+  <data name="Fv_Failed" xml:space="preserve"><value>Не удалось выполнить действие. Попробуйте ещё раз.</value></data>
+  <data name="Fv_Intro" xml:space="preserve"><value>Туры, сохранённые для просмотра позже.</value></data>
+  <data name="Fv_Empty" xml:space="preserve"><value>У вас пока нет избранных туров.</value></data>
+  <data name="Fv_EmptyText" xml:space="preserve"><value>Как насчёт новых маршрутов?</value></data>
 </root>

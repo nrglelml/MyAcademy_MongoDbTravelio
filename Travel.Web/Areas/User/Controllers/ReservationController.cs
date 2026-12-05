@@ -10,10 +10,11 @@ using Travel.Web.Entities;
 using Travel.Web.Models.ViewModels;
 using Travel.Web.Services.ReservationServices;
 using Travel.Web.Services.TourServices;
+using Travel.Web.Settings;
 
 namespace Travel.Web.Areas.User.Controllers
 {
-    public class ReservationController(IMongoDatabase _db,IReservationService _reservation, ITourService _tours,IStringLocalizer<SharedResource> L) : BaseUserController
+    public class ReservationController(IMongoDatabase _db,IReservationService _reservation, ITourService _tours,IStringLocalizer<SharedResource> L, IDatabaseSettings _s) : BaseUserController
     {
         string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -33,7 +34,7 @@ namespace Travel.Web.Areas.User.Controllers
         }
         public async Task<IActionResult> Index()
         {
-            var docs = await _db.GetCollection<BsonDocument>("Reservations")
+            var docs = await _db.GetCollection<BsonDocument>(_s.ReservationCollectionName)
            .Find(FilterDefinition<BsonDocument>.Empty).ToListAsync();
             var mine = docs.Where(d => G(d, "UserId") == UserId).ToList();
 
@@ -105,7 +106,7 @@ namespace Travel.Web.Areas.User.Controllers
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Cancel(string id)
         {
-            var doc = (await _db.GetCollection<BsonDocument>("Reservations")
+            var doc = (await _db.GetCollection<BsonDocument>(_s.ReservationCollectionName)
                 .Find(FilterDefinition<BsonDocument>.Empty).ToListAsync())
                 .FirstOrDefault(d => (G(d, "_id") is "" ? G(d, "Id") : G(d, "_id")) == id);
 

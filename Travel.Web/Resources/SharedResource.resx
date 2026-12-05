@@ -365,4 +365,10 @@
   <data name="Qn_Answered" xml:space="preserve"><value>Cevaplandı</value></data>
   <data name="Qn_WaitNote" xml:space="preserve"><value>Ekibimiz sorunu en kısa sürede yanıtlayacak.</value></data>
   <data name="Qn_DeleteConfirm" xml:space="preserve"><value>Soruyu silmek istediğine emin misin?</value></data>
+  <data name="Fv_Added" xml:space="preserve"><value>Tur favorilerine eklendi.</value></data>
+  <data name="Fv_Removed" xml:space="preserve"><value>Tur favorilerinden kaldırıldı.</value></data>
+  <data name="Fv_Failed" xml:space="preserve"><value>İşlem yapılamadı. Lütfen tekrar dene.</value></data>
+  <data name="Fv_Intro" xml:space="preserve"><value>Daha sonra incelemek için kaydettiğin turlar.</value></data>
+  <data name="Fv_Empty" xml:space="preserve"><value>Henüz favori turun yok.</value></data>
+  <data name="Fv_EmptyText" xml:space="preserve"><value>Yeni rotalar keşfetmeye ne dersin?</value></data>
 </root>

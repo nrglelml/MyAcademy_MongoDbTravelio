@@ -12,5 +12,6 @@
         public string ReservationCollectionName { get; set; }
         public string TourCollectionName { get; set; }
         public string UserCollectionName { get; set; }
+        public string ContactMessagesCollectionName { get; set; }
     }
 }

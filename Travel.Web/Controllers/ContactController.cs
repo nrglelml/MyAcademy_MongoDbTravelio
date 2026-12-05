@@ -4,10 +4,11 @@ using MongoDB.Driver;
 using System.Net.Mail;
 using Travel.Web.Entities;
 using Travel.Web.Models.ViewModels;
+using Travel.Web.Settings;
 
 namespace Travel.Web.Controllers
 {
-    public class ContactController(IMongoDatabase _db, IStringLocalizer<SharedResource> L) : Controller
+    public class ContactController(IMongoDatabase _db, IStringLocalizer<SharedResource> L, IDatabaseSettings _s) : Controller
     {
         [HttpGet]
         public IActionResult Index() => View(new ContactForm());
@@ -24,7 +25,7 @@ namespace Travel.Web.Controllers
 
             if (!ModelState.IsValid) return View(f);
 
-            await _db.GetCollection<ContactMessages>("ContactMessages").InsertOneAsync(new ContactMessages
+            await _db.GetCollection<ContactMessages>(_s.ContactMessagesCollectionName).InsertOneAsync(new ContactMessages
             {
                 Name = f.Name!.Trim(),
                 Email = f.Email!.Trim(),
