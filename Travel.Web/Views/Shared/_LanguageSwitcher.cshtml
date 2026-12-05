@@ -6,7 +6,7 @@
 <div class="lang-switch">
     @foreach (var (code, label) in langs)
     {
-        <a asp-controller="Language" asp-action="Set"
+        <a asp-area="" asp-controller="Language" asp-action="Set"
            asp-route-culture="@code" asp-route-returnUrl="@returnUrl"
            class="@(current == code ? "active" : "")">@label</a>
     }

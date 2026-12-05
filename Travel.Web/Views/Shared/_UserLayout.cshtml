@@ -1,0 +1,37 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/user.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+}
+
+<partial name="_PageHead" model='new PageHeadVm(L["Acc_Eyebrow"].Value, L["Nav_Profile"].Value, L["Acc_PageLead"].Value, L["Nav_Profile"].Value)' />
+
+<div class="container pb-2">
+    <div class="d-lg-none mb-3">
+        <button class="menu-btn-mobile" type="button" data-bs-toggle="offcanvas" data-bs-target="#accountMenu">
+            <span>@L["Acc_Menu"]</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+        </button>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-3 d-none d-lg-block"><div class="side-sticky"><div class="side-card"><partial name="_AccountMenu" /></div></div></div>
+        <br />
+        <div class="col-lg-9">
+            <br />
+            @RenderBody()</div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="accountMenu" style="width:300px;background:var(--cream)">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" style="font-family:'Sora',sans-serif;font-weight:700;color:var(--navy)">@L["Acc_Menu"]</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-2"><div class="side-card"><partial name="_AccountMenu" /></div></div>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

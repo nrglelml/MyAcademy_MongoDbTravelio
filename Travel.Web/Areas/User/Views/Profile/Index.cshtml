@@ -1,0 +1,92 @@
+﻿@model UserDashboardVm
+@{
+    ViewData["Title"] = L["Acc_Overview"].Value + " — Travelio";
+    var first = Model.UserName.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+    var ci = CultureInfo.CurrentUICulture;
+    var n = Model.Next;
+    string StatusKey(ReservationStatus s) => s == ReservationStatus.Confirmed ? "Status_Confirmed" : s == ReservationStatus.Cancelled ? "Status_Cancelled" : "Status_Pending";
+    string ActIcon(string kind) => kind switch
+    {
+        "Reviewed" => "<path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/>",
+        "Favorited" => "<path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z'/>",
+        "Asked" => "<circle cx='12' cy='12' r='10'/><path d='M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3'/>",
+        _ => "<path d='M3 7h18v12H3z'/><path d='M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/>"
+    };
+    var stats = new (string Key, int Num, string Icon)[]
+    {
+        ("Dash_StatUpcoming",  Model.UpcomingCount,  "<path d='M3 7h18v12H3z'/><path d='M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/>"),
+        ("Dash_StatCompleted", Model.CompletedCount, "<polyline points='20 6 9 17 4 12'/>"),
+        ("Dash_StatFavorites", Model.FavoriteCount,  "<path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z'/>"),
+        ("Dash_StatReviews",   Model.ReviewCount,    "<path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/>")
+    };
+}
+
+<div class="pane-head">
+    <h1>@string.Format(L["Dash_Hello"].Value, first)</h1>
+    <p>@L["Dash_Lead"]</p>
+</div>
+
+<div class="row g-3 mb-4">
+    @foreach (var s in stats)
+    {
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">@Html.Raw(s.Icon)</svg></div>
+                <div class="num">@s.Num</div><div class="lab">@L[s.Key]</div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2 class="dash-h2">@L["Dash_NextTitle"]</h2>
+@if (n == null)
+{
+    <div class="card-soft mb-4">
+        <div class="empty">
+            <h3>@L["Dash_NoUpcoming"]</h3><p>@L["Dash_NoUpcomingText"]</p>
+            <a class="btn btn-teal" asp-area="" asp-controller="Tours" asp-action="Index">@L["Nav_Tours"]</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="upcoming mb-4">
+        @if (!string.IsNullOrEmpty(n.CoverImageUrl))
+        {
+            <img src="@n.CoverImageUrl" alt="@n.TourTitle" />
+        }
+        <div class="inner">
+            <span class="up-badge">@string.Format(L["Dash_ResNo"].Value, n.ReservationNo)</span>
+            <h3>@n.TourTitle</h3>
+            <div class="sub">@n.Country</div>
+            <div class="up-meta">
+                <span>📅 <b>@n.Start.ToString("d MMM yyyy", ci) - @n.End.ToString("d MMM yyyy", ci)</b></span>
+                <span>⏳ <b>@string.Format(L["TD_DaysNights"].Value, n.Days, Math.Max(0, n.Days - 1))</b></span>
+                <span>⌛ <b>@string.Format(L["Dash_DaysLeft"].Value, n.DaysLeft)</b></span>
+                <span class="status-chip status-ok">● @L[StatusKey(n.Status)]</span>
+            </div>
+            <div class="up-btns d-flex gap-2 flex-wrap">
+                <a asp-area="" asp-controller="Tours" asp-action="Details" asp-route-id="@n.TourId" class="btn-white">@L["Dash_TourDetail"]</a>
+                <a asp-area="User" asp-controller="Reservation" asp-action="Index" class="btn-linewhite">@L["Dash_SeeRes"]</a>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card-soft">
+    <h2 class="dash-h2" style="font-size:1.15rem">@L["Dash_Recent"]</h2>
+    @if (Model.Activities.Count == 0)
+    {
+        <p class="text-muted mb-0">@L["Dash_NoActivity"]</p>
+    }
+    @foreach (var a in Model.Activities)
+    {
+        <div class="act-item">
+            <div class="act-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">@Html.Raw(ActIcon(a.Kind))</svg></div>
+            <div>
+                <div class="t">@Html.Raw(string.Format(L["Act_" + a.Kind].Value, System.Net.WebUtility.HtmlEncode(a.TourTitle)))</div>
+                <div class="time">@(a.DaysAgo == 0 ? L["Time_Today"].Value : string.Format(L["Time_DaysAgo"].Value, a.DaysAgo))</div>
+            </div>
+        </div>
+    }
+</div>

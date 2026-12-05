@@ -301,4 +301,29 @@
   <data name="Res_InvalidInput" xml:space="preserve"><value>Please check the date and number of guests.</value></data>
   <data name="Res_PastDate" xml:space="preserve"><value>You cannot book a past date.</value></data>
   <data name="Res_ViewTour" xml:space="preserve"><value>View Tour</value></data>
+  <data name="Acc_Eyebrow" xml:space="preserve"><value>My Account</value></data>
+  <data name="Acc_PageLead" xml:space="preserve"><value>Manage your trips, favorites and Travelio experience here.</value></data>
+  <data name="Acc_Menu" xml:space="preserve"><value>Account Menu</value></data>
+  <data name="Acc_Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Dash_Hello" xml:space="preserve"><value>Hello {0} 👋</value></data>
+  <data name="Dash_Lead" xml:space="preserve"><value>Check the details of your next adventure and manage your past trips and favorites.</value></data>
+  <data name="Dash_StatUpcoming" xml:space="preserve"><value>Upcoming Tours</value></data>
+  <data name="Dash_StatCompleted" xml:space="preserve"><value>Completed Tours</value></data>
+  <data name="Dash_StatFavorites" xml:space="preserve"><value>Favorite Tours</value></data>
+  <data name="Dash_StatReviews" xml:space="preserve"><value>Reviews</value></data>
+  <data name="Dash_NextTitle" xml:space="preserve"><value>Your Next Trip</value></data>
+  <data name="Dash_ResNo" xml:space="preserve"><value>Reservation {0}</value></data>
+  <data name="Dash_DaysLeft" xml:space="preserve"><value>Left: {0} days</value></data>
+  <data name="Dash_TourDetail" xml:space="preserve"><value>Tour Details</value></data>
+  <data name="Dash_SeeRes" xml:space="preserve"><value>View Reservation</value></data>
+  <data name="Dash_NoUpcoming" xml:space="preserve"><value>You have no upcoming trips.</value></data>
+  <data name="Dash_NoUpcomingText" xml:space="preserve"><value>How about discovering new routes?</value></data>
+  <data name="Dash_Recent" xml:space="preserve"><value>Recent Activity</value></data>
+  <data name="Dash_NoActivity" xml:space="preserve"><value>No activity yet.</value></data>
+  <data name="Act_Reserved" xml:space="preserve"><value>You booked &lt;b&gt;{0}&lt;/b&gt;.</value></data>
+  <data name="Act_Reviewed" xml:space="preserve"><value>You reviewed &lt;b&gt;{0}&lt;/b&gt;.</value></data>
+  <data name="Act_Asked" xml:space="preserve"><value>You asked a question about &lt;b&gt;{0}&lt;/b&gt;.</value></data>
+  <data name="Act_Favorited" xml:space="preserve"><value>You added &lt;b&gt;{0}&lt;/b&gt; to favorites.</value></data>
+  <data name="Time_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Time_DaysAgo" xml:space="preserve"><value>{0} days ago</value></data>
 </root>

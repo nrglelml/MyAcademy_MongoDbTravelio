@@ -301,4 +301,29 @@
   <data name="Res_InvalidInput" xml:space="preserve"><value>Проверьте дату и количество гостей.</value></data>
   <data name="Res_PastDate" xml:space="preserve"><value>Нельзя забронировать прошедшую дату.</value></data>
   <data name="Res_ViewTour" xml:space="preserve"><value>Смотреть тур</value></data>
+  <data name="Acc_Eyebrow" xml:space="preserve"><value>Мой аккаунт</value></data>
+  <data name="Acc_PageLead" xml:space="preserve"><value>Управляйте поездками, избранным и своим опытом в Travelio.</value></data>
+  <data name="Acc_Menu" xml:space="preserve"><value>Меню аккаунта</value></data>
+  <data name="Acc_Overview" xml:space="preserve"><value>Обзор</value></data>
+  <data name="Dash_Hello" xml:space="preserve"><value>Здравствуйте, {0} 👋</value></data>
+  <data name="Dash_Lead" xml:space="preserve"><value>Смотрите детали следующего приключения и управляйте прошлыми поездками и избранным.</value></data>
+  <data name="Dash_StatUpcoming" xml:space="preserve"><value>Предстоящие туры</value></data>
+  <data name="Dash_StatCompleted" xml:space="preserve"><value>Завершённые туры</value></data>
+  <data name="Dash_StatFavorites" xml:space="preserve"><value>Избранные туры</value></data>
+  <data name="Dash_StatReviews" xml:space="preserve"><value>Отзывы</value></data>
+  <data name="Dash_NextTitle" xml:space="preserve"><value>Ваша ближайшая поездка</value></data>
+  <data name="Dash_ResNo" xml:space="preserve"><value>Бронирование {0}</value></data>
+  <data name="Dash_DaysLeft" xml:space="preserve"><value>Осталось: {0} дн.</value></data>
+  <data name="Dash_TourDetail" xml:space="preserve"><value>О туре</value></data>
+  <data name="Dash_SeeRes" xml:space="preserve"><value>Смотреть бронирование</value></data>
+  <data name="Dash_NoUpcoming" xml:space="preserve"><value>У вас нет предстоящих поездок.</value></data>
+  <data name="Dash_NoUpcomingText" xml:space="preserve"><value>Как насчёт новых маршрутов?</value></data>
+  <data name="Dash_Recent" xml:space="preserve"><value>Последняя активность</value></data>
+  <data name="Dash_NoActivity" xml:space="preserve"><value>Активности пока нет.</value></data>
+  <data name="Act_Reserved" xml:space="preserve"><value>Вы забронировали &lt;b&gt;{0}&lt;/b&gt;.</value></data>
+  <data name="Act_Reviewed" xml:space="preserve"><value>Вы оставили отзыв о &lt;b&gt;{0}&lt;/b&gt;.</value></data>
+  <data name="Act_Asked" xml:space="preserve"><value>Вы задали вопрос о туре &lt;b&gt;{0}&lt;/b&gt;.</value></data>
+  <data name="Act_Favorited" xml:space="preserve"><value>Вы добавили &lt;b&gt;{0}&lt;/b&gt; в избранное.</value></data>
+  <data name="Time_Today" xml:space="preserve"><value>Сегодня</value></data>
+  <data name="Time_DaysAgo" xml:space="preserve"><value>{0} дн. назад</value></data>
 </root>

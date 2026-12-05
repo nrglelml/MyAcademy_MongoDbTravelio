@@ -66,6 +66,7 @@ builder.Services.AddScoped<IHomeService, HomeService>();
 builder.Services.AddScoped<ITourUiService, TourUiService>();
 builder.Services.AddScoped<ITourDetailUiService, TourDetailUiService>();
 builder.Services.AddScoped<IDestinationListService, DestinationListService>();
+builder.Services.AddScoped<IUserDashboardService, UserDashboardService>();
 
 
 

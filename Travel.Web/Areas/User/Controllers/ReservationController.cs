@@ -70,7 +70,7 @@ namespace Travel.Web.Areas.User.Controllers
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(string tourId, string tourDateId, int adultCount, int childCount)
         {
-            var back = RedirectToAction("Details", "Tours", new { area = "", id = tourId });
+            var back = RedirectToAction("Details", "Tour", new { area = "", id = tourId });
 
             if (string.IsNullOrEmpty(tourId) || string.IsNullOrEmpty(tourDateId) || adultCount < 1 || childCount < 0 || adultCount + childCount > 50)
             { TempData["ResError"] = L["Res_InvalidInput"].Value; return back; }

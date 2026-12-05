@@ -301,4 +301,29 @@
   <data name="Res_InvalidInput" xml:space="preserve"><value>Tarih ve kişi sayısını kontrol et.</value></data>
   <data name="Res_PastDate" xml:space="preserve"><value>Geçmiş bir tarih için rezervasyon yapılamaz.</value></data>
   <data name="Res_ViewTour" xml:space="preserve"><value>Turu Gör</value></data>
+  <data name="Acc_Eyebrow" xml:space="preserve"><value>Hesabım</value></data>
+  <data name="Acc_PageLead" xml:space="preserve"><value>Seyahatlerini, favorilerini ve Travelio deneyimini buradan yönetebilirsin.</value></data>
+  <data name="Acc_Menu" xml:space="preserve"><value>Hesap Menüsü</value></data>
+  <data name="Acc_Overview" xml:space="preserve"><value>Genel Bakış</value></data>
+  <data name="Dash_Hello" xml:space="preserve"><value>Merhaba {0} 👋</value></data>
+  <data name="Dash_Lead" xml:space="preserve"><value>Bir sonraki maceranın detaylarına göz atabilir, geçmiş seyahatlerini ve favorilerini yönetebilirsin.</value></data>
+  <data name="Dash_StatUpcoming" xml:space="preserve"><value>Yaklaşan Tur</value></data>
+  <data name="Dash_StatCompleted" xml:space="preserve"><value>Tamamlanan Tur</value></data>
+  <data name="Dash_StatFavorites" xml:space="preserve"><value>Favori Tur</value></data>
+  <data name="Dash_StatReviews" xml:space="preserve"><value>Yorum</value></data>
+  <data name="Dash_NextTitle" xml:space="preserve"><value>Yaklaşan Seyahatin</value></data>
+  <data name="Dash_ResNo" xml:space="preserve"><value>Rezervasyon {0}</value></data>
+  <data name="Dash_DaysLeft" xml:space="preserve"><value>Kalan: {0} gün</value></data>
+  <data name="Dash_TourDetail" xml:space="preserve"><value>Tur Detayı</value></data>
+  <data name="Dash_SeeRes" xml:space="preserve"><value>Rezervasyonu Gör</value></data>
+  <data name="Dash_NoUpcoming" xml:space="preserve"><value>Yaklaşan bir seyahatin yok.</value></data>
+  <data name="Dash_NoUpcomingText" xml:space="preserve"><value>Yeni rotalar keşfetmeye ne dersin?</value></data>
+  <data name="Dash_Recent" xml:space="preserve"><value>Son Aktiviteler</value></data>
+  <data name="Dash_NoActivity" xml:space="preserve"><value>Henüz bir aktivite yok.</value></data>
+  <data name="Act_Reserved" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; için rezervasyon yaptın.</value></data>
+  <data name="Act_Reviewed" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; turuna yorum yaptın.</value></data>
+  <data name="Act_Asked" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; turu hakkında soru sordun.</value></data>
+  <data name="Act_Favorited" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; turunu favorilere ekledin.</value></data>
+  <data name="Time_Today" xml:space="preserve"><value>Bugün</value></data>
+  <data name="Time_DaysAgo" xml:space="preserve"><value>{0} gün önce</value></data>
 </root>
