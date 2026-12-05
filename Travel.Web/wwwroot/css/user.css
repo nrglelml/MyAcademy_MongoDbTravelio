@@ -633,3 +633,77 @@
         align-items: center
     }
 }
+.my-rev {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(14,42,59,.06);
+    border: 1px solid rgba(231,226,216,.7);
+    padding: 1.3rem 1.4rem;
+    margin-bottom: 1rem
+}
+
+    .my-rev .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        flex-wrap: wrap
+    }
+
+    .my-rev h4 {
+        font-family: Sora,sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin: 0
+    }
+
+        .my-rev h4 a {
+            color: var(--navy);
+            text-decoration: none
+        }
+
+            .my-rev h4 a:hover {
+                color: var(--teal-dark)
+            }
+
+    .my-rev .rev-date {
+        font-size: .78rem;
+        color: var(--muted)
+    }
+
+    .my-rev .rev-stars {
+        color: #f4a92c;
+        font-size: .95rem
+    }
+
+        .my-rev .rev-stars .off {
+            color: #d8cfc0
+        }
+
+    .my-rev p {
+        color: var(--navy);
+        line-height: 1.6;
+        margin: .7rem 0 .9rem;
+        font-size: .93rem;
+        white-space: pre-line
+    }
+
+.rev-acts {
+    display: flex;
+    gap: .5rem
+}
+
+    .rev-acts form {
+        margin: 0
+    }
+
+.star-pick {
+    font-size: 1.9rem;
+    color: #d8cfc0;
+    cursor: pointer;
+    transition: .15s
+}
+
+    .star-pick.on {
+        color: #f4a92c
+    }

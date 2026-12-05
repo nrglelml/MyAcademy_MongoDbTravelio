@@ -131,7 +131,7 @@
   <data name="Cm_Lead" xml:space="preserve"><value>Gezginlerimizin turlar hakkındaki son yorumları.</value></data>
   <data name="Cm_Average" xml:space="preserve"><value>Ortalama puan</value></data>
   <data name="Cm_Total" xml:space="preserve"><value>{0} yorum</value></data>
-  <data name="Cm_Empty" xml:space="preserve"><value>Henüz yorum yapılmadı.</value></data>
+  <data name="Cm_Empty" xml:space="preserve"><value>Henüz yorumun yok.</value></data>
   <data name="Cm_Anonymous" xml:space="preserve"><value>Misafir</value></data>
   <data name="About_Eyebrow" xml:space="preserve"><value>Biz Kimiz</value></data>
   <data name="About_Lead" xml:space="preserve"><value>Travelio, seyahati kolay, güvenli ve ilham verici hale getirmek için kuruldu.</value></data>
@@ -332,4 +332,24 @@
   <data name="Status_Completed" xml:space="preserve"><value>Tamamlandı</value></data>
   <data name="Res_Review" xml:space="preserve"><value>Yorum Yap</value></data>
   <data name="Res_EmptyTab" xml:space="preserve"><value>Bu kategoride rezervasyon yok.</value></data>
+  <data name="Val_TourRequired" xml:space="preserve"><value>Tur seçilmedi.</value></data>
+  <data name="Val_UserRequired" xml:space="preserve"><value>Kullanıcı bulunamadı.</value></data>
+  <data name="Val_RatingRequired" xml:space="preserve"><value>Lütfen bir puan ver.</value></data>
+  <data name="Val_RatingRange" xml:space="preserve"><value>Puan 1 ile 5 arasında olmalıdır.</value></data>
+  <data name="Val_ContentRequired" xml:space="preserve"><value>Lütfen bir yorum yaz.</value></data>
+  <data name="Val_ContentMax" xml:space="preserve"><value>Yorum en fazla 500 karakter olabilir.</value></data>
+  <data name="Cm_Created" xml:space="preserve"><value>Yorumun yayınlandı, teşekkürler!</value></data>
+  <data name="Cm_Updated" xml:space="preserve"><value>Yorumun güncellendi.</value></data>
+  <data name="Cm_Deleted" xml:space="preserve"><value>Yorum silindi.</value></data>
+  <data name="Cm_AlreadyReviewed" xml:space="preserve"><value>Bu tur için zaten bir yorumun var. Yorumlarım sayfasından düzenleyebilirsin.</value></data>
+  <data name="Cm_TourNotFound" xml:space="preserve"><value>Tur bulunamadı.</value></data>
+  <data name="Cm_NotAllowed" xml:space="preserve"><value>Bu işlem için yetkin yok.</value></data>
+  <data name="Cm_Failed" xml:space="preserve"><value>Yorum kaydedilemedi. Lütfen tekrar dene.</value></data>
+  <data name="Cm_Intro" xml:space="preserve"><value>Turlar hakkında paylaştığın değerlendirmeler.</value></data>
+  <data name="Cm_EmptyText" xml:space="preserve"><value>Katıldığın turlar hakkında deneyimini paylaşabilirsin.</value></data>
+  <data name="Cm_EditTitle" xml:space="preserve"><value>Yorumu Düzenle</value></data>
+  <data name="Cm_Edit" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Cm_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Cm_DeleteConfirm" xml:space="preserve"><value>Yorumu silmek istediğine emin misin? Bu işlem geri alınamaz.</value></data>
+  <data name="Cm_Save" xml:space="preserve"><value>Kaydet</value></data>
 </root>

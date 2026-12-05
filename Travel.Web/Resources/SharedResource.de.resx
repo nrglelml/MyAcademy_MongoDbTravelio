@@ -131,7 +131,7 @@
   <data name="Cm_Lead" xml:space="preserve"><value>Neueste Bewertungen unserer Reisenden.</value></data>
   <data name="Cm_Average" xml:space="preserve"><value>Durchschnittsbewertung</value></data>
   <data name="Cm_Total" xml:space="preserve"><value>{0} Bewertungen</value></data>
-  <data name="Cm_Empty" xml:space="preserve"><value>Noch keine Bewertungen.</value></data>
+  <data name="Cm_Empty" xml:space="preserve"><value>Du hast noch keine Bewertungen.</value></data>
   <data name="Cm_Anonymous" xml:space="preserve"><value>Gast</value></data>
   <data name="About_Eyebrow" xml:space="preserve"><value>Wer wir sind</value></data>
   <data name="About_Lead" xml:space="preserve"><value>Travelio wurde gegründet, um Reisen einfach, sicher und inspirierend zu machen.</value></data>
@@ -332,4 +332,24 @@
   <data name="Status_Completed" xml:space="preserve"><value>Abgeschlossen</value></data>
   <data name="Res_Review" xml:space="preserve"><value>Bewertung schreiben</value></data>
   <data name="Res_EmptyTab" xml:space="preserve"><value>Keine Reservierungen in dieser Kategorie.</value></data>
+  <data name="Val_TourRequired" xml:space="preserve"><value>Keine Reise ausgewählt.</value></data>
+  <data name="Val_UserRequired" xml:space="preserve"><value>Benutzer nicht gefunden.</value></data>
+  <data name="Val_RatingRequired" xml:space="preserve"><value>Bitte gib eine Bewertung ab.</value></data>
+  <data name="Val_RatingRange" xml:space="preserve"><value>Die Bewertung muss zwischen 1 und 5 liegen.</value></data>
+  <data name="Val_ContentRequired" xml:space="preserve"><value>Bitte schreibe einen Kommentar.</value></data>
+  <data name="Val_ContentMax" xml:space="preserve"><value>Der Kommentar darf höchstens 500 Zeichen lang sein.</value></data>
+  <data name="Cm_Created" xml:space="preserve"><value>Deine Bewertung wurde veröffentlicht, danke!</value></data>
+  <data name="Cm_Updated" xml:space="preserve"><value>Deine Bewertung wurde aktualisiert.</value></data>
+  <data name="Cm_Deleted" xml:space="preserve"><value>Die Bewertung wurde gelöscht.</value></data>
+  <data name="Cm_AlreadyReviewed" xml:space="preserve"><value>Du hast diese Reise bereits bewertet. Du kannst sie unter Meine Bewertungen bearbeiten.</value></data>
+  <data name="Cm_TourNotFound" xml:space="preserve"><value>Reise nicht gefunden.</value></data>
+  <data name="Cm_NotAllowed" xml:space="preserve"><value>Dafür hast du keine Berechtigung.</value></data>
+  <data name="Cm_Failed" xml:space="preserve"><value>Die Bewertung konnte nicht gespeichert werden. Bitte versuche es erneut.</value></data>
+  <data name="Cm_Intro" xml:space="preserve"><value>Deine Bewertungen zu Reisen.</value></data>
+  <data name="Cm_EmptyText" xml:space="preserve"><value>Teile deine Erfahrungen zu den Reisen, an denen du teilgenommen hast.</value></data>
+  <data name="Cm_EditTitle" xml:space="preserve"><value>Bewertung bearbeiten</value></data>
+  <data name="Cm_Edit" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="Cm_Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Cm_DeleteConfirm" xml:space="preserve"><value>Möchtest du die Bewertung wirklich löschen? Das kann nicht rückgängig gemacht werden.</value></data>
+  <data name="Cm_Save" xml:space="preserve"><value>Speichern</value></data>
 </root>

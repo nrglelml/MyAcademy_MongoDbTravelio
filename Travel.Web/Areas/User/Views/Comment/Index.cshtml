@@ -1,0 +1,100 @@
+﻿@model List<UserCommentListVm>
+@{
+    ViewData["Title"] = L["Profile_Comments"].Value + " — Travelio";
+    var ci = CultureInfo.CurrentUICulture;
+}
+
+<div class="pane-head">
+    <h1>@L["Profile_Comments"]</h1>
+    <p>@L["Cm_Intro"]</p>
+</div>
+
+@if (TempData["CmOk"] is string ok)
+{
+    <div class="alert alert-success py-2">@ok</div>
+}
+@if (TempData["CmError"] is string err)
+{
+    <div class="alert alert-danger py-2">@err</div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="card-soft">
+        <div class="empty">
+            <h3>@L["Cm_Empty"]</h3><p>@L["Cm_EmptyText"]</p>
+            <a class="btn btn-teal" asp-area="User" asp-controller="Reservation" asp-action="Index">@L["Profile_Reservations"]</a>
+        </div>
+    </div>
+}
+else
+{
+    @foreach (var r in Model)
+    {
+        <div class="my-rev">
+            <div class="top">
+                <div>
+                    <h4><a asp-area="" asp-controller="Tour" asp-action="Details" asp-route-id="@r.TourId">@r.TourTitle</a></h4>
+                    <span class="rev-date">@r.CreatedAt.ToString("d MMMM yyyy", ci)</span>
+                </div>
+                <span class="rev-stars">@(new string('★', r.Rating))<span class="off">@(new string('★', 5 - r.Rating))</span></span>
+            </div>
+            <p>@r.Content</p>
+            <div class="rev-acts">
+                <button type="button" class="mini-btn js-edit" data-id="@r.Id" data-rating="@r.Rating" data-content="@r.Content">@L["Cm_Edit"]</button>
+                <form method="post" asp-area="User" asp-controller="Comment" asp-action="Delete" class="js-del" data-confirm="@L["Cm_DeleteConfirm"]">
+                    <input type="hidden" name="id" value="@r.Id" />
+                    <button type="submit" class="mini-btn danger">@L["Cm_Delete"]</button>
+                </form>
+            </div>
+        </div>
+    }
+}
+
+<!-- DÜZENLE MODALI -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" method="post" asp-area="User" asp-controller="Comment" asp-action="Update" id="editForm" data-pick="@L["TD_PickRating"]">
+            <input type="hidden" name="id" id="editId" />
+            <input type="hidden" name="rating" id="editRating" value="0" />
+            <div class="modal-header border-0">
+                <h5 class="modal-title" style="font-family:Sora,sans-serif;font-weight:700;color:var(--navy)">@L["Cm_EditTitle"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="editStars" class="mb-3">
+                    @for (var s = 1; s <= 5; s++)
+                    {
+                        <span class="star-pick" data-v="@s">★</span>
+                    }
+                </div>
+                <textarea name="content" id="editContent" class="form-control" rows="5" required maxlength="500"></textarea>
+            </div>
+            <div class="modal-footer border-0"><button type="submit" class="btn btn-teal">@L["Cm_Save"]</button></div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+          var picked = 0, stars = document.querySelectorAll('#editStars .star-pick');
+          function paint() { stars.forEach(function (s) { s.classList.toggle('on', parseInt(s.dataset.v, 10) <= picked); }); document.getElementById('editRating').value = picked; }
+          stars.forEach(function (s) { s.addEventListener('click', function () { picked = parseInt(s.dataset.v, 10); paint(); }); });
+
+          var modal = new bootstrap.Modal(document.getElementById('editModal'));
+          document.querySelectorAll('.js-edit').forEach(function (b) {
+            b.addEventListener('click', function () {
+              document.getElementById('editId').value = b.dataset.id;
+              document.getElementById('editContent').value = b.dataset.content;
+              picked = parseInt(b.dataset.rating, 10); paint(); modal.show();
+            });
+          });
+          var ef = document.getElementById('editForm');
+          ef.addEventListener('submit', function (e) { if (!picked) { e.preventDefault(); alert(ef.dataset.pick); } });
+          document.querySelectorAll('form.js-del').forEach(function (f) {
+            f.addEventListener('submit', function (e) { if (!confirm(f.dataset.confirm)) e.preventDefault(); });
+          });
+        })();
+    </script>
+}

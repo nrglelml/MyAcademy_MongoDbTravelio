@@ -131,7 +131,7 @@
   <data name="Cm_Lead" xml:space="preserve"><value>Последние отзывы наших путешественников.</value></data>
   <data name="Cm_Average" xml:space="preserve"><value>Средняя оценка</value></data>
   <data name="Cm_Total" xml:space="preserve"><value>Отзывов: {0}</value></data>
-  <data name="Cm_Empty" xml:space="preserve"><value>Отзывов пока нет.</value></data>
+  <data name="Cm_Empty" xml:space="preserve"><value>У вас пока нет отзывов.</value></data>
   <data name="Cm_Anonymous" xml:space="preserve"><value>Гость</value></data>
   <data name="About_Eyebrow" xml:space="preserve"><value>Кто мы</value></data>
   <data name="About_Lead" xml:space="preserve"><value>Travelio создан, чтобы путешествия были простыми, безопасными и вдохновляющими.</value></data>
@@ -332,4 +332,24 @@
   <data name="Status_Completed" xml:space="preserve"><value>Завершено</value></data>
   <data name="Res_Review" xml:space="preserve"><value>Оставить отзыв</value></data>
   <data name="Res_EmptyTab" xml:space="preserve"><value>В этой категории нет бронирований.</value></data>
+  <data name="Val_TourRequired" xml:space="preserve"><value>Тур не выбран.</value></data>
+  <data name="Val_UserRequired" xml:space="preserve"><value>Пользователь не найден.</value></data>
+  <data name="Val_RatingRequired" xml:space="preserve"><value>Пожалуйста, поставьте оценку.</value></data>
+  <data name="Val_RatingRange" xml:space="preserve"><value>Оценка должна быть от 1 до 5.</value></data>
+  <data name="Val_ContentRequired" xml:space="preserve"><value>Пожалуйста, напишите отзыв.</value></data>
+  <data name="Val_ContentMax" xml:space="preserve"><value>Отзыв не может быть длиннее 500 символов.</value></data>
+  <data name="Cm_Created" xml:space="preserve"><value>Ваш отзыв опубликован, спасибо!</value></data>
+  <data name="Cm_Updated" xml:space="preserve"><value>Ваш отзыв обновлён.</value></data>
+  <data name="Cm_Deleted" xml:space="preserve"><value>Отзыв удалён.</value></data>
+  <data name="Cm_AlreadyReviewed" xml:space="preserve"><value>Вы уже оставили отзыв об этом туре. Его можно изменить в разделе «Мои отзывы».</value></data>
+  <data name="Cm_TourNotFound" xml:space="preserve"><value>Тур не найден.</value></data>
+  <data name="Cm_NotAllowed" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
+  <data name="Cm_Failed" xml:space="preserve"><value>Не удалось сохранить отзыв. Попробуйте ещё раз.</value></data>
+  <data name="Cm_Intro" xml:space="preserve"><value>Ваши отзывы о турах.</value></data>
+  <data name="Cm_EmptyText" xml:space="preserve"><value>Поделитесь впечатлениями о турах, в которых вы участвовали.</value></data>
+  <data name="Cm_EditTitle" xml:space="preserve"><value>Изменить отзыв</value></data>
+  <data name="Cm_Edit" xml:space="preserve"><value>Изменить</value></data>
+  <data name="Cm_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Cm_DeleteConfirm" xml:space="preserve"><value>Вы уверены, что хотите удалить отзыв? Это действие нельзя отменить.</value></data>
+  <data name="Cm_Save" xml:space="preserve"><value>Сохранить</value></data>
 </root>
