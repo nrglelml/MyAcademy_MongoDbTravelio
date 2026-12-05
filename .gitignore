@@ -363,3 +363,5 @@ MigrationBackup/
 FodyWeavers.xsd
 /Travel.Web/appsettings.json
 /Travel.Web/appsettings.Development.json
+
+/Travel.Web/wwwroot/uploads
