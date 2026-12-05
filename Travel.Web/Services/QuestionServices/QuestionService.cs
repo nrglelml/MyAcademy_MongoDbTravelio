@@ -111,5 +111,17 @@ namespace Travel.Web.Services.QuestionServices
                 r.TourTitle = titles.TryGetValue(r.TourId, out var title) ? title : "(silinmiş tur)";
             return results;
         }
+        public async Task<Question?> GetByIdAsync(string id) =>
+      await _questions.Find(q => q.Id == id).FirstOrDefaultAsync();
+        public async Task<QuestionResult> DeleteAsync(string id, string userId)
+        {
+            var question = await GetByIdAsync(id);
+            if (question == null) return Fail(QuestionError.NotFound);
+            if (question.UserId != userId) return Fail(QuestionError.Forbidden);
+            await _questions.DeleteOneAsync(q => q.Id == id);
+            return new QuestionResult(true, QuestionError.None, id);
+        }
+
+        private static QuestionResult Fail(QuestionError e) => new(false, e);
     }
 }

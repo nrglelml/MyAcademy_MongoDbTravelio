@@ -409,7 +409,7 @@
     <!-- REVIEW MODAL -->
     <div class="modal fade" id="reviewModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <form class="modal-content" method="post" asp-area="" asp-controller="Comment" asp-action="Create" id="reviewForm" data-pick="@L["TD_PickRating"]">
+            <form class="modal-content" method="post" asp-area="User" asp-controller="Comment" asp-action="Create" id="reviewForm" data-pick="@L["TD_PickRating"]">
                 <input type="hidden" name="tourId" value="@Model.Id" />
                 <input type="hidden" name="rating" id="ratingInput" value="0" />
                 <div class="modal-header border-0">

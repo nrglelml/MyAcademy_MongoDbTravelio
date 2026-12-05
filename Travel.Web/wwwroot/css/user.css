@@ -707,3 +707,88 @@
     .star-pick.on {
         color: #f4a92c
     }
+.q-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(14,42,59,.06);
+    border: 1px solid rgba(231,226,216,.7);
+    padding: 1.3rem 1.4rem;
+    margin-bottom: 1rem
+}
+
+    .q-card .top {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center
+    }
+
+    .q-card .tour-name {
+        font-size: .78rem;
+        font-weight: 600
+    }
+
+        .q-card .tour-name a {
+            color: var(--teal-dark);
+            text-decoration: none
+        }
+
+            .q-card .tour-name a:hover {
+                text-decoration: underline
+            }
+
+    .q-card .q-txt {
+        font-family: Sora,sans-serif;
+        font-weight: 600;
+        color: var(--navy);
+        margin: .35rem 0 .2rem;
+        font-size: 1rem;
+        white-space: pre-line
+    }
+
+    .q-card .q-date {
+        font-size: .78rem;
+        color: var(--muted)
+    }
+
+.q-answer {
+    background: rgba(15,163,163,.06);
+    border-radius: 12px;
+    padding: .8rem 1rem;
+    margin-top: .9rem;
+    display: flex;
+    gap: .7rem
+}
+
+    .q-answer .who {
+        font-family: Sora,sans-serif;
+        font-weight: 700;
+        color: var(--teal-dark);
+        font-size: .82rem;
+        white-space: nowrap
+    }
+
+    .q-answer .txt {
+        color: var(--muted);
+        font-size: .9rem;
+        line-height: 1.55;
+        white-space: pre-line
+    }
+
+.q-wait-note {
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: .8rem;
+    font-style: italic
+}
+
+.q-acts {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: .9rem
+}
+
+    .q-acts form {
+        margin: 0
+    }

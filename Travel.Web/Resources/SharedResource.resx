@@ -352,4 +352,17 @@
   <data name="Cm_Delete" xml:space="preserve"><value>Sil</value></data>
   <data name="Cm_DeleteConfirm" xml:space="preserve"><value>Yorumu silmek istediğine emin misin? Bu işlem geri alınamaz.</value></data>
   <data name="Cm_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Qn_Created" xml:space="preserve"><value>Sorun gönderildi. Yanıtlandığında tur sayfasında ve Sorularım'da görünecek.</value></data>
+  <data name="Qn_TourNotFound" xml:space="preserve"><value>Tur bulunamadı.</value></data>
+  <data name="Qn_NotAllowed" xml:space="preserve"><value>Bu işlem için yetkin yok.</value></data>
+  <data name="Qn_Failed" xml:space="preserve"><value>Soru gönderilemedi. Lütfen tekrar dene.</value></data>
+  <data name="Qn_Deleted" xml:space="preserve"><value>Sorun silindi.</value></data>
+  <data name="Val_QuestionRequired" xml:space="preserve"><value>Lütfen sorunu yaz.</value></data>
+  <data name="Val_QuestionMax" xml:space="preserve"><value>Soru en fazla 500 karakter olabilir.</value></data>
+  <data name="Qn_Intro" xml:space="preserve"><value>Tur detay sayfalarında sorduğun sorular ve yanıtları.</value></data>
+  <data name="Qn_Empty" xml:space="preserve"><value>Henüz soru sormadın.</value></data>
+  <data name="Qn_EmptyText" xml:space="preserve"><value>Merak ettiğin turun detay sayfasından soru sorabilirsin.</value></data>
+  <data name="Qn_Answered" xml:space="preserve"><value>Cevaplandı</value></data>
+  <data name="Qn_WaitNote" xml:space="preserve"><value>Ekibimiz sorunu en kısa sürede yanıtlayacak.</value></data>
+  <data name="Qn_DeleteConfirm" xml:space="preserve"><value>Soruyu silmek istediğine emin misin?</value></data>
 </root>

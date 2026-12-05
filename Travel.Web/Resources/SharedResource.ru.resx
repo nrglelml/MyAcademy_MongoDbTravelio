@@ -352,4 +352,17 @@
   <data name="Cm_Delete" xml:space="preserve"><value>Удалить</value></data>
   <data name="Cm_DeleteConfirm" xml:space="preserve"><value>Вы уверены, что хотите удалить отзыв? Это действие нельзя отменить.</value></data>
   <data name="Cm_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Qn_Created" xml:space="preserve"><value>Ваш вопрос отправлен. После ответа он появится на странице тура и в разделе «Мои вопросы».</value></data>
+  <data name="Qn_TourNotFound" xml:space="preserve"><value>Тур не найден.</value></data>
+  <data name="Qn_NotAllowed" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
+  <data name="Qn_Failed" xml:space="preserve"><value>Не удалось отправить вопрос. Попробуйте ещё раз.</value></data>
+  <data name="Qn_Deleted" xml:space="preserve"><value>Ваш вопрос удалён.</value></data>
+  <data name="Val_QuestionRequired" xml:space="preserve"><value>Пожалуйста, напишите вопрос.</value></data>
+  <data name="Val_QuestionMax" xml:space="preserve"><value>Вопрос не может быть длиннее 500 символов.</value></data>
+  <data name="Qn_Intro" xml:space="preserve"><value>Ваши вопросы на страницах туров и ответы на них.</value></data>
+  <data name="Qn_Empty" xml:space="preserve"><value>Вы пока не задавали вопросов.</value></data>
+  <data name="Qn_EmptyText" xml:space="preserve"><value>Задать вопрос можно на странице любого тура.</value></data>
+  <data name="Qn_Answered" xml:space="preserve"><value>Отвечено</value></data>
+  <data name="Qn_WaitNote" xml:space="preserve"><value>Наша команда ответит на ваш вопрос в ближайшее время.</value></data>
+  <data name="Qn_DeleteConfirm" xml:space="preserve"><value>Вы уверены, что хотите удалить вопрос?</value></data>
 </root>

@@ -352,4 +352,17 @@
   <data name="Cm_Delete" xml:space="preserve"><value>Löschen</value></data>
   <data name="Cm_DeleteConfirm" xml:space="preserve"><value>Möchtest du die Bewertung wirklich löschen? Das kann nicht rückgängig gemacht werden.</value></data>
   <data name="Cm_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Qn_Created" xml:space="preserve"><value>Deine Frage wurde gesendet. Sobald sie beantwortet ist, erscheint sie auf der Reiseseite und unter Meine Fragen.</value></data>
+  <data name="Qn_TourNotFound" xml:space="preserve"><value>Reise nicht gefunden.</value></data>
+  <data name="Qn_NotAllowed" xml:space="preserve"><value>Dafür hast du keine Berechtigung.</value></data>
+  <data name="Qn_Failed" xml:space="preserve"><value>Die Frage konnte nicht gesendet werden. Bitte versuche es erneut.</value></data>
+  <data name="Qn_Deleted" xml:space="preserve"><value>Deine Frage wurde gelöscht.</value></data>
+  <data name="Val_QuestionRequired" xml:space="preserve"><value>Bitte schreibe deine Frage.</value></data>
+  <data name="Val_QuestionMax" xml:space="preserve"><value>Die Frage darf höchstens 500 Zeichen lang sein.</value></data>
+  <data name="Qn_Intro" xml:space="preserve"><value>Deine Fragen auf den Reiseseiten und die Antworten darauf.</value></data>
+  <data name="Qn_Empty" xml:space="preserve"><value>Du hast noch keine Fragen gestellt.</value></data>
+  <data name="Qn_EmptyText" xml:space="preserve"><value>Du kannst auf der Detailseite jeder Reise eine Frage stellen.</value></data>
+  <data name="Qn_Answered" xml:space="preserve"><value>Beantwortet</value></data>
+  <data name="Qn_WaitNote" xml:space="preserve"><value>Unser Team beantwortet deine Frage so schnell wie möglich.</value></data>
+  <data name="Qn_DeleteConfirm" xml:space="preserve"><value>Möchtest du die Frage wirklich löschen?</value></data>
 </root>
