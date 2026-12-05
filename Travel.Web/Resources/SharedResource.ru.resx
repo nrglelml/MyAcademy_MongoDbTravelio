@@ -384,4 +384,10 @@
   <data name="Val_PasswordDigit" xml:space="preserve"><value>Используйте хотя бы одну цифру.</value></data>
   <data name="Val_ConfirmMismatch" xml:space="preserve"><value>Пароли не совпадают.</value></data>
   <data name="Val_TermsRequired" xml:space="preserve"><value>Для продолжения необходимо принять соглашение.</value></data>
+  <data name="Val_DateRequired" xml:space="preserve"><value>Пожалуйста, выберите дату тура.</value></data>
+  <data name="Val_AdultRange" xml:space="preserve"><value>Необходимо выбрать минимум 1 взрослого.</value></data>
+  <data name="Val_ChildRange" xml:space="preserve"><value>Количество детей должно быть от 0 до 20.</value></data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve"><value>Неверный адрес эл. почты или пароль.</value></data>
+  <data name="Auth_EmailTaken" xml:space="preserve"><value>Этот адрес эл. почты уже зарегистрирован.</value></data>
+  <data name="Auth_Registered" xml:space="preserve"><value>Аккаунт создан, теперь вы можете войти.</value></data>
 </root>

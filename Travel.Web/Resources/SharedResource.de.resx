@@ -384,4 +384,10 @@
   <data name="Val_PasswordDigit" xml:space="preserve"><value>Verwende mindestens eine Ziffer.</value></data>
   <data name="Val_ConfirmMismatch" xml:space="preserve"><value>Die Passwörter stimmen nicht überein.</value></data>
   <data name="Val_TermsRequired" xml:space="preserve"><value>Du musst die Vereinbarung akzeptieren, um fortzufahren.</value></data>
+  <data name="Val_DateRequired" xml:space="preserve"><value>Bitte wähle einen Reisetermin.</value></data>
+  <data name="Val_AdultRange" xml:space="preserve"><value>Du musst mindestens 1 Erwachsenen auswählen.</value></data>
+  <data name="Val_ChildRange" xml:space="preserve"><value>Die Anzahl der Kinder muss zwischen 0 und 20 liegen.</value></data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve"><value>E-Mail oder Passwort ist falsch.</value></data>
+  <data name="Auth_EmailTaken" xml:space="preserve"><value>Diese E-Mail-Adresse ist bereits registriert.</value></data>
+  <data name="Auth_Registered" xml:space="preserve"><value>Dein Konto wurde erstellt, du kannst dich jetzt anmelden.</value></data>
 </root>

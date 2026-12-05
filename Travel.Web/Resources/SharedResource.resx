@@ -384,4 +384,10 @@
   <data name="Val_PasswordDigit" xml:space="preserve"><value>En az bir rakam kullan.</value></data>
   <data name="Val_ConfirmMismatch" xml:space="preserve"><value>Şifreler eşleşmiyor.</value></data>
   <data name="Val_TermsRequired" xml:space="preserve"><value>Devam etmek için sözleşmeyi kabul etmelisin.</value></data>
+  <data name="Val_DateRequired" xml:space="preserve"><value>Lütfen bir tur tarihi seç.</value></data>
+  <data name="Val_AdultRange" xml:space="preserve"><value>En az 1 yetişkin seçmelisin.</value></data>
+  <data name="Val_ChildRange" xml:space="preserve"><value>Çocuk sayısı 0 ile 20 arasında olmalıdır.</value></data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve"><value>E-posta veya şifre hatalı.</value></data>
+  <data name="Auth_EmailTaken" xml:space="preserve"><value>Bu e-posta adresi zaten kayıtlı.</value></data>
+  <data name="Auth_Registered" xml:space="preserve"><value>Hesabın oluşturuldu, giriş yapabilirsin.</value></data>
 </root>

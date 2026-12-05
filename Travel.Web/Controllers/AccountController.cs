@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Travel.Web.DTOs.UserDtos;
@@ -8,7 +9,7 @@ using Travel.Web.Services.UserServices;
 
 namespace Travel.Web.Controllers
 {
-    public class AccountController(IUserService _userService) : Controller
+    public class AccountController(IUserService _userService, IStringLocalizer<SharedResource> L) : Controller
     {
         [HttpGet]
         public IActionResult Login(string? returnUrl = null)
@@ -22,7 +23,7 @@ namespace Travel.Web.Controllers
             var user= await _userService.ValidateLoginAsync(dto);
             if (user == null)
             {
-                ModelState.AddModelError("","E-posta veya şifre hatalı.");
+                ModelState.AddModelError("", L["Auth_InvalidCredentials"]);
                 return View(dto);
             }
             var claims = new List<Claim>
@@ -54,10 +55,10 @@ namespace Travel.Web.Controllers
             var user = await _userService.RegisterAsync(dto);
             if (user == null)
             {
-                ModelState.AddModelError("", "Bu e-posta adresi zaten kayıtlı.");
+                ModelState.AddModelError("", L["Auth_EmailTaken"]);
                 return View(dto);
             }
-            TempData["Success"] = "Hesabın oluşturuldu, giriş yapabilirsin.";
+            TempData["Success"] = L["Auth_Registered"].Value;
             return RedirectToAction(nameof(Login));
         }
 

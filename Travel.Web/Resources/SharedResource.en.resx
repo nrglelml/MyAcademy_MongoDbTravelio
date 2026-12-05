@@ -384,4 +384,10 @@
   <data name="Val_PasswordDigit" xml:space="preserve"><value>Use at least one digit.</value></data>
   <data name="Val_ConfirmMismatch" xml:space="preserve"><value>Passwords do not match.</value></data>
   <data name="Val_TermsRequired" xml:space="preserve"><value>You must accept the agreement to continue.</value></data>
+  <data name="Val_DateRequired" xml:space="preserve"><value>Please select a tour date.</value></data>
+  <data name="Val_AdultRange" xml:space="preserve"><value>You must select at least 1 adult.</value></data>
+  <data name="Val_ChildRange" xml:space="preserve"><value>The number of children must be between 0 and 20.</value></data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve"><value>Incorrect email or password.</value></data>
+  <data name="Auth_EmailTaken" xml:space="preserve"><value>This email address is already registered.</value></data>
+  <data name="Auth_Registered" xml:space="preserve"><value>Your account has been created, you can now log in.</value></data>
 </root>
