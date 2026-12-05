@@ -9,6 +9,7 @@ using QuestPDF.Infrastructure;
 using System.Reflection;
 using Travel.Web.Entities;
 using Travel.Web.Services.CategoryServices;
+using Travel.Web.Services.CommentServices;
 using Travel.Web.Services.DashboardServices;
 using Travel.Web.Services.DestinationServices;
 using Travel.Web.Services.ImageServices;
@@ -67,6 +68,7 @@ builder.Services.AddScoped<ITourUiService, TourUiService>();
 builder.Services.AddScoped<ITourDetailUiService, TourDetailUiService>();
 builder.Services.AddScoped<IDestinationListService, DestinationListService>();
 builder.Services.AddScoped<IUserDashboardService, UserDashboardService>();
+builder.Services.AddScoped<ICommentService, CommentService>();
 
 
 
