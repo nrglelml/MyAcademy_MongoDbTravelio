@@ -15,6 +15,10 @@
 
 <div class="container">
     <!-- BREADCRUMB -->
+    @if (TempData["ResError"] is string resErr)
+    {
+        <div class="alert alert-danger mt-3">@resErr</div>
+    }
     <div class="crumb">
         <a asp-area="" asp-controller="Home" asp-action="Index">@L["Nav_Home"]</a> /
         <a asp-area="" asp-controller="Tour" asp-action="Index">@L["Nav_Tours"]</a> /
@@ -45,7 +49,7 @@
             <div class="head-actions">
                 @if (isAuth)
                 {
-                    <form method="post" asp-area="" asp-controller="Favorites" asp-action="Toggle">
+                    <form method="post" asp-area="User" asp-controller="Favorite" asp-action="Toggle">
                         <input type="hidden" name="tourId" value="@Model.Id" />
                         <button type="submit" class="icon-btn @(Model.IsFavorite ? "on" : "")">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>
@@ -276,7 +280,7 @@
                     <div class="book-label" style="margin-top:0">@L["TD_AskTitle"]</div>
                     @if (isAuth)
                     {
-                        <form method="post" asp-area="" asp-controller="Question" asp-action="Create">
+                        <form method="post" asp-area="User" asp-controller="Question" asp-action="Create">
                             <input type="hidden" name="tourId" value="@Model.Id" />
                             <textarea name="questionText" required maxlength="500" placeholder="@L["TD_AskPlaceholder"]"></textarea>
                             <div class="d-flex align-items-center gap-3 mt-3 flex-wrap">
@@ -308,7 +312,7 @@
                         <div class="price-note">@L["TD_PriceNote"]</div>
                     </div>
 
-                    <form method="post" id="bookForm" asp-area="" asp-controller="Reservation" asp-action="Create">
+                    <form method="post" id="bookForm" asp-area="User" asp-controller="Reservation" asp-action="Create">
                         <input type="hidden" name="tourId" value="@Model.Id" />
                         <input type="hidden" name="adultCount" id="adultInput" value="1" />
                         <input type="hidden" name="childCount" id="childInput" value="0" />

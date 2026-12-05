@@ -290,4 +290,15 @@
   <data name="About_Step3Text" xml:space="preserve"><value>Melde dich an, buche und verfolge alles in deinem Profil.</value></data>
   <data name="About_CtaTitle" xml:space="preserve"><value>Deine nächste Reise wartet</value></data>
   <data name="About_CtaText" xml:space="preserve"><value>Entdecke jetzt die Reisen und finde deine Traumroute.</value></data>
+  <data name="Res_Cancel" xml:space="preserve"><value>Stornieren</value></data>
+  <data name="Res_CancelConfirm" xml:space="preserve"><value>Möchtest du diese Reservierung wirklich stornieren?</value></data>
+  <data name="Res_Cancelled" xml:space="preserve"><value>Deine Reservierung wurde storniert.</value></data>
+  <data name="Res_CancelNotAllowed" xml:space="preserve"><value>Diese Reservierung kann nicht storniert werden.</value></data>
+  <data name="Res_Empty" xml:space="preserve"><value>Du hast noch keine Reservierungen.</value></data>
+  <data name="Res_Guests" xml:space="preserve"><value>{0} Erwachsene, {1} Kinder</value></data>
+  <data name="Res_BookedOn" xml:space="preserve"><value>Gebucht am</value></data>
+  <data name="Res_Failed" xml:space="preserve"><value>Die Reservierung konnte nicht erstellt werden. Bitte versuche es erneut.</value></data>
+  <data name="Res_InvalidInput" xml:space="preserve"><value>Bitte prüfe Termin und Personenzahl.</value></data>
+  <data name="Res_PastDate" xml:space="preserve"><value>Für ein vergangenes Datum kann nicht gebucht werden.</value></data>
+  <data name="Res_ViewTour" xml:space="preserve"><value>Reise ansehen</value></data>
 </root>

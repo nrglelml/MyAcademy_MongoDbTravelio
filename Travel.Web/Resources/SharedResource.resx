@@ -290,4 +290,15 @@
   <data name="About_Step3Text" xml:space="preserve"><value>Giriş yap, rezervasyonunu oluştur ve profilinden takip et.</value></data>
   <data name="About_CtaTitle" xml:space="preserve"><value>Bir Sonraki Seyahatin Seni Bekliyor</value></data>
   <data name="About_CtaText" xml:space="preserve"><value>Hemen turları keşfet, hayalindeki rotayı bul.</value></data>
+  <data name="Res_Cancel" xml:space="preserve"><value>İptal Et</value></data>
+  <data name="Res_CancelConfirm" xml:space="preserve"><value>Bu rezervasyonu iptal etmek istediğine emin misin?</value></data>
+  <data name="Res_Cancelled" xml:space="preserve"><value>Rezervasyonun iptal edildi.</value></data>
+  <data name="Res_CancelNotAllowed" xml:space="preserve"><value>Bu rezervasyon iptal edilemez.</value></data>
+  <data name="Res_Empty" xml:space="preserve"><value>Henüz bir rezervasyonun yok.</value></data>
+  <data name="Res_Guests" xml:space="preserve"><value>{0} yetişkin, {1} çocuk</value></data>
+  <data name="Res_BookedOn" xml:space="preserve"><value>Rezervasyon Tarihi</value></data>
+  <data name="Res_Failed" xml:space="preserve"><value>Rezervasyon oluşturulamadı. Lütfen tekrar dene.</value></data>
+  <data name="Res_InvalidInput" xml:space="preserve"><value>Tarih ve kişi sayısını kontrol et.</value></data>
+  <data name="Res_PastDate" xml:space="preserve"><value>Geçmiş bir tarih için rezervasyon yapılamaz.</value></data>
+  <data name="Res_ViewTour" xml:space="preserve"><value>Turu Gör</value></data>
 </root>

@@ -290,4 +290,15 @@
   <data name="About_Step3Text" xml:space="preserve"><value>Log in, make your reservation and track it from your profile.</value></data>
   <data name="About_CtaTitle" xml:space="preserve"><value>Your Next Trip Is Waiting</value></data>
   <data name="About_CtaText" xml:space="preserve"><value>Explore the tours and find your dream route.</value></data>
+  <data name="Res_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Res_CancelConfirm" xml:space="preserve"><value>Are you sure you want to cancel this reservation?</value></data>
+  <data name="Res_Cancelled" xml:space="preserve"><value>Your reservation has been cancelled.</value></data>
+  <data name="Res_CancelNotAllowed" xml:space="preserve"><value>This reservation cannot be cancelled.</value></data>
+  <data name="Res_Empty" xml:space="preserve"><value>You have no reservations yet.</value></data>
+  <data name="Res_Guests" xml:space="preserve"><value>{0} adult(s), {1} child(ren)</value></data>
+  <data name="Res_BookedOn" xml:space="preserve"><value>Booked On</value></data>
+  <data name="Res_Failed" xml:space="preserve"><value>The reservation could not be created. Please try again.</value></data>
+  <data name="Res_InvalidInput" xml:space="preserve"><value>Please check the date and number of guests.</value></data>
+  <data name="Res_PastDate" xml:space="preserve"><value>You cannot book a past date.</value></data>
+  <data name="Res_ViewTour" xml:space="preserve"><value>View Tour</value></data>
 </root>

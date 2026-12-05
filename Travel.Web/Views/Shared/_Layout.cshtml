@@ -40,7 +40,6 @@
                     <li class="nav-item"><a class="nav-link @(IsActive("home") ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">@L["Nav_Home"]</a></li>
                     <li class="nav-item"><a class="nav-link @(IsActive("tours") ? "active" : "")" asp-area="" asp-controller="Tour" asp-action="Index">@L["Nav_Tours"]</a></li>
                     <li class="nav-item"><a class="nav-link @(IsActive("destinations") ? "active" : "")" asp-area="" asp-controller="Destination" asp-action="Index">@L["Nav_Destinations"]</a></li>
-                    <li class="nav-item"><a class="nav-link @(IsActive("comments") ? "active" : "")" asp-area="" asp-controller="Comment" asp-action="Index">@L["Nav_Comments"]</a></li>
                     <li class="nav-item"><a class="nav-link @(IsActive("pages", "about") ? "active" : "")" asp-area="" asp-controller="About" asp-action="Index">@L["Nav_About"]</a></li>
                     <li class="nav-item"><a class="nav-link @(IsActive("pages", "contact") ? "active" : "")" asp-area="" asp-controller="Contact" asp-action="Index">@L["Nav_Contact"]</a></li>
                 </ul>
@@ -99,7 +98,6 @@
                     <h6>@L["Footer_Explore"]</h6>
                     <a asp-area="" asp-controller="Tour" asp-action="Index">@L["Nav_Tours"]</a>
                     <a asp-area="" asp-controller="Destination" asp-action="Index">@L["Nav_Destinations"]</a>
-                    <a asp-area="User" asp-controller="Comment" asp-action="Index">@L["Nav_Comments"]</a>
                 </div>
                 <div class="col-6 col-lg-2">
                     <h6>@L["Footer_Corporate"]</h6>

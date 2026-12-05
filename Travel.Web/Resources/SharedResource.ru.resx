@@ -290,4 +290,15 @@
   <data name="About_Step3Text" xml:space="preserve"><value>Войдите, оформите бронирование и следите за ним в профиле.</value></data>
   <data name="About_CtaTitle" xml:space="preserve"><value>Ваше следующее путешествие ждёт</value></data>
   <data name="About_CtaText" xml:space="preserve"><value>Откройте для себя туры и найдите маршрут мечты.</value></data>
+  <data name="Res_Cancel" xml:space="preserve"><value>Отменить</value></data>
+  <data name="Res_CancelConfirm" xml:space="preserve"><value>Вы уверены, что хотите отменить это бронирование?</value></data>
+  <data name="Res_Cancelled" xml:space="preserve"><value>Ваше бронирование отменено.</value></data>
+  <data name="Res_CancelNotAllowed" xml:space="preserve"><value>Это бронирование нельзя отменить.</value></data>
+  <data name="Res_Empty" xml:space="preserve"><value>У вас пока нет бронирований.</value></data>
+  <data name="Res_Guests" xml:space="preserve"><value>Взрослых: {0}, детей: {1}</value></data>
+  <data name="Res_BookedOn" xml:space="preserve"><value>Дата бронирования</value></data>
+  <data name="Res_Failed" xml:space="preserve"><value>Не удалось создать бронирование. Попробуйте ещё раз.</value></data>
+  <data name="Res_InvalidInput" xml:space="preserve"><value>Проверьте дату и количество гостей.</value></data>
+  <data name="Res_PastDate" xml:space="preserve"><value>Нельзя забронировать прошедшую дату.</value></data>
+  <data name="Res_ViewTour" xml:space="preserve"><value>Смотреть тур</value></data>
 </root>
