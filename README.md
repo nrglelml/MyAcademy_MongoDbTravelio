@@ -57,7 +57,6 @@ ASP.NET Core MVC ve MongoDB ile geliştirilmiş, **çok dilli** (TR · EN · DE 
 
 ## 📸 Ekran Görüntüleri
 
-> Görselleri `docs/screenshots/` klasörüne koyup aşağıdaki dosya adlarıyla eşleştirebilirsin.
 
 ### Herkese Açık Sayfalar
 
