@@ -63,68 +63,67 @@ ASP.NET Core MVC ve MongoDB ile geliştirilmiş, **çok dilli** (TR · EN · DE 
 
 | Sayfa | Görsel |
 |---|---|
-| **Ana Sayfa** — popüler turlar, destinasyonlar, sayaçlar, yorumlar | ![Ana Sayfa](<img width=%100  src="https://github.com/user-attachments/assets/d0803b28-7481-4daa-82e9-75d931ae528c" />
-) |
-| **Tur Listeleme** — çoklu filtre, sıralama, sayfalama | ![Tur Listeleme](<img width=%100  src="https://github.com/user-attachments/assets/d4bb0293-de32-44a8-8a30-18030a6c396e" />
-) |
-| **Tur Detayı** — galeri, program, kontenjan, rezervasyon kartı | ![Tur Detayı](<img width=%100 src="https://github.com/user-attachments/assets/865e653d-6804-4b56-83a7-eee33fb57841" />
-) |
-| **Tur Detayı** — yorumlar, yıldız dağılımı, soru-cevap | ![Yorumlar ve Sorular](<img width=%100  src="https://github.com/user-attachments/assets/70fd1e73-e62c-483b-838f-2d1e9c552ded" />
-) |
-| **Destinasyonlar** | ![Destinasyonlar](<img width=%100 src="https://github.com/user-attachments/assets/730406f8-13f2-4df3-b78d-d56c9feda9e5" />
-) |
-| **Hakkımızda** | ![Hakkımızda](<img width=%100 src="https://github.com/user-attachments/assets/ffd09c6e-dc71-4782-bad3-894a829f7d1b" />
-) |
-| **İletişim** | ![İletişim](<img width=%100 src="https://github.com/user-attachments/assets/8cdf1d0a-c942-465a-8ae6-ace310b9c674" />
-)>
-) |
-| **Giriş Yap** | ![Giriş](<img width=%100 src="https://github.com/user-attachments/assets/601a9964-091c-460b-b068-ec338f368539" />
-) |
-| **Kayıt Ol** | ![Kayıt](<img width=%100 src="https://github.com/user-attachments/assets/a3e2c6a0-b833-4a6e-9410-8fd824501b8f" />
-) |
+| **Ana Sayfa** — popüler turlar, destinasyonlar, sayaçlar, yorumlar | <img width=%100  src="https://github.com/user-attachments/assets/d0803b28-7481-4daa-82e9-75d931ae528c" />
+ |
+| **Tur Listeleme** — çoklu filtre, sıralama, sayfalama | <img width=%100  src="https://github.com/user-attachments/assets/d4bb0293-de32-44a8-8a30-18030a6c396e" />
+ |
+| **Tur Detayı** — galeri, program, kontenjan, rezervasyon kartı |<img width=%100 src="https://github.com/user-attachments/assets/865e653d-6804-4b56-83a7-eee33fb57841" />
+ |
+| **Tur Detayı** — yorumlar, yıldız dağılımı, soru-cevap | <img width=%100  src="https://github.com/user-attachments/assets/70fd1e73-e62c-483b-838f-2d1e9c552ded" />
+|
+| **Destinasyonlar** | <img width=%100 src="https://github.com/user-attachments/assets/730406f8-13f2-4df3-b78d-d56c9feda9e5" />
+|
+| **Hakkımızda** | <img width=%100 src="https://github.com/user-attachments/assets/ffd09c6e-dc71-4782-bad3-894a829f7d1b" />
+ |
+| **İletişim** | <img width=%100 src="https://github.com/user-attachments/assets/8cdf1d0a-c942-465a-8ae6-ace310b9c674" />
+ |
+| **Giriş Yap** | <img width=%100 src="https://github.com/user-attachments/assets/601a9964-091c-460b-b068-ec338f368539" />
+|
+| **Kayıt Ol** | <img width=%100 src="https://github.com/user-attachments/assets/a3e2c6a0-b833-4a6e-9410-8fd824501b8f" />
+|
 
 ### Kullanıcı Paneli
 
 | Sayfa | Görsel |
 |---|---|
-| **Genel Bakış** | ![Genel Bakış](<img width=%100 src="https://github.com/user-attachments/assets/284dddac-ba1d-41af-8d78-f99c6bb77f71" />
-) |
-| **Rezervasyonlarım** | ![Rezervasyonlarım](<img width=%100 src="https://github.com/user-attachments/assets/faa2ad00-2d3d-4058-b7a3-d42102243374" />
-) |
-| **Favori Turlarım** | ![Favorilerim](<img width=%100  src="https://github.com/user-attachments/assets/f90ae3b9-b0e6-4936-b3f4-63242495c992" />
-) |
-| **Yorumlarım** | ![Yorumlarım](<img width=%100 src="https://github.com/user-attachments/assets/f78eb1c2-0d53-4205-b889-e2acc993db30" />
-) |
-| **Sorularım** | ![Sorularım](<img width=%100 src="https://github.com/user-attachments/assets/7274a69c-4694-49a1-ae89-1496c72cf236" />
-) |
+| **Genel Bakış** | <img width=%100 src="https://github.com/user-attachments/assets/284dddac-ba1d-41af-8d78-f99c6bb77f71" />
+ |
+| **Rezervasyonlarım** | <img width=%100 src="https://github.com/user-attachments/assets/faa2ad00-2d3d-4058-b7a3-d42102243374" />
+ |
+| **Favori Turlarım** | <img width=%100  src="https://github.com/user-attachments/assets/f90ae3b9-b0e6-4936-b3f4-63242495c992" />
+ |
+| **Yorumlarım** | <img width=%100 src="https://github.com/user-attachments/assets/f78eb1c2-0d53-4205-b889-e2acc993db30" />
+ |
+| **Sorularım** | <img width=%100 src="https://github.com/user-attachments/assets/7274a69c-4694-49a1-ae89-1496c72cf236" />
+ |
 
 ### Admin Paneli
 
 | Sayfa | Görsel |
 |---|---|
-| **Dashboard** — istatistikler ve Chart.js grafiği | ![Admin Dashboard](<img width=%100 src="https://github.com/user-attachments/assets/4bfcb8e3-00a5-4342-ba0a-3921d4da9d44" />
-) |
-| **Tur Listesi** — arama ve filtreleme | ![Tur Listesi](<img width=%100 src="https://github.com/user-attachments/assets/e150ff04-e2e8-4bf0-a293-ae2342109be9" />
-) | (<img width=%100 src="https://github.com/user-attachments/assets/df180bdd-e2b5-4da0-9373-cc7da01239b2" />
-) |
-| **Tur Ekle / Düzenle** — çok dilli içerik, tarihler, program | ![Tur Formu](<img width=%100 src="https://github.com/user-attachments/assets/0caa1a10-c66a-40c2-bdd6-4cab17f1aedc" />
-) |
-| **Rezervasyonlar** — filtreleme, onay / iptal | ![Rezervasyonlar](<img width=%100 src="https://github.com/user-attachments/assets/2acaddb8-46e4-4421-837b-1b217ee3741f" />
-) |
-| **Sorular** — cevaplama | ![Sorular](<img width=%100 src="https://github.com/user-attachments/assets/3c48ea6b-d20c-4ed5-8e98-325dd9fbcfd9" />
-) |
-| **Kategoriler** | ![Kategoriler](<img width=%100 src="https://github.com/user-attachments/assets/fce346bf-f23e-496c-bc07-7781218c9569" />
-) |
-| **Destinasyonlar** | ![Destinasyonlar](<img width=%100 src="https://github.com/user-attachments/assets/5274350c-82bb-4578-a998-93a0f61b1769" />
-) |
-| **Kullanıcılar** | ![Kullanıcılar](<img width=%100 src="https://github.com/user-attachments/assets/bc72190f-ad29-471d-99d7-aa20303febbe" />
-) |
-| **İletişim Mesajları** | ![İletişim Mesajları](<img width=%100 src="https://github.com/user-attachments/assets/02b12ab1-631a-4c47-b92a-aaf337c6538f" />
-) |
-| **Katılımcı Raporu** — Excel / PDF  | ![RaporAlma](<img width=%100 src="https://github.com/user-attachments/assets/c02e9366-dd09-423e-ad22-d51a64a32bed" />
-) || ![ExcelRapor](<img width=%100 src="https://github.com/user-attachments/assets/8bc60425-afaf-4b00-b269-9ed2d0a6f793" />
-) | ![PDFRapor](<img width=%100 src="https://github.com/user-attachments/assets/2edd960f-2144-4d75-b15a-5f9b9c953f76" />
-) |
+| **Dashboard** — istatistikler ve Chart.js grafiği | <img width=%100 src="https://github.com/user-attachments/assets/4bfcb8e3-00a5-4342-ba0a-3921d4da9d44" />
+ |
+| **Tur Listesi** — arama ve filtreleme | <img width=%100 src="https://github.com/user-attachments/assets/e150ff04-e2e8-4bf0-a293-ae2342109be9" />
+| <img width=%100 src="https://github.com/user-attachments/assets/df180bdd-e2b5-4da0-9373-cc7da01239b2" />
+ |
+| **Tur Ekle / Düzenle** — çok dilli içerik, tarihler, program | <img width=%100 src="https://github.com/user-attachments/assets/0caa1a10-c66a-40c2-bdd6-4cab17f1aedc" />
+ |
+| **Rezervasyonlar** — filtreleme, onay / iptal | <img width=%100 src="https://github.com/user-attachments/assets/2acaddb8-46e4-4421-837b-1b217ee3741f" />
+ |
+| **Sorular** — cevaplama |<img width=%100 src="https://github.com/user-attachments/assets/3c48ea6b-d20c-4ed5-8e98-325dd9fbcfd9" />
+ |
+| **Kategoriler** | <img width=%100 src="https://github.com/user-attachments/assets/fce346bf-f23e-496c-bc07-7781218c9569" />
+ |
+| **Destinasyonlar** | <img width=%100 src="https://github.com/user-attachments/assets/5274350c-82bb-4578-a998-93a0f61b1769" />
+ |
+| **Kullanıcılar** | <img width=%100 src="https://github.com/user-attachments/assets/bc72190f-ad29-471d-99d7-aa20303febbe" />
+ |
+| **İletişim Mesajları** | <img width=%100 src="https://github.com/user-attachments/assets/02b12ab1-631a-4c47-b92a-aaf337c6538f" />
+ |
+| **Katılımcı Raporu** — Excel / PDF  | <img width=%100 src="https://github.com/user-attachments/assets/c02e9366-dd09-423e-ad22-d51a64a32bed" />
+ |<img width=%100 src="https://github.com/user-attachments/assets/8bc60425-afaf-4b00-b269-9ed2d0a6f793" />
+ | (<img width=%100 src="https://github.com/user-attachments/assets/2edd960f-2144-4d75-b15a-5f9b9c953f76" />
+ |
 
 
 
